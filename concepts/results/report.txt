@@ -1,0 +1,48 @@
+n <= 5: 173 problems with a fitting formula, 41 with a true law
+   chance the chosen formula is a law   R=0.02  O=0.37  T=0.48  K=0.48  A=0.52  shuffled=0.34
+   T beats 20 of 20 shuffles (best shuffle 0.37); T better/worse than O on 7/1 problems
+      bits       9   R=0.02  O=0.22  T=0.33  K=0.33  A=0.33
+      cards      7   R=0.03  O=0.57  T=0.57  K=0.57  A=0.57
+      digits     8   R=0.04  O=0.75  T=0.75  K=0.75  A=0.75
+      heaps      3   R=0.02  O=0.33  T=0.33  K=0.33  A=0.33
+      modular    7   R=0.01  O=0.14  T=0.61  K=0.54  A=0.61
+      subsets    4   R=0.01  O=0.25  T=0.38  K=0.50  A=0.75
+      table      3   R=0.00  O=0.00  T=0.00  K=0.02  A=0.00
+   equal weight per group: R=0.02  O=0.32  T=0.42  K=0.43  A=0.48
+   telling problems with a law from those without: AUC by code length  O=0.67  T=0.74
+n <= 6: 216 problems with a fitting formula, 61 with a true law
+   chance the chosen formula is a law   R=0.03  O=0.39  T=0.70  K=0.64  A=0.71  shuffled=0.35
+   T beats 20 of 20 shuffles (best shuffle 0.39); T better/worse than O on 30/2 problems
+      bits      10   R=0.03  O=0.22  T=0.72  K=0.50  A=0.72
+      cards      7   R=0.05  O=0.64  T=0.71  K=0.64  A=0.71
+      digits     8   R=0.06  O=0.88  T=0.88  K=0.88  A=0.88
+      heaps      3   R=0.03  O=0.33  T=1.00  K=1.00  A=1.00
+      modular   15   R=0.02  O=0.33  T=0.82  K=0.78  A=0.82
+      subsets   11   R=0.03  O=0.18  T=0.41  K=0.36  A=0.45
+      table      7   R=0.02  O=0.29  T=0.57  K=0.58  A=0.57
+   equal weight per group: R=0.03  O=0.41  T=0.73  K=0.68  A=0.74
+   telling problems with a law from those without: AUC by code length  O=0.77  T=0.84
+n <= 8: 167 problems with a fitting formula, 61 with a true law
+   chance the chosen formula is a law   R=0.19  O=0.63  T=0.85  K=0.78  A=0.87  shuffled=0.62
+   T beats 20 of 20 shuffles (best shuffle 0.65); T better/worse than O on 19/1 problems
+      bits      10   R=0.23  O=0.30  T=0.93  K=0.73  A=0.93
+      cards      7   R=0.08  O=0.67  T=0.90  K=0.67  A=0.90
+      digits     8   R=0.17  O=0.88  T=0.88  K=0.88  A=1.00
+      heaps      3   R=0.31  O=0.33  T=1.00  K=1.00  A=1.00
+      modular   15   R=0.11  O=0.83  T=0.87  K=0.93  A=0.87
+      subsets   11   R=0.40  O=0.58  T=0.82  K=0.67  A=0.82
+      table      7   R=0.09  O=0.57  T=0.59  K=0.59  A=0.59
+   equal weight per group: R=0.20  O=0.59  T=0.86  K=0.78  A=0.87
+   telling problems with a law from those without: AUC by code length  O=0.81  T=0.87
+n <= 10: 108 problems with a fitting formula, 61 with a true law
+   chance the chosen formula is a law   R=0.38  O=0.80  T=0.94  K=0.91  A=0.94  shuffled=0.78
+   T beats 20 of 20 shuffles (best shuffle 0.80); T better/worse than O on 11/0 problems
+      bits      10   R=0.56  O=0.57  T=1.00  K=0.97  A=1.00
+      cards      7   R=0.16  O=0.71  T=1.00  K=0.71  A=1.00
+      digits     8   R=0.21  O=0.96  T=1.00  K=0.96  A=1.00
+      heaps      3   R=0.73  O=1.00  T=1.00  K=1.00  A=1.00
+      modular   15   R=0.13  O=0.83  T=0.87  K=0.93  A=0.87
+      subsets   11   R=0.71  O=0.82  T=0.91  K=0.91  A=0.91
+      table      7   R=0.42  O=0.86  T=0.88  K=0.88  A=0.88
+   equal weight per group: R=0.42  O=0.82  T=0.95  K=0.91  A=0.95
+   telling problems with a law from those without: AUC by code length  O=0.69  T=0.81

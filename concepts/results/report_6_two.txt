@@ -1,0 +1,12 @@
+n <= 6: 221 problems with a fitting formula, 63 with a true law
+   chance the chosen formula is a law   R=0.04  O=0.43  T=0.71  K=0.63  A=0.71  shuffled=0.39
+   T beats 20 of 20 shuffles (best shuffle 0.45); T better/worse than O on 27/1 problems
+      bits      10   R=0.04  O=0.35  T=0.80  K=0.40  A=0.80
+      cards      7   R=0.06  O=0.71  T=0.71  K=0.71  A=0.71
+      digits     8   R=0.07  O=0.88  T=0.88  K=0.88  A=0.88
+      heaps      3   R=0.03  O=0.33  T=1.00  K=1.00  A=1.00
+      modular   16   R=0.02  O=0.31  T=0.75  K=0.73  A=0.75
+      subsets   11   R=0.03  O=0.32  T=0.45  K=0.36  A=0.45
+      table      8   R=0.02  O=0.29  T=0.62  K=0.62  A=0.62
+   equal weight per group: R=0.04  O=0.46  T=0.75  K=0.67  A=0.75
+   telling problems with a law from those without: AUC by code length  O=0.79  T=0.84

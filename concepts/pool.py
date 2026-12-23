@@ -11,6 +11,7 @@ class C:
     @property
     def ar(s): return s.t.ndim
 base = [C(I.create_divides_concept(), 1, np.where(a == 0, b == 0, b % np.maximum(a, 1) == 0), 1, 'divides'), C(I.create_equality_concept(), 1, a == b, 1, 'equal'), C(I.create_leq_than_concept(), 1, a <= b, 1, 'leq'), C(I.create_one_concept(), 0, np.array(1), 1, 'one')]
+if 'two' in sys.argv: base.append(C(I.create_two_concept(), 0, np.array(2), 1, 'two'))      # post hoc attack: vocabulary with evenness in reach
 RULES = [ExistsRule(), ForallRule(), NegateRule(), SpecializeRule(), MatchRule(), ComposeRule(), SizeRule()]
 def joint(P, Q, m):
     """tables over [P-only, Q-only, shared] variables, FERMAT's order"""

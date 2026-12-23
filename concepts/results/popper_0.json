@@ -2,8 +2,349 @@
 {
 "family": "bits/register",
 "beh": "longest cycle even",
-"none": "none found",
-"simple": "none found",
-"transfer": "none found"
+"none": "law",
+"none_rules": [
+"h(V0,V1):- one(V3),succ_(V3,V2),div(V2,V0),div(V2,V1)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- w1(V3),succ_(V3,V2),div(V2,V1),div(V2,V0)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- succ_(V2,V3),w0(V1,V3),w0(V0,V2)."
+]
+},
+{
+"family": "bits/threshold",
+"beh": "recurrent at most half",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- div(V0,V1).",
+"h(V0,V1):- succ_(V1,V2),div(V0,V2)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- div(V0,V1).",
+"h(V0,V1):- succ_(V1,V2),div(V0,V2)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- w3(V0,V1),succ_(V1,V2),w3(V0,V2)."
+]
+},
+{
+"family": "bits/window",
+"beh": "permutation",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- div(V0,V1),succ_(V2,V0),succ_(V3,V2).",
+"h(V0,V1):- one(V4),succ_(V1,V3),succ_(V4,V2),div(V2,V0)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- nw1(V0),div(V0,V1).",
+"h(V0,V1):- succ_(V2,V0),div(V2,V1),succ_(V3,V2),nw1(V3).",
+"h(V0,V1):- succ_(V0,V1),succ_(V1,V3),succ_(V2,V0),div(V2,V3)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- w0(V0,V1),succ_(V2,V1),w0(V0,V2).",
+"h(V0,V1):- w0(V0,V1),succ_(V1,V2),w0(V0,V2)."
+]
+},
+{
+"family": "bits/x+rot",
+"beh": "two cycles",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V1,V3),div(V2,V0),succ_(V2,V4),div(V4,V3)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- div(V3,V1),succ_(V3,V4),div(V4,V1),leq(V0,V2)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- nw3(V3,V1),nw4(V4,V3),w3(V2,V0)."
+]
+},
+{
+"family": "cards/deal k piles",
+"beh": "all orbits end fixed",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- succ_(V2,V0),div(V1,V2)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- succ_(V2,V0),div(V1,V2)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- succ_(V2,V0),nw2(V1,V2)."
+]
+},
+{
+"family": "cards/reverse top k then all",
+"beh": "some fixed point",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V1,V3),div(V2,V3)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V1,V3),div(V2,V3)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V1,V3),nw3(V2,V3)."
+]
+},
+{
+"family": "digits/last times rest",
+"beh": "depth at most 1",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V2,V3),leq(V1,V3)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V3,V1),leq(V3,V2)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V3,V1),leq(V3,V2)."
+]
+},
+{
+"family": "digits/sum",
+"beh": "basins equal",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- succ_(V2,V0),div(V1,V2)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- w1(V0),leq(V0,V1)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- div(V0,V1),w0(V0,V1)."
+]
+},
+{
+"family": "digits/sum",
+"beh": "two cycles",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- leq(V0,V1),one(V2),succ_(V2,V0)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- leq(V0,V1),one(V2),succ_(V2,V0)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- succ_(V2,V0),nw4(V2,V0),w3(V3,V1)."
+]
+},
+{
+"family": "heap/lowest k",
+"beh": "depth at most 1",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V1,V3),div(V2,V3).",
+"h(V0,V1):- div(V0,V1),succ_(V0,V2),div(V2,V1)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- div(V0,V1),succ_(V0,V2),div(V2,V1).",
+"h(V0,V1):- succ_(V0,V2),succ_(V1,V3),div(V2,V3)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- nw4(V0,V2),succ_(V2,V3),leq(V3,V1)."
+]
+},
+{
+"family": "mod/multiply",
+"beh": "exactly one fixed point",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V1,V3),succ_(V2,V0),div(V2,V3)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- succ_(V1,V3),succ_(V2,V0),div(V2,V3)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- succ_(V2,V0),w0(V1,V2)."
+]
+},
+{
+"family": "mod/multiply+1",
+"beh": "exactly one fixed point",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V1,V3),succ_(V2,V0),div(V2,V3)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- succ_(V1,V3),succ_(V2,V0),div(V2,V3)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- succ_(V2,V0),w0(V1,V2)."
+]
+},
+{
+"family": "mod/recurrence",
+"beh": "permutation",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V1).",
+"h(V0,V1):- succ_(V1,V2),div(V0,V2)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- nw3(V2),div(V2,V0),div(V2,V1)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- w0(V0,V1)."
+]
+},
+{
+"family": "prime/dickson",
+"beh": "permutation",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- div(V0,V1)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- div(V0,V1)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- div(V0,V1)."
+]
+},
+{
+"family": "prime/power",
+"beh": "basins equal",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- div(V0,V1)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- div(V0,V1)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- div(V0,V1)."
+]
+},
+{
+"family": "subsets/rotate",
+"beh": "basins equal",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V1).",
+"h(V0,V1):- succ_(V1,V2),div(V0,V2)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- nw3(V2),div(V2,V0),div(V2,V1)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- w0(V0,V1)."
+]
+},
+{
+"family": "subsets/rotate",
+"beh": "longest cycle even",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- one(V2),leq(V2,V0),succ_(V2,V3),div(V3,V1)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- succ_(V2,V0),div(V3,V1),succ_(V4,V3),div(V4,V1)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- leq(V2,V0),nw3(V3,V1),nw4(V4,V3)."
+]
+},
+{
+"family": "subsets/rotate 2",
+"beh": "one basin holds half",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V1).",
+"h(V0,V1):- succ_(V1,V2),div(V0,V2)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- div(V2,V0),div(V2,V1),nw1(V2)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- w0(V0,V1)."
+]
+},
+{
+"family": "table/billiard",
+"beh": "one basin holds half",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V1).",
+"h(V0,V1):- succ_(V1,V2),div(V0,V2)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- nw3(V2),div(V2,V1),div(V2,V0)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- w0(V0,V1)."
+]
+},
+{
+"family": "table/cylinder",
+"beh": "one cycle",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V1,V3),div(V2,V0),succ_(V2,V4),div(V4,V3)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- succ_(V2,V0),w1(V4),succ_(V4,V3),div(V3,V1)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- div(V2,V0),nw3(V3,V1),nw4(V4,V3)."
+]
+},
+{
+"family": "table/torus knight",
+"beh": "one cycle",
+"none": "coincidence",
+"none_rules": [
+"h(V0,V1):- succ_(V1,V3),div(V2,V0),succ_(V2,V4),div(V4,V3)."
+],
+"simple": "coincidence",
+"simple_rules": [
+"h(V0,V1):- succ_(V1,V3),div(V2,V0),succ_(V2,V4),div(V4,V3)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- nw3(V3,V1),nw4(V4,V3),w3(V2,V0)."
+]
 }
 ]

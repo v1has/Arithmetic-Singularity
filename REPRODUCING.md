@@ -63,3 +63,9 @@ node test/browser.js    # drives the page in Chromium; needs Playwright
 python3 -m http.server  # then open http://localhost:8000 (the page fetches survey.json, so file:// will not do)
 ```
 Findings and proofs are in `observatory/CLOCKWORK.md`, the comparison with prior work in `observatory/PRIOR_NOTE.md`, and the interestingness experiments in `observatory/INTERESTINGNESS.md` (predictions fixed beforehand in `observatory/interest/PROTOCOL.md` and `PROTOCOL_2.md`); logs are in `observatory/results/`.
+
+## Fourth investigation: missing words
+```
+PY=<python with concepts/tools/requirements-main.txt> sh concepts/run_all.sh
+```
+About 6 minutes. Needs numpy and Node only; the concept pools are stored. Rebuilding them needs a FERMAT clone, and the Popper test needs Popper: see `concepts/run_all.sh` and `concepts/TOOLS.md`. `concepts/proof.lean` checks with Lean 4.37.1 alone.

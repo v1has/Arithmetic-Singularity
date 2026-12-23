@@ -38,7 +38,7 @@ for p in P:
     for c, v in codes.items(): r[c], r[c + '_bits'], pk = top(F, sols, v); r[c + '_pick'] = show(F, v, pk) if c in 'OT' and r['law'] else ''
     rows.append(r)
 if av[1] == 'counts': print(f"{M['tried']} expressions drawn, {len(FF)} distinct laws, {len(P)} distinct truth tables at n <= {s0}, {cand} with a fitting formula, {sum(p['seen'] for p in P)} met in training"); sys.exit()
-json.dump(rows, open(D + f'mechanical_{s0}.json', 'w'), indent=0, default=float); L = [r for r in rows if r['law']]; m_ = lambda Q, k: np.mean([r[k] for r in Q]) if Q else float('nan')
+json.dump(rows, open(D + f'mechanical_{s0}{TAG}.json', 'w'), indent=0, default=float); L = [r for r in rows if r['law']]; m_ = lambda Q, k: np.mean([r[k] for r in Q]) if Q else float('nan')
 for name_, Q in (('all', L), ('tables met in training', [r for r in L if r['seen']]), ('new tables', [r for r in L if not r['seen']])):
     print(f'n <= {s0}  {name_:22} {len(Q):3} with a law   ' + '  '.join(f'{k}={m_(Q, k):.2f}' for k in ('O', 'T', 'T_no_coprime', 'A')) + f"  shuffled={np.mean([m_(Q, f'N{i}') for i in range(10)]):.2f} (best {max(m_(Q, f'N{i}') for i in range(10)):.2f})   T better/worse {sum(r['T'] > r['O'] + 1e-9 for r in Q)}/{sum(r['T'] < r['O'] - 1e-9 for r in Q)}")
 au = lambda k: np.mean([(x['law'] and not z['law']) and ((x[k] < z[k]) + .5 * (x[k] == z[k])) for x in L for z in rows if not z['law']]); print(f"   {len(rows)} problems with a fitting formula; AUC law/no law  O={au('O_bits'):.2f}  T={au('T_bits'):.2f}")

@@ -1,0 +1,11 @@
+mechanical_10.json       109 laws, T-O = +0.20   95% by law (75): +0.12 to +0.28
+mechanical_10_two.json   145 laws, T-O = +0.06   95% by law (94): +0.02 to +0.09
+mechanical_6.json        103 laws, T-O = +0.21   95% by law (71): +0.12 to +0.29
+mechanical_6_two.json    135 laws, T-O = +0.07   95% by law (87): +0.01 to +0.14
+mechanical_8.json        107 laws, T-O = +0.24   95% by law (73): +0.15 to +0.34
+mechanical_8_two.json    142 laws, T-O = +0.13   95% by law (91): +0.05 to +0.20
+transfer_10.json          61 laws, T-O = +0.14   95% by group (7): +0.04 to +0.27; by family (25): +0.04 to +0.26
+transfer_5.json           41 laws, T-O = +0.12   95% by group (7): +0.01 to +0.26; by family (21): +0.02 to +0.24
+transfer_6.json           61 laws, T-O = +0.32   95% by group (7): +0.16 to +0.45; by family (25): +0.19 to +0.44
+transfer_6_two.json       63 laws, T-O = +0.28   95% by group (7): +0.12 to +0.41; by family (25): +0.16 to +0.42
+transfer_8.json           61 laws, T-O = +0.22   95% by group (7): +0.07 to +0.43; by family (25): +0.09 to +0.36

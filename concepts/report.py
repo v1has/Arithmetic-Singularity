@@ -1,6 +1,6 @@
 """python report.py <s0> : summary of results/transfer_<s0>.json"""
 import json, sys, os, numpy as np
-D = os.path.dirname(os.path.abspath(__file__)) + '/results/'; d = json.load(open(D + f'transfer_{sys.argv[1]}.json')); R = d['rows']; L = [r for r in R if r['law']]; m = lambda Q, k: np.mean([r[k] for r in Q])
+D = os.path.dirname(os.path.abspath(__file__)) + '/results/'; d = json.load(open(D + f'transfer_{sys.argv[1]}{os.environ.get("POOL", "")}.json')); R = d['rows']; L = [r for r in R if r['law']]; m = lambda Q, k: np.mean([r[k] for r in Q])
 def auc(k):
     a = [-r[k] for r in R if r['law']]; b = [-r[k] for r in R if not r['law']]; return np.mean([(x > y) + .5 * (x == y) for x in a for y in b])
 print(f"n <= {d['s0']}: {len(R)} problems with a fitting formula, {len(L)} with a true law\n   chance the chosen formula is a law   " + '  '.join(f'{k}={m(L, k):.2f}' for k in 'ROTKA') + f"  shuffled={np.mean([np.mean(r['N']) for r in L]):.2f}")

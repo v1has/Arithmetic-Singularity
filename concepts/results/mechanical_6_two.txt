@@ -1,0 +1,4 @@
+n <= 6  all                    135 with a law   O=0.29  T=0.37  T_no_coprime=0.38  A=0.36  shuffled=0.30 (best 0.37)   T better/worse 21/10
+n <= 6  tables met in training  18 with a law   O=0.44  T=0.67  T_no_coprime=0.58  A=0.67  shuffled=0.40 (best 0.47)   T better/worse 5/0
+n <= 6  new tables             117 with a law   O=0.27  T=0.32  T_no_coprime=0.35  A=0.31  shuffled=0.29 (best 0.35)   T better/worse 16/10
+   1386 problems with a fitting formula; AUC law/no law  O=0.73  T=0.74

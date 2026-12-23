@@ -2,7 +2,7 @@
 Hypotheses: a literal (pool concept applied to one or two of six terms, either sign) or a conjunction of two; also the negation of either.
 Literals with the same extension on a family's whole range are merged. A candidate fits every instance with n <= s0; a LAW also fits all larger ones."""
 import sys, json, os, numpy as np
-D = os.path.dirname(os.path.abspath(__file__)) + '/results/'; Z = np.load(D + 'pool.npz'); J = json.load(open(D + 'families.json')); S = 41
+D = os.path.dirname(os.path.abspath(__file__)) + '/results/'; TAG = os.environ.get('POOL', ''); Z = np.load(D + f'pool{TAG}.npz'); J = json.load(open(D + 'families.json')); S = 41
 U = Z['unary']; B = np.unpackbits(Z['binary'], axis=1)[:, :S * S].reshape(-1, S, S).astype(bool); nU, nB = len(U), len(B); COST = np.concatenate([Z['cost1'], Z['cost2']]).astype(float); TEXT = np.concatenate([Z['text1'], Z['text2']])
 TERMS = ['k', 'n', 'k-1', 'k+1', 'n-1', 'n+1']; PI = np.array([(i, j) for i in range(6) for j in range(6) if i != j]); LC = np.concatenate([np.repeat(np.arange(nU), 6), nU + np.repeat(np.arange(nB), 30)])
 FAM = {}
@@ -89,4 +89,4 @@ if __name__ == '__main__' and sys.argv[1] == 'run':
             N.append(top(F, sols, bits(q, G))[0])
         r['N'] = N; r['O_pick'] = show(F, O, po); r['T_pick'] = show(F, T, pt); rows.append(r)
     tot, G = learned(mass, lambda h: True); o = np.argsort(-tot)[:12]
-    json.dump(dict(s0=s0, rows=rows, top=[(TEXT[i], float(tot[i]), float(COST[i])) for i in o]), open(D + f'transfer_{s0}.json', 'w'), indent=0, default=float)
+    json.dump(dict(s0=s0, rows=rows, top=[(TEXT[i], float(tot[i]), float(COST[i])) for i in o]), open(D + f'transfer_{s0}{TAG}.json', 'w'), indent=0, default=float)

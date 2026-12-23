@@ -1,0 +1,7 @@
+61 problems with a law, n <= 6
+  words: none      {'law': 19, 'coincidence': 42}
+  words: simple    {'law': 33, 'coincidence': 28}
+  words: transfer  {'law': 39, 'coincidence': 22}
+  transfer only 11  simple only 5
+  against no words: transfer only 24  none only 4
+  by group: {'bits': (4, 4, 5, 10), 'cards': (4, 4, 4, 7), 'digits': (6, 6, 7, 8), 'heap': (1, 1, 3, 3), 'mod': (1, 8, 11, 11), 'prime': (1, 1, 2, 4), 'subsets': (2, 5, 3, 11), 'table': (0, 4, 4, 7)} (none, simple, transfer, of)

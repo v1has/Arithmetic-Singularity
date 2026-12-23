@@ -1,0 +1,4 @@
+n <= 8  all                    142 with a law   O=0.54  T=0.67  T_no_coprime=0.72  A=0.67  shuffled=0.56 (best 0.61)   T better/worse 27/8
+n <= 8  tables met in training  19 with a law   O=0.61  T=0.84  T_no_coprime=0.87  A=0.84  shuffled=0.57 (best 0.71)   T better/worse 5/0
+n <= 8  new tables             123 with a law   O=0.53  T=0.64  T_no_coprime=0.69  A=0.64  shuffled=0.56 (best 0.61)   T better/worse 22/8
+   807 problems with a fitting formula; AUC law/no law  O=0.68  T=0.73
