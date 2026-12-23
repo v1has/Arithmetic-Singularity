@@ -1,0 +1,16 @@
+67 distinct recovered formulas
+   arithmetic holds on fresh worlds finite check only 2
+   dynamics holds on fresh worlds proved 17
+   dynamics holds on fresh worlds undecided 2
+   maps holds on fresh worlds proved 13
+   maps holds on fresh worlds undecided 3
+   modular holds on fresh worlds finite check only 19
+   permutations holds on fresh worlds proved 10
+   permutations holds on fresh worlds undecided 1
+not settled or wrong:
+   ('dynamics', 'injective', ('ax', ('image', 0)), True, 'undecided')
+   ('dynamics', 'injective', ('az', ('image', 2)), True, 'undecided')
+   ('maps', 'injective', ('ax', ('image', 0)), True, 'undecided')
+   ('maps', 'injective', ('ay', ('image', 1)), True, 'undecided')
+   ('maps', 'injective', ('az', ('image', 2)), True, 'undecided')
+   ('permutations', 'least', ('ey', ('cover', 1, 0)), True, 'undecided')

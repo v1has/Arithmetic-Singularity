@@ -1,0 +1,19 @@
+maps without twostep = ('ez', ('and', ('f', 0, 2), ('f', 2, 1)))
+     ('not', ('ex', ('twostep', 0, 0)))   ->   ('not', ('ey', ('ex', ('and', ('f', 0, 1), ('f', 1, 0)))))
+     ('not', ('imp', ('twostep', 0, 0), ('f', 0, 0)))   ->   ('and', ('not', ('f', 0, 0)), ('ey', ('and', ('f', 0, 1), ('f', 1, 0))))
+     ('not', ('ay', ('imp', ('hasfixed',), ('twostep', 1, 0))))   ->   ('and', ('hasfixed',), ('not', ('ay', ('imp', ('image', 1), ('f', 1, 0)))))
+   still visible 0  vanished 97  unsolved 36
+maps without constant = ('ey', ('ax', ('f', 0, 1)))
+     ('imp', ('idempotent',), ('constant',))   ->   ('ax', ('imp', ('idempotent',), ('samevalue', 0, 1)))
+     ('not', ('or', ('constant',), ('twostep', 0, 0)))   ->   ('not', ('ay', ('or', ('samevalue', 0, 1), ('twostep', 0, 0))))
+     ('ey', ('or', ('constant',), ('twostep', 1, 0)))   ->   ('ez', ('ay', ('or', ('f', 1, 2), ('twostep', 2, 0))))
+   still visible 3  vanished 32  unsolved 0
+permutations without inversion = ('and', ('lt', 0, 1), ('ez', ('and', ('p', 0, 2), ('ex', ('and', ('p', 1, 0), ('lt', 0, 2))))))
+     ('ax', ('ey', ('imp', ('p', 0, 0), ('inversion', 0, 1))))   ->   ('and', ('ex', ('and', ('exceedance', 0), ('least', 0))), ('ey', ('ax', ('imp', ('p', 0, 0), ('lt', 0, 1)))))
+     ('ax', ('ey', ('imp', ('twostep', 0, 0), ('inversion', 0, 1))))   ->   ('and', ('ey', ('ax', ('imp', ('twostep', 0, 0), ('lt', 1, 0)))), ('ey', ('ax', ('imp', ('twostep', 0, 0), ('lt', 0, 1)))))
+     ('not', ('ey', ('and', ('p', 0, 1), ('inversion', 1, 0))))   ->   ('or', ('exceedance', 0), ('not', ('ey', ('and', ('p', 0, 1), ('exceedance', 1)))))
+   still visible 0  vanished 4  unsolved 79
+relations without symmetric = ('ax', ('ay', ('imp', ('R', 0, 1), ('R', 1, 0))))
+     ('ax', ('or', ('symmetric',), ('twostep', 0, 0)))   ->   ('ay', ('ax', ('imp', ('linked', 0, 1), ('twostep', 0, 0))))
+     ('imp', ('transitive',), ('and', ('symmetric',), ('reflexive',)))   ->   ('not', ('or', ('ax', ('and', ('transitive',), ('linked', 0, 1))), ('and', ('transitive',), ('imp', ('reflexive',), ('antisymmetric',)))))
+   still visible 42  vanished 2  unsolved 4

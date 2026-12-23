@@ -1,0 +1,16 @@
+uniform, random ties: 24 blocks, 174 materially deficient
+ 1 FAILS  AUC +0.71 (+0.66 to +0.77), recall 0.52, false alarms 0.08
+ 2 FAILS  top-1 minus mdl +0.01 (-0.04 to +0.06), minus stitch -0.03 (-0.09 to +0.01)
+ 3 FAILS  gain minus mdl +0.03 (-0.01 to +0.08), minus stitch +0.02 (-0.05 to +0.09), minus canon_stitch +0.16 (+0.11 to +0.21)
+ 4 FAILS  top-1 -0.03 (-0.07 to +0.01)
+ 5 HOLDS  12 corpora, most recovered by any method 0.00
+ 6 HOLDS  gain minus semmdl +0.18 (+0.12 to +0.25), minus stitch +0.20 (+0.12 to +0.28)
+ 7 FAILS  top-1 +0.05 (+0.02 to +0.08)
+ 8 FAILS  AUC +0.39 (+0.29 to +0.50), recall 1.00, false alarms 1.00; 31 materially deficient of 60; search AUC 0.48, false alarms 1.00
+ 9 FAILS  AUC +0.69 (+0.60 to +0.77), false alarms 0.38; search AUC 0.83
+10 HOLDS  244 of 247
+11 HOLDS  mean cost saved against random words / against no words: maps +1.56 / +2.13, dynamics +0.34 / +0.70, permutations +0.86 / +1.82
+12 HOLDS  qc2: search 0.65, semmdl 0.60, stitch 0.37, b20: search 0.48, semmdl 0.24, stitch 0.26
+
+hypothesis as stated ("reliably indicate"): FAILS
+adds anything to library learning: FAILS

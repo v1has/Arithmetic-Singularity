@@ -1,0 +1,176 @@
+
+=== ties canonical, generator uniform: 12 blocks; 88 materially deficient (of 90 hidden), 48 complete, 36 unused
+detection       AUC (95%)            by domain                                   recall / false alarms at the development threshold
+  fail          0.66 (0.61 to 0.72)   0.72 0.61 0.55 0.79                         0.33 / 0.00 complete, 0.00 unused
+  meancost      0.89 (0.82 to 0.94)   0.85 0.91 0.97 1.00                         0.75 / 0.19 complete, 0.19 unused
+  freq          0.74 (0.67 to 0.79)   0.83 0.65 0.81 0.71                         0.35 / 0.00 complete, 0.00 unused
+  mdl           0.70 (0.62 to 0.77)   0.80 0.59 0.60 0.71                         0.61 / 0.25 complete, 0.36 unused
+  stitch        0.69 (0.64 to 0.74)   0.76 0.67 0.60 0.79                         0.42 / 0.06 complete, 0.03 unused
+  canon_stitch  0.69 (0.64 to 0.75)   0.76 0.67 0.60 0.79                         0.52 / 0.19 complete, 0.22 unused
+  semfreq       0.69 (0.63 to 0.77)   0.82 0.69 0.68 0.62                         0.31 / 0.00 complete, 0.00 unused
+  diversity     0.56 (0.46 to 0.67)   0.46 0.54 0.77 0.53                         0.15 / 0.06 complete, 0.11 unused
+  semmdl        0.68 (0.59 to 0.76)   0.79 0.61 0.55 0.66                         0.42 / 0.00 complete, 0.14 unused
+  excess        0.75 (0.67 to 0.83)   0.83 0.92 0.69 0.63                         0.40 / 0.04 complete, 0.03 unused
+  excess_mdl    0.74 (0.66 to 0.81)   0.80 0.87 0.67 0.67                         0.42 / 0.04 complete, 0.11 unused
+  search        0.84 (0.82 to 0.87)   0.84 0.88 0.88 0.85                         0.58 / 0.02 complete, 0.00 unused
+reconstruction by meaning, materially deficient corpora                  top1 by workaround cost
+                top1 (95%)            top5   cheap (n=41)  middle (n=41)  out of reach (n=6)   share of oracle gain on unseen (95%)   law picked from small sample
+  random        0.02 (0.00 to 0.06)   0.06   0.02   0.02   0.00        +0.11 (+0.07 to +0.15)     0.569
+  simplest      0.09 (0.02 to 0.18)   0.09   0.12   0.07   0.00        +0.24 (+0.14 to +0.36)     0.575
+  freq          0.12 (0.07 to 0.19)   0.27   0.10   0.17   0.00        +0.33 (+0.26 to +0.41)     0.593
+  mdl           0.20 (0.12 to 0.30)   0.28   0.05   0.39   0.00        +0.35 (+0.24 to +0.45)     0.594
+  stitch        0.25 (0.15 to 0.35)   0.27   0.10   0.44   0.00        +0.34 (+0.24 to +0.45)     0.607
+  canon_stitch  0.25 (0.13 to 0.35)   0.27   0.10   0.44   0.00        +0.33 (+0.24 to +0.43)     0.607
+  semfreq       0.11 (0.05 to 0.17)   0.30   0.07   0.17   0.00        +0.32 (+0.24 to +0.40)     0.594
+  diversity     0.02 (0.00 to 0.06)   0.10   0.00   0.05   0.00        +0.18 (+0.14 to +0.25)     0.582
+  semmdl        0.20 (0.11 to 0.30)   0.30   0.05   0.39   0.00        +0.40 (+0.31 to +0.49)     0.602
+  excess        0.23 (0.14 to 0.31)   0.27   0.10   0.39   0.00        +0.40 (+0.29 to +0.49)     0.602
+  excess_mdl    0.23 (0.14 to 0.33)   0.31   0.07   0.41   0.00        +0.43 (+0.31 to +0.54)     0.604
+  search        0.28 (0.19 to 0.38)   0.39   0.10   0.51   0.00        +0.53 (+0.44 to +0.60)     0.614
+  search_syn    0.31 (0.22 to 0.40)   0.39   0.15   0.51   0.00        +0.54 (+0.44 to +0.62)     0.615
+  search_sem    0.34 (0.24 to 0.43)   0.39   0.17   0.56   0.00        +0.55 (+0.46 to +0.63)     0.615
+  no new word                                                                                    law 0.576;  oracle 0.664;  solved 0.96 -> 1.00
+  adding a word when nothing is missing, mean cost change: random -0.00 simplest -0.06 freq -0.01 mdl -0.01 stitch -0.00 canon_stitch -0.00 semfreq -0.01 diversity -0.00 semmdl -0.01 excess -0.00 excess_mdl -0.01 search -0.02 search_syn -0.02 search_sem -0.02
+  paired contrasts, 95% by resampling blocks:
+    semmdl - mdl:             top1 +0.00 (+0.00 to +0.00)   gain +0.05 (+0.01 to +0.09)   AUC -0.02 (-0.04 to +0.00)
+    semmdl - stitch:          top1 -0.05 (-0.11 to +0.01)   gain +0.06 (+0.01 to +0.11)   AUC -0.01 (-0.09 to +0.05)
+    semmdl - canon_stitch:    top1 -0.05 (-0.11 to +0.01)   gain +0.07 (+0.01 to +0.11)   AUC -0.01 (-0.10 to +0.05)
+    excess_mdl - semmdl:      top1 +0.02 (+0.00 to +0.06)   gain +0.03 (-0.02 to +0.09)   AUC +0.06 (+0.01 to +0.13)
+    search - semmdl:          top1 +0.08 (+0.03 to +0.14)   gain +0.13 (+0.09 to +0.18)   AUC +0.16 (+0.09 to +0.25)
+    search - stitch:          top1 +0.03 (-0.02 to +0.09)   gain +0.19 (+0.13 to +0.25)   AUC +0.15 (+0.09 to +0.21)
+    search_sem - search_syn:  top1 +0.03 (+0.00 to +0.08)   gain +0.01 (-0.02 to +0.04)   AUC -0.01 (-0.04 to +0.02)
+  cheap         harder  402  solved  402  hidden meaning visible in   35
+  middle        harder  561  solved  449  hidden meaning visible in  170
+  out of reach  harder   70  solved   10  hidden meaning visible in    0
+
+=== ties random, generator natural: 16 blocks; 60 materially deficient (of 120 hidden), 64 complete, 0 unused
+detection       AUC (95%)            by domain                                   recall / false alarms at the development threshold
+  fail          0.79 (0.71 to 0.87)   0.83 0.67 0.70 0.93                         0.58 / 0.00 complete, nan unused
+  meancost      0.89 (0.82 to 0.95)   0.96 0.83 0.71 0.98                         1.00 / 1.00 complete, nan unused
+  freq          0.62 (0.52 to 0.71)   0.81 0.56 0.34 0.51                         0.18 / 0.06 complete, nan unused
+  mdl           0.54 (0.44 to 0.65)   0.72 0.41 0.59 0.56                         0.90 / 0.81 complete, nan unused
+  stitch        0.59 (0.47 to 0.70)   0.89 0.47 0.61 0.44                         0.90 / 0.72 complete, nan unused
+  canon_stitch  0.57 (0.46 to 0.69)   0.79 0.48 0.45 0.65                         0.97 / 0.80 complete, nan unused
+  semfreq       0.60 (0.48 to 0.70)   0.83 0.44 0.33 0.57                         0.37 / 0.22 complete, nan unused
+  diversity     0.54 (0.42 to 0.62)   0.52 0.47 0.40 0.58                         0.60 / 0.58 complete, nan unused
+  semmdl        0.57 (0.46 to 0.68)   0.74 0.45 0.45 0.61                         0.97 / 0.88 complete, nan unused
+  excess        0.55 (0.43 to 0.65)   0.69 0.35 0.26 0.62                         0.97 / 0.88 complete, nan unused
+  excess_mdl    0.57 (0.45 to 0.69)   0.74 0.45 0.42 0.61                         0.97 / 0.88 complete, nan unused
+  search        0.58 (0.47 to 0.71)   0.73 0.69 0.30 0.81                         1.00 / 1.00 complete, nan unused
+reconstruction by meaning, materially deficient corpora                  top1 by workaround cost
+                top1 (95%)            top5   cheap (n=24)  middle (n=27)  out of reach (n=9)   share of oracle gain on unseen (95%)   law picked from small sample
+  random        0.00 (0.00 to 0.00)   0.05   0.00   0.00   0.00        +0.59 (+0.27 to +1.01)     0.207
+  simplest      0.03 (0.00 to 0.09)   0.03   0.08   0.00   0.00        +0.09 (-0.04 to +0.25)     0.189
+  freq          0.15 (0.07 to 0.26)   0.22   0.38   0.00   0.00        +0.59 (+0.42 to +0.84)     0.207
+  mdl           0.03 (0.00 to 0.09)   0.10   0.08   0.00   0.00        +0.79 (+0.52 to +1.15)     0.213
+  stitch        0.03 (0.00 to 0.10)   0.20   0.08   0.00   0.00        +0.80 (+0.54 to +1.18)     0.212
+  canon_stitch  0.00 (0.00 to 0.00)   0.10   0.00   0.00   0.00        +1.01 (+0.63 to +1.45)     0.232
+  semfreq       0.12 (0.05 to 0.21)   0.18   0.29   0.00   0.00        +0.78 (+0.55 to +1.06)     0.223
+  diversity     0.02 (0.00 to 0.06)   0.08   0.04   0.00   0.00        +0.76 (+0.47 to +1.06)     0.225
+  semmdl        0.03 (0.00 to 0.09)   0.17   0.08   0.00   0.00        +1.06 (+0.72 to +1.47)     0.235
+  excess        0.03 (0.00 to 0.09)   0.15   0.08   0.00   0.00        +1.02 (+0.66 to +1.48)     0.231
+  excess_mdl    0.03 (0.00 to 0.09)   0.15   0.08   0.00   0.00        +1.00 (+0.70 to +1.39)     0.233
+  search        0.02 (0.00 to 0.06)   0.05   0.04   0.00   0.00        +0.98 (+0.68 to +1.32)     0.224
+  search_syn    0.03 (0.00 to 0.09)   0.12   0.08   0.00   0.00        +1.00 (+0.65 to +1.40)     0.224
+  search_sem    0.03 (0.00 to 0.10)   0.13   0.08   0.00   0.00        +1.00 (+0.68 to +1.40)     0.221
+  no new word                                                                                    law 0.188;  oracle 0.197;  solved 0.88 -> 1.00
+  adding a word when nothing is missing, mean cost change: random -0.10 simplest +0.04 freq -0.13 mdl -0.38 stitch -0.52 canon_stitch -0.63 semfreq -0.39 diversity -0.26 semmdl -0.59 excess -0.51 excess_mdl -0.57 search -0.50 search_syn -0.52 search_sem -0.55
+  paired contrasts, 95% by resampling blocks:
+    semmdl - mdl:             top1 +0.00 (+0.00 to +0.00)   gain +0.26 (+0.04 to +0.49)   AUC +0.03 (-0.05 to +0.11)
+    semmdl - stitch:          top1 +0.00 (-0.05 to +0.04)   gain +0.26 (+0.06 to +0.49)   AUC -0.02 (-0.14 to +0.10)
+    semmdl - canon_stitch:    top1 +0.03 (+0.00 to +0.09)   gain +0.05 (-0.02 to +0.15)   AUC -0.00 (-0.07 to +0.04)
+    excess_mdl - semmdl:      top1 +0.00 (+0.00 to +0.00)   gain -0.06 (-0.15 to +0.01)   AUC -0.00 (-0.01 to +0.00)
+    search - semmdl:          top1 -0.02 (-0.06 to +0.00)   gain -0.07 (-0.22 to +0.07)   AUC +0.01 (-0.09 to +0.14)
+    search - stitch:          top1 -0.02 (-0.06 to +0.00)   gain +0.18 (+0.04 to +0.36)   AUC -0.01 (-0.17 to +0.14)
+    search_sem - search_syn:  top1 +0.00 (+0.00 to +0.00)   gain -0.00 (-0.14 to +0.13)   AUC +0.00 (-0.05 to +0.06)
+  cheap         harder  147  solved  140  hidden meaning visible in   64
+  middle        harder  168  solved   52  hidden meaning visible in    7
+  out of reach  harder   47  solved    5  hidden meaning visible in    0
+
+=== ties random, generator stress: 12 blocks; 84 materially deficient (of 90 hidden), 48 complete, 36 unused
+detection       AUC (95%)            by domain                                   recall / false alarms at the development threshold
+  fail          0.51 (0.35 to 0.69)   0.75 0.49 0.28 0.60                         0.83 / 0.98 complete, 0.89 unused
+  meancost      0.59 (0.43 to 0.78)   0.82 0.56 0.39 0.67                         0.89 / 0.94 complete, 0.83 unused
+  freq          0.75 (0.67 to 0.82)   0.88 0.71 0.71 0.63                         0.40 / 0.12 complete, 0.03 unused
+  mdl           0.70 (0.61 to 0.79)   0.89 0.71 0.57 0.63                         0.65 / 0.44 complete, 0.47 unused
+  stitch        0.71 (0.63 to 0.79)   0.85 0.67 0.63 0.67                         0.45 / 0.25 complete, 0.06 unused
+  canon_stitch  0.72 (0.65 to 0.80)   0.87 0.75 0.59 0.66                         0.64 / 0.19 complete, 0.33 unused
+  semfreq       0.74 (0.67 to 0.81)   0.86 0.72 0.66 0.68                         0.39 / 0.15 complete, 0.08 unused
+  diversity     0.66 (0.58 to 0.75)   0.61 0.62 0.85 0.57                         0.42 / 0.04 complete, 0.19 unused
+  semmdl        0.69 (0.61 to 0.77)   0.84 0.65 0.57 0.68                         0.51 / 0.38 complete, 0.25 unused
+  excess        0.70 (0.61 to 0.80)   0.90 0.78 0.58 0.58                         0.46 / 0.25 complete, 0.06 unused
+  excess_mdl    0.72 (0.66 to 0.79)   0.86 0.66 0.58 0.79                         0.51 / 0.23 complete, 0.08 unused
+  search        0.83 (0.77 to 0.88)   0.90 0.85 0.66 0.86                         0.50 / 0.06 complete, 0.03 unused
+reconstruction by meaning, materially deficient corpora                  top1 by workaround cost
+                top1 (95%)            top5   cheap (n=38)  middle (n=40)  out of reach (n=6)   share of oracle gain on unseen (95%)   law picked from small sample
+  random        0.00 (0.00 to 0.00)   0.08   0.00   0.00   0.00        +0.07 (+0.05 to +0.09)     0.590
+  simplest      0.06 (0.02 to 0.11)   0.06   0.08   0.05   0.00        +0.22 (+0.18 to +0.27)     0.603
+  freq          0.18 (0.10 to 0.25)   0.46   0.29   0.10   0.00        +0.47 (+0.39 to +0.55)     0.624
+  mdl           0.18 (0.10 to 0.28)   0.43   0.13   0.25   0.00        +0.38 (+0.29 to +0.46)     0.621
+  stitch        0.27 (0.19 to 0.35)   0.35   0.24   0.35   0.00        +0.45 (+0.37 to +0.55)     0.633
+  canon_stitch  0.30 (0.20 to 0.40)   0.32   0.16   0.47   0.00        +0.39 (+0.28 to +0.51)     0.636
+  semfreq       0.20 (0.13 to 0.29)   0.44   0.26   0.17   0.00        +0.50 (+0.40 to +0.61)     0.634
+  diversity     0.08 (0.02 to 0.17)   0.21   0.03   0.15   0.00        +0.31 (+0.22 to +0.40)     0.626
+  semmdl        0.31 (0.21 to 0.40)   0.45   0.18   0.47   0.00        +0.52 (+0.43 to +0.61)     0.642
+  excess        0.23 (0.11 to 0.33)   0.36   0.16   0.33   0.00        +0.41 (+0.31 to +0.53)     0.634
+  excess_mdl    0.31 (0.21 to 0.41)   0.42   0.21   0.45   0.00        +0.47 (+0.38 to +0.57)     0.639
+  search        0.33 (0.23 to 0.42)   0.51   0.18   0.53   0.00        +0.58 (+0.50 to +0.67)     0.645
+  search_syn    0.36 (0.27 to 0.45)   0.49   0.29   0.47   0.00        +0.58 (+0.49 to +0.65)     0.641
+  search_sem    0.35 (0.26 to 0.43)   0.49   0.18   0.55   0.00        +0.57 (+0.49 to +0.65)     0.645
+  no new word                                                                                    law 0.609;  oracle 0.700;  solved 0.96 -> 1.00
+  adding a word when nothing is missing, mean cost change: random -0.01 simplest -0.06 freq -0.04 mdl -0.03 stitch -0.03 canon_stitch -0.01 semfreq -0.05 diversity -0.01 semmdl -0.04 excess -0.02 excess_mdl -0.03 search -0.05 search_syn -0.05 search_sem -0.05
+  paired contrasts, 95% by resampling blocks:
+    semmdl - mdl:             top1 +0.13 (+0.06 to +0.22)   gain +0.15 (+0.09 to +0.21)   AUC -0.01 (-0.07 to +0.06)
+    semmdl - stitch:          top1 +0.04 (-0.05 to +0.13)   gain +0.07 (-0.00 to +0.15)   AUC -0.02 (-0.08 to +0.05)
+    semmdl - canon_stitch:    top1 +0.01 (-0.05 to +0.09)   gain +0.13 (+0.06 to +0.21)   AUC -0.03 (-0.11 to +0.05)
+    excess_mdl - semmdl:      top1 +0.00 (-0.04 to +0.03)   gain -0.06 (-0.11 to -0.02)   AUC +0.03 (-0.01 to +0.07)
+    search - semmdl:          top1 +0.02 (-0.09 to +0.14)   gain +0.05 (-0.04 to +0.14)   AUC +0.14 (+0.06 to +0.23)
+    search - stitch:          top1 +0.06 (-0.03 to +0.14)   gain +0.12 (+0.01 to +0.22)   AUC +0.12 (+0.06 to +0.19)
+    search_sem - search_syn:  top1 -0.01 (-0.09 to +0.06)   gain -0.01 (-0.07 to +0.04)   AUC +0.00 (-0.03 to +0.02)
+  cheap         harder  286  solved  285  hidden meaning visible in   96
+  middle        harder  517  solved  403  hidden meaning visible in  146
+  out of reach  harder   77  solved    9  hidden meaning visible in    0
+
+=== ties random, generator uniform: 24 blocks; 174 materially deficient (of 180 hidden), 96 complete, 72 unused
+detection       AUC (95%)            by domain                                   recall / false alarms at the development threshold
+  fail          0.68 (0.64 to 0.72)   0.76 0.61 0.55 0.79                         0.35 / 0.00 complete, 0.00 unused
+  meancost      0.90 (0.86 to 0.93)   0.88 0.93 0.91 0.99                         0.78 / 0.16 complete, 0.22 unused
+  freq          0.72 (0.66 to 0.78)   0.86 0.77 0.66 0.60                         0.39 / 0.04 complete, 0.06 unused
+  mdl           0.71 (0.65 to 0.75)   0.83 0.73 0.55 0.64                         0.60 / 0.23 complete, 0.29 unused
+  stitch        0.73 (0.68 to 0.78)   0.85 0.68 0.68 0.73                         0.41 / 0.04 complete, 0.06 unused
+  canon_stitch  0.72 (0.68 to 0.77)   0.79 0.70 0.60 0.82                         0.56 / 0.14 complete, 0.21 unused
+  semfreq       0.76 (0.70 to 0.82)   0.88 0.78 0.73 0.67                         0.44 / 0.01 complete, 0.00 unused
+  diversity     0.65 (0.60 to 0.70)   0.72 0.60 0.69 0.59                         0.32 / 0.04 complete, 0.18 unused
+  semmdl        0.71 (0.66 to 0.77)   0.85 0.73 0.59 0.62                         0.52 / 0.08 complete, 0.10 unused
+  excess        0.74 (0.68 to 0.80)   0.87 0.79 0.66 0.66                         0.47 / 0.07 complete, 0.04 unused
+  excess_mdl    0.75 (0.69 to 0.80)   0.87 0.80 0.64 0.69                         0.50 / 0.12 complete, 0.15 unused
+  search        0.88 (0.84 to 0.91)   0.91 0.89 0.83 0.90                         0.60 / 0.01 complete, 0.03 unused
+reconstruction by meaning, materially deficient corpora                  top1 by workaround cost
+                top1 (95%)            top5   cheap (n=81)  middle (n=81)  out of reach (n=12)   share of oracle gain on unseen (95%)   law picked from small sample
+  random        0.02 (0.01 to 0.05)   0.06   0.02   0.02   0.00        +0.14 (+0.11 to +0.18)     0.570
+  simplest      0.11 (0.06 to 0.17)   0.11   0.20   0.04   0.00        +0.27 (+0.20 to +0.34)     0.579
+  freq          0.32 (0.25 to 0.37)   0.54   0.47   0.21   0.00        +0.51 (+0.47 to +0.56)     0.602
+  mdl           0.36 (0.29 to 0.44)   0.51   0.35   0.42   0.00        +0.48 (+0.42 to +0.55)     0.604
+  stitch        0.40 (0.33 to 0.46)   0.42   0.42   0.43   0.00        +0.50 (+0.43 to +0.56)     0.609
+  canon_stitch  0.24 (0.17 to 0.30)   0.28   0.06   0.44   0.00        +0.35 (+0.28 to +0.44)     0.610
+  semfreq       0.37 (0.29 to 0.44)   0.57   0.52   0.27   0.00        +0.58 (+0.51 to +0.63)     0.611
+  diversity     0.13 (0.09 to 0.19)   0.22   0.05   0.23   0.00        +0.33 (+0.28 to +0.39)     0.595
+  semmdl        0.36 (0.29 to 0.43)   0.55   0.35   0.43   0.00        +0.51 (+0.45 to +0.58)     0.611
+  excess        0.32 (0.25 to 0.40)   0.43   0.30   0.38   0.00        +0.47 (+0.39 to +0.54)     0.606
+  excess_mdl    0.33 (0.26 to 0.39)   0.50   0.31   0.40   0.00        +0.48 (+0.42 to +0.55)     0.609
+  search        0.49 (0.43 to 0.56)   0.66   0.49   0.57   0.00        +0.69 (+0.63 to +0.76)     0.625
+  search_syn    0.49 (0.44 to 0.55)   0.60   0.53   0.53   0.00        +0.67 (+0.62 to +0.73)     0.621
+  search_sem    0.54 (0.48 to 0.60)   0.65   0.56   0.60   0.00        +0.71 (+0.65 to +0.77)     0.627
+  no new word                                                                                    law 0.579;  oracle 0.664;  solved 0.96 -> 1.00
+  adding a word when nothing is missing, mean cost change: random -0.02 simplest -0.05 freq -0.03 mdl -0.02 stitch -0.01 canon_stitch -0.00 semfreq -0.03 diversity -0.01 semmdl -0.02 excess -0.01 excess_mdl -0.01 search -0.03 search_syn -0.03 search_sem -0.04
+  paired contrasts, 95% by resampling blocks:
+    semmdl - mdl:             top1 +0.01 (-0.04 to +0.06)   gain +0.03 (-0.01 to +0.08)   AUC +0.01 (-0.03 to +0.04)
+    semmdl - stitch:          top1 -0.03 (-0.09 to +0.03)   gain +0.02 (-0.05 to +0.08)   AUC -0.02 (-0.07 to +0.03)
+    semmdl - canon_stitch:    top1 +0.13 (+0.07 to +0.18)   gain +0.16 (+0.11 to +0.21)   AUC -0.01 (-0.07 to +0.05)
+    excess_mdl - semmdl:      top1 -0.03 (-0.07 to +0.01)   gain -0.03 (-0.07 to +0.01)   AUC +0.04 (+0.01 to +0.07)
+    search - semmdl:          top1 +0.13 (+0.07 to +0.20)   gain +0.18 (+0.12 to +0.25)   AUC +0.17 (+0.12 to +0.22)
+    search - stitch:          top1 +0.10 (+0.03 to +0.18)   gain +0.20 (+0.13 to +0.28)   AUC +0.15 (+0.09 to +0.22)
+    search_sem - search_syn:  top1 +0.05 (+0.02 to +0.08)   gain +0.04 (+0.01 to +0.07)   AUC +0.02 (-0.00 to +0.04)
+  cheap         harder  825  solved  824  hidden meaning visible in  289
+  middle        harder 1113  solved  896  hidden meaning visible in  348
+  out of reach  harder  145  solved   20  hidden meaning visible in    0

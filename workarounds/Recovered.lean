@@ -61,5 +61,13 @@ theorem even_disguised (n : Nat) (h : 0 < n) : Nat.gcd (n - 1) (n + 1) = 1 ↔ E
     · omega
     · omega
 
+/-- "every point is a value" was recovered for "injective". On finite sets they agree; in general neither implies the other. -/
+theorem injective_is_not_surjective :
+    (∃ f : Nat → Nat, (∀ x y, f x = f y → x = y) ∧ ¬ ∀ y, ∃ x, f x = y) ∧
+    (∃ f : Nat → Nat, (∀ y, ∃ x, f x = y) ∧ ¬ ∀ x y, f x = f y → x = y) := by
+  refine ⟨⟨Nat.succ, fun x y h => Nat.succ.inj h, fun h => ?_⟩, ⟨Nat.pred, fun y => ⟨y + 1, rfl⟩, fun h => ?_⟩⟩
+  · obtain ⟨x, h⟩ := h 0; exact Nat.succ_ne_zero x h
+  · have := h 0 1 rfl; omega
+
 #print axioms two_recovered
 #print axioms even_disguised
