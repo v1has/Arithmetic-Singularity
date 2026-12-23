@@ -1,0 +1,18 @@
+[
+{
+"family": "bits/threshold",
+"beh": "depth at most 1",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- succ_(V0,V2),succ_(V2,V3),div(V0,V3),leq(V4,V1)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- leq(V0,V1),succ_(V2,V0),w3(V2)."
+],
+"transfer": "coincidence",
+"transfer_rules": [
+"h(V0,V1):- nw4(V0,V2),nw4(V2,V3),w3(V3,V1)."
+]
+}
+]

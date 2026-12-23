@@ -1,0 +1,18 @@
+[
+{
+"family": "bits/threshold",
+"beh": "permutation",
+"none": "law",
+"none_rules": [
+"h(V0,V1):- succ_(V2,V0),div(V1,V2)."
+],
+"simple": "law",
+"simple_rules": [
+"h(V0,V1):- one(V0),leq(V0,V1)."
+],
+"transfer": "law",
+"transfer_rules": [
+"h(V0,V1):- one(V0),div(V1,V2)."
+]
+}
+]

@@ -1,0 +1,10 @@
+coprime is concept [76]
+n <= 8, 61 problems with a law
+  O             0.63   per group bits=0.30 cards=0.67 digits=0.88 heaps=0.33 modular=0.83 subsets=0.58 table=0.57
+  T             0.85   per group bits=0.93 cards=0.90 digits=0.88 heaps=1.00 modular=0.87 subsets=0.82 table=0.59
+  no_coprime    0.71   per group bits=0.50 cards=0.67 digits=0.88 heaps=1.00 modular=0.83 subsets=0.64 table=0.57
+  only_coprime  0.77   per group bits=0.73 cards=0.71 digits=0.88 heaps=0.33 modular=0.93 subsets=0.76 table=0.59
+  flat          0.69   per group bits=0.30 cards=0.71 digits=0.88 heaps=0.33 modular=0.87 subsets=0.82 table=0.57
+  1_groups      0.75   per group bits=0.79 cards=0.69 digits=0.88 heaps=0.33 modular=0.89 subsets=0.69 table=0.59
+  2_groups      0.80   per group bits=0.91 cards=0.79 digits=0.88 heaps=0.67 modular=0.87 subsets=0.76 table=0.59
+  4_groups      0.86   per group bits=0.93 cards=0.90 digits=1.00 heaps=0.83 modular=0.90 subsets=0.80 table=0.59
