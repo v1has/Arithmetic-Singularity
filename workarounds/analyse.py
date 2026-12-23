@@ -14,7 +14,7 @@ def gain(x, m):
     n, o = x['valid']['none'][0], x['valid']['oracle'][0]; return (n - x['valid'][m][0]) / (n - o)
 def main(rows, thr=None, out=None):
     global REC, DET
-    if not all('search_syn' in x['rank'] or x['kind'] == 'complete' for x in rows): REC, DET = [m for m in REC if m[-4:-3] != '_'], [m for m in DET if m[-4:-3] != '_']
+    if not all('search_syn' in x['rank'] or x['kind'] == 'complete' for x in rows): REC, DET = [m for m in REC if m not in ('search_syn', 'search_sem')], [m for m in DET if m not in ('search_syn', 'search_sem')]
     if thr: thr = {**thr, 'search_syn': thr['search'], 'search_sem': thr['search']}
     r = np.random.default_rng(0)
     for key in sorted({(x['ties'], x['gen']) for x in rows}):
