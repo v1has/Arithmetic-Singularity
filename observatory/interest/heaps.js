@@ -1,0 +1,7 @@
+/* heap games for an arbitrary keep function g (g[p] counters stay in a heap of p) */
+const cache = new Map(); const space = n => { if (!cache.has(n)) { const L = [], id = new Map(); (function go(r, m, a) { if (!r) { id.set(a.join(), L.length); L.push(a.slice()); return; } for (let k = Math.min(r, m); k; k--) { a.push(k); go(r - k, k, a); a.pop(); } })(n, n, []); cache.set(n, { L, id }); } return cache.get(n); };
+function play(g, n) { const { L, id } = space(n), next = new Int32Array(L.length), born = new Int32Array(L.length); for (let i = 0; i < L.length; i++) { let c = 0; const o = []; for (const p of L[i]) { c += p - g[p]; if (g[p]) o.push(g[p]); } o.push(c); o.sort((x, y) => y - x); next[i] = id.get(o.join()); born[i] = c; } return { L, next, born }; }
+const rng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const layered = g => { for (let p = 1; p < g.length; p++) if (g[p] !== g[p - 1] && g[p] !== g[p - 1] + 1) return false; return true; };
+const randomLayered = (r, m) => { const q = .1 + .8 * r(), g = [0, 0]; for (let p = 2; p <= m; p++) g.push(g[p - 1] + (r() < q ? 1 : 0)); return g; }, randomAny = (r, m) => { const g = [0]; for (let p = 1; p <= m; p++) g.push(Math.floor(r() * p)); return g; };
+module.exports = { space, play, rng, layered, randomLayered, randomAny };
