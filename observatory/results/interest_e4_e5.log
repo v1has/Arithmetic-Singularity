@@ -1,0 +1,46 @@
+E4  4899 maps, 696 conjunctions, 287 distinct with a consequence; 983 implications, 0 refuted on larger m
+      A: gcd(c,m)=1 & primes of m divide a-1 & 4|m => 4|a-1 => permutation; no fixed point; one cycle; all cycles equal; depth at most 1; basins equal; one basin holds half; a cycle covers half [239/239]
+      B: gcd(a,m)=1 => permutation; depth at most 1 [2914/2914]
+      C: gcd(a-1,m)=1 => exactly one fixed point; some fixed point [2914/2914]
+      D: primes of m divide a => exactly one fixed point; some fixed point; one cycle; all cycles equal; basins equal; recurrent at most half; one basin holds half; something unreachable; all orbits end fixed [597/597]
+      score            A      B      C      D   in top 10
+      SUPPORT      166.5    2.5    2.5  118.5   2
+      SURPRISE      44.5    156    156     20   0
+      ICDL           123    1.5    1.5      3   3
+      JOINT          5.5    175    175   34.5   1
+      UNIFY            3   13.5   13.5      1   2
+      GAIN             6    3.5    3.5      1   4
+      first ten by UNIFY:
+        1. primes of m divide a  [597/597]  3.04
+        2. gcd(c,m)=1 & a=1  [179/239]  1.63
+        3. gcd(c,m)=1 & primes of m divide a-1 & 4|m => 4|a-1  [239/239]  1.45
+        4. a=1  [299/665]  1.30
+        5. primes of m divide a & m squarefree  [188/299]  1.27
+        6. primes of m divide a & a<=m/2  [490/597]  1.25
+        7. primes of m divide a & m even  [436/597]  1.11
+        8. gcd(a,m)=1 & gcd(a-1,m)=1  [1533/1533]  0.84
+        9. gcd(c,m)=1 & primes of m divide a-1 & m squarefree  [133/239]  0.81
+        10. gcd(c,m)=1 & primes of m divide a  [309/597]  0.79
+      first ten by GAIN:
+        1. primes of m divide a  [597/597]  2.29
+        2. a=1  [299/665]  0.96
+        3. gcd(a,m)=1  [2914/2914]  0.75
+        4. gcd(a-1,m)=1  [2914/2914]  0.75
+        5. gcd(c,m)=1 & primes of m divide a-1  [309/642]  0.53
+        6. gcd(c,m)=1 & primes of m divide a-1 & 4|m => 4|a-1  [239/239]  0.48
+        7. gcd(a,m)=1 & gcd(a-1,m)=1  [1533/1533]  0.46
+        8. gcd(a-1,m)=1 & m even  [1034/1381]  0.40
+        9. primes of m divide a & m squarefree  [188/299]  0.31
+        10. m even & a odd & c odd  [650/1362]  0.29
+E5  ranks of A, B, C, D among 287
+      GAIN                            6    3.5    3.5      1   top 10: 4
+      UNIFY                           3   13.5   13.5      1   top 10: 2
+      exactness/length               19      2      2      2   top 10: 3
+      GAIN without exactness         10    4.5    4.5      1   top 10: 4
+      GAIN without length             2    8.5    8.5      1   top 10: 4
+      with 8 meaningless conditions added, 6 draws (1103, 1103, 1102, 1103, 1103, 1103 hypotheses):
+      GAIN                      6/3.5/3.5/1   6/3.5/3.5/1   6/3.5/3.5/1   6/3.5/3.5/1   6/3.5/3.5/1   6/3.5/3.5/1
+      UNIFY                     3/16.5/16.5/1   3/20.5/20.5/1   3/18.5/18.5/1   3/19.5/19.5/1   3/19.5/19.5/1   3/18.5/18.5/1
+      exactness/length          19/2/2/2   19/2/2/2   19/2/2/2   19/2/2/2   19/2/2/2   19/2/2/2
+      junk among first ten by GAIN: 0, 0, 0, 0, 0, 0
+      vocabulary without "primes of m divide a-1": A is inexpressible, so no score can find it

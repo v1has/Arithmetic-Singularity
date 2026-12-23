@@ -62,4 +62,4 @@ cd observatory
 node test/browser.js    # drives the page in Chromium; needs Playwright
 python3 -m http.server  # then open http://localhost:8000 (the page fetches survey.json, so file:// will not do)
 ```
-Findings and proofs are in `observatory/CLOCKWORK.md`; logs are in `observatory/results/`.
+Findings and proofs are in `observatory/CLOCKWORK.md`, the comparison with prior work in `observatory/PRIOR_NOTE.md`, and the interestingness experiments in `observatory/INTERESTINGNESS.md` (predictions fixed beforehand in `observatory/interest/PROTOCOL.md` and `PROTOCOL_2.md`); logs are in `observatory/results/`.

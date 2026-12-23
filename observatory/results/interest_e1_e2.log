@@ -1,0 +1,18 @@
+E1  375 systems, 262 expressions, 3 equalities true of every map tested (3908 maps)
+    raw instances 107056: universal 1125 (1.05%), coincidental 441 (0.41%), redundant 104499 (97.61%), independent 991 (0.93%); systems with nothing left: 135
+E2a rank among 375 surveyed systems (1 = best; ties share the middle rank)
+    LF                       one:heap 256.5  one:two 256.5  halfup:heap 256.5  halfup:two 256.5
+    SM                       one:heap 195  one:two 170  halfup:heap 211  halfup:two 145
+    LZ                       one:heap 358  one:two 353  halfup:heap 311  halfup:two 331
+    NULL                     one:heap 236  one:two 235  halfup:heap 115  halfup:two 133
+    PAL (contaminated)       one:heap 16  one:two 14  halfup:heap 6  halfup:two 6
+    UNEX                     one:heap 130  one:two 106  halfup:heap 146  halfup:two 83
+    ROWS (built afterwards)  one:heap 1.5  one:two 3  halfup:heap 4  halfup:two 1.5
+E2b AUC on fresh rules (0.5 = chance)      vs arbitrary   vs near-misses
+    LF                                       0.53           0.53
+    SM                                       0.49           0.56
+    LZ                                       0.36           0.45
+    NULL                                     0.78           0.60
+    PAL (contaminated)                       0.93           0.84
+    UNEX                                     0.48           0.55
+    ROWS (built afterwards)                  0.91           0.82

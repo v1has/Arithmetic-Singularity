@@ -1,0 +1,4 @@
+{"n":[1,12],"rules":4095,"pairs":248521,"cycles":5060,"rec":11176,"bad":{}}
+{"n":[13,13],"rules":4096,"pairs":413696,"cycles":5229,"rec":12609,"bad":{}}
+{"n":[14,14],"rules":8192,"pairs":1105920,"cycles":10242,"rec":24641,"bad":{}}
+runs 400/400  interlacing violations 0  bound tests 930174  violations 0  worst ratio to bound 0.245
