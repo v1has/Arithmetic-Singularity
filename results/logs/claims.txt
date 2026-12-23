@@ -1,0 +1,8 @@
+3-digit unit fall, violations 10 0
+3-digit unit fall, violations 40 0
+3-digit unit fall, violations 200 0
+base 40 depth 20 H end 0.00
+base 41 depth 3 H end 7.50
+wells 5,7,9: 4 12 96
+5-digit depth/b 0.349609375
+4 digits: longest fall over all odd bases 5..399: 3

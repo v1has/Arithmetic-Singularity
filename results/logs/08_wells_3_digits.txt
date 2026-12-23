@@ -1,0 +1,1 @@
+d 3 b 4 1200 worst distance (lattice units) (0.5, 5) largest attractor (2, 5) bases with dist>6: [] 0

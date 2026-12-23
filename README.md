@@ -15,4 +15,6 @@ Open `index.html` in any WebGL2 browser. There is no build step and no dependenc
 | `js/scene.js` | WebGL2 renderer |
 | `js/app.js` | Interface and expeditions |
 | `research/` | Python experiments behind each claim (`numpy`; `matplotlib` for 04, 06, 07) |
-| `test/engine.test.js` | `node test/engine.test.js`: brute-force checks and on-screen claims |
+| `results/` | Logs, plots and screenshots produced by those experiments |
+| `test/` | Engine checks, quoted figures, and browser tests |
+| `REPRODUCING.md` | How to regenerate everything, with versions and expected output |

@@ -1,0 +1,4 @@
+== theorem check + anomalies, 4 digits, b<=400
+LAW regular recurrent = C((q-1)/2,2): holds for all 4<=b<=400
+bases with anomalous cycles: {4: [2, 1], 6: [6], 8: [5, 3], 12: [3, 6], 16: [6, 4, 3, 2], 20: [6], 24: [12], 32: [7, 5, 7, 5], 48: [5, 10], 56: [4], 64: [8, 6, 8, 6, 4, 3], 80: [5], 96: [18], 128: [9, 7, 9, 7, 9, 7], 192: [7, 14], 240: [5], 256: [10, 8, 10, 8, 10, 8, 5, 4], 320: [14], 384: [24]}
+nonzero attractor is a single fixed point: [5, 10, 40, 160]

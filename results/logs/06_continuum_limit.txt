@@ -1,0 +1,21 @@
+5-digit tau: base 200 mean|diff from b/2| 0.02256 99% 0.055
+5-digit tau: base 400 mean|diff from b/2| 0.00916 99% 0.03
+5-digit tau: base 800 mean|diff from b/2| 0.00641 99% 0.0175
+5-digit tau: base 1600 mean|diff from b/2| 0.00242 99% 0.0087
+deepest [0.01125  0.000625] 0.343125
+recurrent [[0, 0], [800, 799], [801, 0], [1066, 532], [1066, 533], [1067, 532], [1067, 535], [1067, 536], [1068, 533], [1068, 534]]
+4-digit corr with b/2: 400 0.322
+4-digit corr with b/2: 800 0.316
+4-digit corr with b/2: 1600 0.329
+strobe 1 median hop 72.0 95% 246.0 mean 89.3
+strobe 2 median hop 41.0 95% 221.0 mean 68.7
+strobe 3 median hop 102.0 95% 258.0 mean 112.0
+strobe 4 median hop 56.0 95% 246.0 mean 83.5
+strobe 5 median hop 113.0 95% 271.0 mean 121.9
+strobe 6 median hop 63.0 95% 261.0 mean 91.6
+strobe 7 median hop 118.0 95% 280.0 mean 127.8
+strobe 8 median hop 70.0 95% 273.0 mean 97.0
+strobe 9 median hop 122.0 95% 288.0 mean 131.8
+strobe 10 median hop 75.0 95% 281.0 mean 101.2
+strobe 11 median hop 125.0 95% 293.0 mean 134.9
+strobe 12 median hop 78.0 95% 286.0 mean 104.5

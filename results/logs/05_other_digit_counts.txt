@@ -1,0 +1,53 @@
+even d=6,8: recurrent by odd base
+6 7 q 7 rec 7 C 1 4 frac 0.0833 maxdep 6 per [1, 6] 2
+6 9 q 9 rec 15 C 4 10 frac 0.0909 maxdep 7 per [1, 14] 2
+6 11 q 11 rec 5 C 10 20 frac 0.0175 maxdep 16 per [1, 4] 2
+6 13 q 13 rec 2 C 20 35 frac 0.0044 maxdep 19 per [1] 2
+6 15 q 15 rec 13 C 35 56 frac 0.0191 maxdep 13 per [1, 3, 9] 3
+6 17 q 17 rec 2 C 56 84 frac 0.0021 maxdep 39 per [1] 2
+6 21 q 21 rec 14 C 120 165 frac 0.0079 maxdep 32 per [1, 13] 2
+6 25 q 25 rec 40 C 220 286 frac 0.0137 maxdep 57 per [1, 5, 10, 11, 12] 6
+6 31 q 31 rec 39 C 455 560 frac 0.0071 maxdep 34 per [1, 5, 33] 3
+6 35 q 35 rec 8 C 680 816 frac 0.001 maxdep 46 per [1, 6] 3
+6 41 q 41 rec 88 C 1140 1330 frac 0.0071 maxdep 60 per [1, 3, 77] 6
+6 10 q 5 rec 10 C 0 1 frac 0.0455 maxdep 12 per [1, 7] 4
+6 14 q 7 rec 18 C 1 4 frac 0.0321 maxdep 28 per [1, 2, 12] 5
+6 18 q 9 rec 28 C 4 10 frac 0.0246 maxdep 29 per [1, 3, 4, 7, 12] 6
+6 22 q 11 rec 35 C 10 20 frac 0.0173 maxdep 35 per [1, 12, 21] 4
+6 26 q 13 rec 15 C 20 35 frac 0.0046 maxdep 64 per [1, 3, 9] 5
+6 30 q 15 rec 91 C 35 56 frac 0.0183 maxdep 57 per [1, 5, 7, 15, 47] 9
+6 34 q 17 rec 61 C 56 84 frac 0.0085 maxdep 63 per [1, 3, 4, 5, 46] 7
+6 20 q 5 rec 34 C 0 1 frac 0.0221 maxdep 17 per [1, 3, 5, 6, 17] 7
+6 28 q 7 rec 53 C 1 4 frac 0.0131 maxdep 50 per [1, 3, 8, 10, 30] 6
+6 40 q 5 rec 40 C 0 1 frac 0.0035 maxdep 111 per [1, 2, 33] 6
+6 50 q 25 rec 101 C 220 286 frac 0.0046 maxdep 118 per [1, 2, 3, 4, 24, 50] 11
+8 9 q 9 rec 6 C 1 5 frac 0.0121 maxdep 24 per [1, 4] 3
+8 11 q 11 rec 13 C 5 15 frac 0.013 maxdep 15 per [1, 4, 7] 4
+8 13 q 13 rec 6 C 15 35 frac 0.0033 maxdep 23 per [1, 4] 3
+8 15 q 15 rec 31 C 35 70 frac 0.0101 maxdep 17 per [1, 3, 4, 22] 5
+8 17 q 17 rec 13 C 70 126 frac 0.0027 maxdep 34 per [1, 3, 4, 5] 4
+8 19 q 19 rec 15 C 126 210 frac 0.0021 maxdep 34 per [1, 4, 5] 4
+8 21 q 21 rec 28 C 210 330 frac 0.0026 maxdep 29 per [1, 3, 6, 17] 5
+8 23 q 23 rec 47 C 330 495 frac 0.0031 maxdep 51 per [1, 5, 18, 23] 4
+8 10 q 5 rec 13 C 0 0 frac 0.0182 maxdep 18 per [1, 3, 7] 5
+8 14 q 7 rec 22 C 0 1 frac 0.0092 maxdep 36 per [1, 6, 8] 5
+8 18 q 9 rec 64 C 1 5 frac 0.0107 maxdep 42 per [1, 4, 7, 15, 32] 7
+8 22 q 11 rec 83 C 5 15 frac 0.0066 maxdep 77 per [1, 7, 75] 3
+odd d infall scaling
+3 200 maxdep/b 0.5 mean/b 0.25 rec 2 [1, 1]
+3 1000 maxdep/b 0.5 mean/b 0.25 rec 2 [1, 1]
+3 3000 maxdep/b 0.5 mean/b 0.25 rec 2 [1, 1]
+5 200 maxdep/b 0.36 mean/b 0.2144 rec 7 [1, 2, 4]
+5 400 maxdep/b 0.355 mean/b 0.2181 rec 10 [1, 2, 3, 4]
+5 800 maxdep/b 0.3438 mean/b 0.2148 rec 7 [1, 2, 4]
+5 1600 maxdep/b 0.3431 mean/b 0.2163 rec 10 [1, 2, 3, 4]
+7 40 maxdep/b 0.525 mean/b 0.2172 rec 21 [1, 1, 19]
+7 60 maxdep/b 0.4 mean/b 0.2029 rec 21 [1, 1, 19]
+7 80 maxdep/b 0.375 mean/b 0.1951 rec 21 [1, 1, 19]
+7 120 maxdep/b 0.3333 mean/b 0.1852 rec 21 [1, 1, 19]
+7 160 maxdep/b 0.3125 mean/b 0.1807 rec 21 [1, 1, 19]
+9 16 maxdep/b 1.125 mean/b 0.4541 rec 24 [1, 1, 1, 6, 7, 8]
+9 20 maxdep/b 1.95 mean/b 0.7714 rec 29 [1, 1, 1, 2, 7, 7, 10]
+9 30 maxdep/b 1.1667 mean/b 0.4654 rec 9 [1, 1, 1, 6]
+9 40 maxdep/b 0.975 mean/b 0.342 rec 25 [1, 1, 1, 1, 21]
+9 50 maxdep/b 0.94 mean/b 0.3267 rec 31 [1, 1, 1, 1, 2, 4, 21]

@@ -1,0 +1,5 @@
+5 400 80200 charges 115 ms, depth 142
+7 128 357760 charges 280 ms, depth 42
+9 32 52360 charges 40 ms, depth 33
+all checks pass
+odd-base check passes

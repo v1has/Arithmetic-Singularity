@@ -16,7 +16,7 @@ Let (x, y) be the outer and inner gaps.
 
 *Proof.* For y ≥ 1 the digits of K are x, y−1, b−1−y, b−x. They form two pairs: {x, b−x}, of width α = |2x−b| and sum b, and {y−1, b−1−y}, of width β = |2y−b| and sum b−2. The widths have the same parity, so if they differ they differ by at least 2, and the pair centres differ by only 1. The wider pair therefore encloses the narrower one, and the new gaps are the two widths. ∎
 
-If α = β > 0 the pairs interleave and the gaps become (α+1, α−1). If y = 0 the borrow passes through and the digits are x−1, b−1, b−1, b−x. These two cases are the "borrow lines". Their preimages under doubling are the threads visible in *Strings*.
+If α = β > 0 the pairs interleave and the gaps become (α+1, α−1). If α = β = 0 (even b, x = y = b/2) they become (1, 1). If y = 0 < x the borrow passes through and the digits are x−1, b−1, b−1, b−x. These cases are the "borrow lines". Their preimages under doubling are the threads visible in *Strings*.
 
 With s = b − x, the map x → |2x−b| is the tent map on 0…b, which is multiplication by 2 on ℤ/2b modulo ±1.
 
@@ -57,7 +57,7 @@ Equivalently, the digits form an even staircase. Its mirror images (gᵢ → b�
 | 7 | 8–56 | 3.5 | |
 | 9 | 10–22 | 6.6 | short range; weakest evidence |
 
-**[M] A continuum limit.** Five-digit falling time ÷ b converges. The mean change on doubling the base to 200, 400, 800, 1600 is 0.0226, 0.0092, 0.0064, 0.0024. The same test in four digits gives a correlation near 0.33 at every scale: no limit. The deepest five-digit fall is about 0.34 b.
+**[M] A continuum limit.** Five-digit falling time ÷ b converges. The mean change on doubling the base to 200, 400, 800, 1600 is 0.0226, 0.0092, 0.0064, 0.0024. The same test in four digits gives a correlation of only 0.32–0.33 (bases 400, 800, 1600): no sign of a limit. The deepest five-digit fall is about 0.34 b.
 
 **[P] Three digits fall at constant speed.** x → max(b−x, x−1), so beyond the middle each step moves exactly one unit.
 
@@ -82,7 +82,25 @@ Four digits, base 10: 13.29 → 5.39 → 4.06 → 3.25 → 2.65 → 1.93 → 1.0
 | Photon ring | Suggestive only: closed orbits in an exponentially unstable map |
 | Coordinate independence | **No.** Changing the base changes the physics |
 
-## 6. Open questions
+## 6. Conjectures
+**[C]** marks a pattern seen in every case computed and not proven.
+
+1. **[C] One well.** For every odd d = 2m+1 there is a constant c(d) such that, in every base, each non-zero cycle lies within c(d) digit units of (m, …, 1)/(m+1)·b or a mirror image, apart from the 5-digit ghost. (Ranges in the table of section 3. Other digit counts may have exceptions we did not reach.)
+2. **[C] Continuum limit.** For d = 5, falling time ÷ b converges to a continuous function on the space of gap fractions as b → ∞. (Bases 100–1600.)
+3. **[C] Starved ghost.** In every even base b ≥ 8 the 5-digit ghost cycle exists, and exactly three gap patterns reach it. (Existence: all even bases 8–260. Count of three: six bases.)
+4. **[C] Three steps.** In odd bases b ≥ 5 every four-digit fall ends within three charge-steps. (Bases 5–399. The 2026 paper listed below is reported to prove a statement of this kind.)
+5. **[C] Powers of two.** For b = 2ᵏ, k ≥ 3, four-digit cycles include ⌊(k−1)/2⌋ of length k+2 and ⌊(k−1)/2⌋ of length k. (k = 3 to 10.)
+
+## 7. Limitations
+- **Finite ranges.** Every [M] and [C] statement rests only on the bases listed with it. The 9-digit evidence is the thinnest: 13 bases, all small.
+- **The odd-digit argument is incomplete.** We prove where the fixed point is and that volume is not expanded. We do not prove that all orbits drift to it, except for d = 3.
+- **The limiting map is not the real map.** Fixed points and Lyapunov exponents describe b → ∞. Finite bases differ by borrows of one unit, and those decide the final cycles.
+- **Leading zeros count.** "All numbers" means all bᵈ digit strings, including repdigits, which go to zero.
+- **Visual sampling.** Large worlds draw 90,000 random numbers. Entropy and capture shares always use exact counts. Double-precision floats hold them, so shares and bits are rounded at about 15 digits.
+- **Not peer reviewed.** The proofs are short and were checked numerically, but no one else has refereed them.
+- **Software.** Tested in Chromium with software rendering only, not on a physical GPU, Safari or Firefox.
+
+## 8. Open questions
 1. **Powers of two.** For b = 2ᵏ, 3 ≤ k ≤ 10, four-digit cycles include lengths exactly k+2 and k, each ⌊(k−1)/2⌋ times. For even k there are a few extra. With q = 1 none are regular, so all live on borrow effects. Why these lengths?
 2. **Anomalous even bases.** Up to 400: 4, 6, 8, 12, 16, 20, 24, 32, 48, 56, 64, 80, 96, 128, 192, 240, 256, 320, 384. Is there a rule?
 3. The closed form of the five-digit falling-time landscape, and a proof of convergence.

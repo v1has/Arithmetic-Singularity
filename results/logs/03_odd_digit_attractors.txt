@@ -1,0 +1,28 @@
+3 10 N 10 rec 2 frac 0.2 maxdep 5 periods [1, 1] 2
+3 11 N 11 rec 3 frac 0.2727 maxdep 5 periods [1, 2] 2
+3 16 N 16 rec 2 frac 0.125 maxdep 8 periods [1, 1] 2
+3 20 N 20 rec 2 frac 0.1 maxdep 10 periods [1, 1] 2
+3 21 N 21 rec 3 frac 0.1429 maxdep 10 periods [1, 2] 2
+3 40 N 40 rec 2 frac 0.05 maxdep 20 periods [1, 1] 2
+3 64 N 64 rec 2 frac 0.0312 maxdep 32 periods [1, 1] 2
+3 100 N 100 rec 2 frac 0.02 maxdep 50 periods [1, 1] 2
+3 101 N 101 rec 3 frac 0.0297 maxdep 50 periods [1, 2] 2
+3 128 N 128 rec 2 frac 0.0156 maxdep 64 periods [1, 1] 2
+3 160 N 160 rec 2 frac 0.0125 maxdep 80 periods [1, 1] 2
+5 10 N 55 rec 11 frac 0.2 maxdep 5 periods [1, 2, 4, 4] 4
+5 11 N 66 rec 5 frac 0.0758 maxdep 7 periods [1, 4] 2
+5 16 N 136 rec 10 frac 0.0735 maxdep 9 periods [1, 2, 3, 4] 4
+5 20 N 210 rec 7 frac 0.0333 maxdep 12 periods [1, 2, 4] 3
+5 21 N 231 rec 2 frac 0.0087 maxdep 14 periods [1, 1] 2
+5 40 N 820 rec 10 frac 0.0122 maxdep 17 periods [1, 2, 3, 4] 4
+5 64 N 2080 rec 10 frac 0.0048 maxdep 26 periods [1, 2, 3, 4] 4
+5 100 N 5050 rec 10 frac 0.002 maxdep 39 periods [1, 2, 3, 4] 4
+5 101 N 5151 rec 5 frac 0.001 maxdep 38 periods [1, 4] 2
+5 128 N 8256 rec 7 frac 0.0008 maxdep 48 periods [1, 2, 4] 3
+5 160 N 12880 rec 10 frac 0.0008 maxdep 60 periods [1, 2, 3, 4] 4
+7 10 N 220 rec 9 frac 0.0409 maxdep 12 periods [1, 8] 2
+7 11 N 286 rec 19 frac 0.0664 maxdep 13 periods [1, 4, 14] 3
+7 16 N 816 rec 22 frac 0.027 maxdep 10 periods [1, 1, 9, 11] 4
+7 20 N 1540 rec 15 frac 0.0097 maxdep 20 periods [1, 1, 13] 3
+7 32 N 5984 rec 21 frac 0.0035 maxdep 17 periods [1, 1, 19] 3
+7 40 N 11480 rec 21 frac 0.0018 maxdep 21 periods [1, 1, 19] 3

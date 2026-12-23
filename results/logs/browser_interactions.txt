@@ -1,0 +1,18 @@
+bad: Digits in base 10 run from 0 to 9.
+path: 1112 0999 8991 8082 8532 6174
+repdigit: 1111 0000
+11 is prime 66 possible gap patterns. 2 cycles besides zero, holding 10 states. Odd part of the base: 11, so exactly 10 on regular orbits.
+2 11 possible gap patterns. 1 cycle besides zero, holding 1 state.
+3 11 possible gap patterns. 1 cycle besides zero, holding 2 states. Predicted well at gaps 5.5.
+5 66 possible gap patterns. 1 cycle besides zero, holding 4 states. Predicted well at gaps 7.3, 3.7.
+6 286 possible gap patterns. 1 cycle besides zero, holding 4 states.
+7 286 possible gap patterns. 2 cycles besides zero, holding 18 states. Predicted well at gaps 8.3, 5.5, 2.8.
+8 1,001 possible gap patterns. 3 cycles besides zero, holding 12 states.
+9 1,001 possible gap patterns. 2 cycles besides zero, holding 8 states. Predicted well at gaps 8.8, 6.6, 4.4, 2.2.
+4 66 possible gap patterns. 2 cycles besides zero, holding 10 states. Odd part of the base: 11, so exactly 10 on regular orbits.
+300 9
+clamped base 128
+layers [ 'true', 'false' ]
+play btn Play
+tour wraps to 1/9 6174
+[ 900, 900 ]

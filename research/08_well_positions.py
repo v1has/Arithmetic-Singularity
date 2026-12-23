@@ -1,4 +1,4 @@
-"""Odd digit counts: do ALL recurrent non-zero states sit O(1) lattice units from the predicted centre? usage e8.py d bmin bmax"""
+"""Odd digit counts: do ALL recurrent non-zero states sit O(1) lattice units from the predicted centre? usage 08_well_positions.py d bmin bmax"""
 import sys; from fast import *
 d,b0,b1=map(int,sys.argv[1:]); m=d//2; worst=(0,0); mx=(0,0); far=[]
 for b in range(b0,b1+1):

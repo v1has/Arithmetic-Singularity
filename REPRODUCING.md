@@ -1,0 +1,49 @@
+# Reproducing everything
+
+## Versions used
+Python 3.13.18, numpy 2.5.3, matplotlib 3.11.2, Node 22.24.0, Playwright 1.63.0 with Chromium (software WebGL). Linux, 4 cores. Any recent versions should do.
+
+## Run the instrument
+Open `index.html` in a WebGL2 browser. No server, build or install is needed. Without a network connection it falls back to system fonts.
+
+## Rerun every experiment
+```sh
+pip install -r research/requirements.txt
+bash research/run_all.sh
+```
+This takes about 12 seconds on 4 cores and rewrites `results/logs/` and `results/plots/`. Each line should begin `ok`, ending with `all experiments completed`. Apart from millisecond timings in `engine_test.txt`, the output is deterministic.
+
+| Finding in `DISCOVERIES.md` | Script | Log or plot |
+|---|---|---|
+| Reduction to gaps; first survey of bases (§1) | `01_reduction_and_bases.py` | `01_reduction_and_bases.txt` |
+| Four-digit law, orbit count, anomalous and single-attractor bases (§2) | `02_orbit_count_law.py` | `02_orbit_count_law.txt` |
+| Longest fall in odd bases; 1/4/12/96 wells; constant-speed fall (§2, §3) | `test/claims.js` | `claims.txt` |
+| Odd-digit attractors stay small (§3) | `03_odd_digit_attractors.py` | `03_odd_digit_attractors.txt` |
+| Falling-time fields, 4 and 5 digits | `04_fields_2d.py` | `fields_2d_infall_time.png` |
+| 6- and 8-digit cycles; falling-time scaling (§3, §8) | `05_other_digit_counts.py` | `05_other_digit_counts.txt` |
+| Continuum limit (§3) | `06_continuum_limit.py` | `06_continuum_limit.txt` |
+| Falling-time slices, 7 digits (top) and 6 digits (bottom) | `07_fields_3d.py` | `fields_3d_slices.png` |
+| Distance of cycles from the predicted well (§3) | `08_well_positions.py d bmin bmax` | `08_wells_*_digits.txt` |
+| Exact counts, entropy ledger, powers of two (§4, §8) | `09_entropy_and_powers_of_two.py` | `09_entropy_and_powers_of_two.txt` |
+| The ghost cycle (§3) | `10_ghost_cycle.py` | `10_ghost_cycle.txt` |
+
+`kap.py` (plain Python) and `fast.py` (numpy) hold the arithmetic; `weights.py` counts numbers per gap pattern. `js/engine.js` is a separate implementation, checked by brute force.
+
+Two logs contain extra material. `08_wells_5_digits.txt` reports distances up to 86.7 because it includes the ghost cycle; `10_ghost_cycle.txt` gives the figure without it, 2.67. `06_continuum_limit.txt` ends with "strobe" lines from a flow-visualisation idea that was tried and dropped.
+
+## Tests
+```sh
+node test/engine.test.js      # brute force against the engine, plus key claims
+node test/claims.js           # figures quoted in the text
+node test/browser/interactions.js /tmp                 # needs Playwright and Chromium
+node test/browser/screenshots.js results/screenshots 6174:1:.5 the-well:60:.5 twelve:9:.4
+```
+Screenshots of large worlds use a random sample of numbers, so they match in structure, not pixel for pixel.
+
+## Restore the Git history from the bundle
+```sh
+git clone -b claude/dazzling-knuth-pr36he arithmetic-singularity.bundle Arithmetic-Singularity
+cd Arithmetic-Singularity
+git remote set-url origin https://github.com/v1has/Arithmetic-Singularity.git
+git push -u origin claude/dazzling-knuth-pr36he
+```

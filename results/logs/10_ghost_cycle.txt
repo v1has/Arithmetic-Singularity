@@ -1,0 +1,7 @@
+10 ghost captures share of numbers 0.0319 charges 3 of 55
+20 ghost captures share of numbers 0.004496875 charges 3 of 210
+40 ghost captures share of numbers 0.00059365234375 charges 3 of 820
+80 ghost captures share of numbers 7.61688232421875e-05 charges 3 of 3240
+160 ghost captures share of numbers 9.64345932006836e-06 charges 3 of 12880
+260 ghost captures share of numbers 2.25831587183168e-06 charges 3 of 33930
+excluding ghost: worst distance from well 2.666666666666668 lattice units; largest attractor 8 states; bases 8..260

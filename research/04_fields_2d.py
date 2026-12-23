@@ -7,4 +7,4 @@ def img(d,b,slice3=None):
 fig,ax=plt.subplots(3,4,figsize=(24,18))
 for a,(d,b) in zip(ax.flat,[(4,320),(4,640),(4,512),(4,384),(4,448),(4,300),(4,341),(4,1000),(5,320),(5,512),(5,333),(5,640)]):
     M=img(d,b); a.imshow(M.T,origin='lower',cmap='inferno',interpolation='nearest'); a.set_title(f"d={d} b={b} max={M.max():.0f}"); a.axis('off')
-plt.tight_layout(); plt.savefig(sys.argv[1]+'/e4.png',dpi=60)
+plt.tight_layout(); plt.savefig(sys.argv[1]+'/fields_2d_infall_time.png',dpi=60)
