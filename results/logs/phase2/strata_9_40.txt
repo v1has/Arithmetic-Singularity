@@ -1,0 +1,2 @@
+d 9 b 40 attractors touching the zero-gap boundary: 1
+    length 1 zeros at start 1 hits 9 [(20, 20, 20, 0)]

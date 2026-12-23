@@ -1,0 +1,2 @@
+jump-map agrees for 2747 further (k,q)
+explicit (2^k,0) cycles of length k+1 iterated exactly up to b ~ 2^80

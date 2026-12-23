@@ -31,6 +31,13 @@ This takes about 12 seconds on 4 cores and rewrites `results/logs/` and `results
 
 Two logs contain extra material. `08_wells_5_digits.txt` reports distances up to 86.7 because it includes the ghost cycle; `10_ghost_cycle.txt` gives the figure without it, 2.67. `06_continuum_limit.txt` ends with "strobe" lines from a flow-visualisation idea that was tried and dropped.
 
+## Second investigation
+```sh
+bash research/phase2/run_all.sh   # about 100 seconds on 4 cores; rewrites results/logs/phase2/
+node test/phase2.js               # ghost basin, nine-digit line and four-digit cycles, in the JavaScript engine
+```
+Each line should begin `ok`, ending with `all phase 2 experiments completed`. The findings are in `INVESTIGATION_2.md`.
+
 ## Tests
 ```sh
 node test/engine.test.js      # brute force against the engine, plus key claims

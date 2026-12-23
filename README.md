@@ -11,6 +11,7 @@ Open `index.html` in any WebGL2 browser. There is no build step and no dependenc
 | Path | What it is |
 |---|---|
 | `DISCOVERIES.md` | Findings, proofs, open questions, prior work |
+| `INVESTIGATION_2.md` | Second investigation: ghost basin proof, corrections, comparison with the literature |
 | `js/engine.js` | Exact integer dynamics, basins, entropy |
 | `js/scene.js` | WebGL2 renderer |
 | `js/app.js` | Interface and expeditions |

@@ -1,0 +1,5 @@
+d 9 best witness (max distance, base, #fixed points on that ray): (300.0, 3005, 302, (0, 0, 0, 1)) ratio/b 0.0998
+d 11 best witness (max distance, base, #fixed points on that ray): None ratio/b None
+d 13 best witness (max distance, base, #fixed points on that ray): None ratio/b None
+d 15 best witness (max distance, base, #fixed points on that ray): (223.9, 3005, 225, (0, 0, 0, 1, 0, 0, 1)) ratio/b 0.0745
+d 17 best witness (max distance, base, #fixed points on that ray): (181.3, 3001, 48, (0, 0, 0, 0, 0, 0, 0, 1)) ratio/b 0.0604

@@ -30,8 +30,8 @@
       x: 'Six digits stretch and fold on three axes. The four-digit law no longer holds, because the inner pairs of digits are off-centre by one unit. Neighbours meet unrelated fates, and we found no rule for the cycles.',
       k: 'Measured. An open problem for us.' },
     { id: 'ninety-six', d: 9, b: 30, mode: 0, field: 0, parts: 1, cam: [.5, .35, 4.1], t: 'Ninety-six wells in 4D',
-      x: 'Nine digits leave four gaps. You are seeing a slowly turning shadow of a four-dimensional cube. The numbers collapse towards 96 mirror images of one well, at gaps of ⅘, ⅗, ⅖ and ⅕ of the base.',
-      k: 'Well positions derived; collapse measured.' }
+      x: 'Nine digits leave four gaps. You are seeing a slowly turning shadow of a four-dimensional cube. In this small base the numbers collapse towards 96 mirror images of one well, at gaps of ⅘, ⅗, ⅖ and ⅕ of the base. In larger bases a growing share stops on a line of other resting points nearby.',
+      k: 'Well positions and the line derived; shares measured.' }
   ];
 
   let scene; try { scene = new Scene($('sky')); } catch (e) { $('fail').hidden = false; $('fail').textContent = 'This instrument needs WebGL2, which this browser did not provide. The field notes still work.'; console.error(e); }

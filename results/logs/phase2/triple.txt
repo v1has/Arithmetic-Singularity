@@ -1,0 +1,5 @@
+50 error dep-tau: mean 0.9 min -16.0 max 7.0 max/sqrt b 2.263 maxdep-b/3 5.33
+100 error dep-tau: mean 0.99 min -32.67 max 6.67 max/sqrt b 3.267 maxdep-b/3 5.67
+200 error dep-tau: mean 0.08 min -66.0 max 7.0 max/sqrt b 4.667 maxdep-b/3 5.33
+400 error dep-tau: mean 1.38 min -132.67 max 11.67 max/sqrt b 6.633 maxdep-b/3 8.67
+800 error dep-tau: mean -0.23 min -266.0 max 15.0 max/sqrt b 9.405 maxdep-b/3 8.33

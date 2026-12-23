@@ -1,0 +1,1 @@
+explicit cycles verified k=2..60; they are ALL cycles for k=2..11

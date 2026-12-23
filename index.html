@@ -70,13 +70,14 @@
 <h3>Even digit counts stretch. Odd digit counts only fold.</h3>
 <p>Write each gap as a fraction u of the base and let the base grow. With an even number of digits, every gap obeys u → |2u − 1|, the tent map. It doubles distances and then folds, which is the recipe for chaos (Lyapunov exponent ln 2 on every axis). With an odd number of digits, the extra middle digit cancels the stretching. The map then folds space without expanding any volume, and what remains is a slow drift of about one digit unit per step, inwards. <b class="k">Maps derived here; the inward drift is proven for 3 digits and measured for 5, 7 and 9</b></p>
 
-<h3>Every odd world has one singularity</h3>
+<h3>Odd worlds have a well. Some have more than one destination.</h3>
 <p>With d = 2m + 1 digits, the limiting map has a fixed point where the gaps are m, m−1, …, 1 divided by m+1: the digits form an even staircase. For 3 digits it is ½, for 5 it is (⅔, ⅓), and for 7 it is (¾, ½, ¼). Mirror images of that point make 4 wells in five-digit space, 12 in seven-digit space at the vertices of a cuboctahedron, and 96 in nine-digit space. <b class="k">Fixed point derived here</b></p>
-<p>We then checked where numbers really end up. For 3 digits (bases 4–1200), 5 digits (8–260), 7 digits (8–56) and 9 digits (10–22), every surviving cycle lies within 7 digit units of the well, with one exception described below. <b class="k">Measured</b></p>
+<p>We then checked where numbers really end up. For 3 digits (bases 4–1200), 5 digits (8–260) and 7 digits (8–56), every surviving cycle lies within 4 digit units of the well, with one exception described below. <b class="k">Measured; proven for 3 and 5 digits</b></p>
+<p><b>Correction.</b> An earlier version of these notes said the same of 9 digits. That is wrong. Nine-digit space has a whole line of fixed points leading away from the well, about one for every 30 units of base. In base 1000, about 11% of numbers end more than 12 units from the well. Small bases, including the ones you can fly through here, hide this. Worlds of 15, 17 and 21 digits behave the same way. <b class="k">The line is proven; the shares are measured</b></p>
 <p>Falling time divided by the base settles towards a fixed landscape as the base grows. A landscape computed in base 1600 differs from one in base 800 by 0.0024 on average. So a smooth geometry emerges from whole-number arithmetic. In four digits no such limit appears: the same comparison stays at a correlation of about 0.33. <b class="k">Measured</b></p>
 
 <h3>The ghost at the centre</h3>
-<p>In every even base from 8 to 260, five-digit space hides a second attractor exactly between the four wells: a two-step cycle that is 53955 ↔ 59994 in base 10. It pulls in almost nothing. In base 10 it captures 3.2% of numbers; in base 260, about two in a million. <b class="k">Measured</b></p>
+<p>In every even base from 8 to 260, five-digit space hides a second attractor exactly between the four wells: a two-step cycle that is 53955 ↔ 59994 in base 10. It pulls in almost nothing. In base 10 it captures 3.2% of numbers; in base 260, about two in a million. In every even base b from 8 up, exactly 40b² − 80b − 10 numbers reach it. <b class="k">Proven; also in Galyavin (2026)</b></p>
 
 <h3>6174 is a pentagon</h3>
 <p>Turn each four-digit gap into an angle π(1 − u) and its mirror image. Away from a few special lines, a Kaprekar step <em>exactly doubles</em> those angles, in every base. The gaps of 6174 are 6 and 2, which give angles of 72° and 144°: four vertices of a regular pentagon whose fifth is at 0°. Doubling the angles of a pentagon permutes its vertices, so 6174 stays put. In the language of symmetry groups, the infinite-base limit is squaring a matrix in the compact symplectic group USp(4), and 6174 is an element of order five. <b class="k">Proven in the notes</b></p>
@@ -85,7 +86,7 @@
 <h3>Where the black hole analogy holds</h3>
 <ul>
 <li><b>Few charges survive.</b> The no-hair statement is exact.</li>
-<li><b>There is a point of maximum compression</b> in odd worlds, reached from everywhere (ghost and repeated digits aside).</li>
+<li><b>There is a point of maximum compression</b> in odd worlds, reached from everywhere for 3 and 5 digits (ghost and repeated digits aside), though not for 9.</li>
 <li><b>Light rings.</b> Around a black hole, light can circle on unstable orbits where small errors grow exponentially. Four-digit cycles in the large-base limit are like that: closed orbits inside a doubling, chaotic map. This is a likeness, not an equivalence.</li>
 </ul>
 <h3>Where it breaks</h3>
@@ -103,13 +104,13 @@
 
 <h3>Loose ends</h3>
 <ul>
-<li>Why do bases 2ᵏ (3 ≤ k ≤ 10) have four-digit cycles of length exactly k+2 and k? They have no regular orbits at all, so these live entirely on borrow effects.</li>
-<li>What is the exact shape of the five-digit landscape? Its deepest fall is about 0.34 of the base; we do not know the closed form.</li>
+<li>Two questions listed here earlier are now answered: why bases 2ᵏ have four-digit cycles of length k and k+2, and how deep five-digit falls go (one third of the base, to leading order).</li>
+<li>In which odd worlds does everything end near the well? It seems to hold for 5, 7, 11, 13 and 19 digits, and fails for 9, 15, 17 and 21.</li>
 <li>Six and eight digits do not follow the clean four-digit law, because the inner pairs are offset by one unit. Their cycles look erratic.</li>
 </ul>
 
 <h3>Prior work</h3>
-<p>Most published pictures draw 6174 as a graph, a circle or a grid of step counts. We could read these sources only as search extracts, not in full, so check them before relying on any claim of novelty: <a href="https://arxiv.org/abs/2606.20439">Four-digit Kaprekar dynamics in odd bases</a>; <a href="https://arxiv.org/abs/2512.05124">Information funnels and multiscale gap-space dynamics</a>; <a href="https://arxiv.org/abs/1710.06308">The base dependent behavior of Kaprekar's routine</a> (which reports Hasse and Prichett's result that a four-digit constant exists only for base 5 and 10·4ⁿ); <a href="https://www.oranlooney.com/post/kaprekar/">Kaprekar's magic 6174</a>; <a href="https://vaibhavkarve.github.io/6174.html">Visualizing Kaprekar's process</a>.</p>
+<p>Most published pictures draw 6174 as a graph, a circle or a grid of step counts. Much of the mathematics here was found independently and published first by others. Prichett listed every five-digit cycle in 1978, and <a href="https://doi.org/10.5281/zenodo.24577737">Galyavin's 2026 preprints</a> contain the ghost count, the five-digit falling-time law and the nine-digit line. Also: <a href="https://arxiv.org/abs/2606.20439">Four-digit Kaprekar dynamics in odd bases</a>; <a href="https://arxiv.org/abs/2512.05124">Information funnels and multiscale gap-space dynamics</a>; <a href="https://arxiv.org/abs/1710.06308">The base dependent behavior of Kaprekar's routine</a> (which reports Hasse and Prichett's result that a four-digit constant exists only for base 5 and 10·4ⁿ); <a href="https://www.oranlooney.com/post/kaprekar/">Kaprekar's magic 6174</a>; <a href="https://vaibhavkarve.github.io/6174.html">Visualizing Kaprekar's process</a>.</p>
 </div></dialog>
 <script src="js/engine.js"></script>
 <script src="js/scene.js"></script>

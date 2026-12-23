@@ -2,6 +2,8 @@
 
 **Short answer.** 6174 is not much of a black hole. It is a closed orbit in a chaotic, angle-doubling space, and numbers fall onto it only because 10 is even. Numbers with an *odd* count of digits do generate something like a gravity well: smooth, with the same shape in every large base, and centred on one predictable point.
 
+> **Corrected December 2026.** Conjecture 1 below is false for 9 digits, Conjecture 2 fails on a boundary line, and most of the other conjectures are now proved. Much of this was published first by others. See [`INVESTIGATION_2.md`](INVESTIGATION_2.md). The text below is the original checkpoint, with notes marked **[2026-12]**.
+
 Labels: **[P]** proven below, **[M]** measured by computation over the stated range, **[I]** interpretation. "Derived here" means we worked it out in this project. It is not a claim of novelty (see *Prior work*).
 
 ## 1. Charge space
@@ -40,7 +42,7 @@ For d = 2m+1 the middle digit borrows and becomes b−1. In the limit b → ∞,
 
 u′₁ = p₁,  u′ᵢ = pᵢ₋₁ + pᵢ − 1.
 
-**[P]** Each smooth piece of this map has determinant ±1 (it is triangular with unit diagonal, up to signs and permutation), against 2^m for even d. Odd worlds fold without expanding volume. Even worlds stretch, then fold.
+**[P]** (**[2026-12]** This alone does not imply convergence; see the second investigation, section 3.) Each smooth piece of this map has determinant ±1 (it is triangular with unit diagonal, up to signs and permutation), against 2^m for even d. Odd worlds fold without expanding volume. Even worlds stretch, then fold.
 
 **[P]** It has the fixed point **u = (m, m−1, …, 1)/(m+1)**.
 
@@ -55,9 +57,9 @@ Equivalently, the digits form an even staircase. Its mirror images (gᵢ → b�
 | 3 | 4–1200 | 0.5 | |
 | 5 | 8–260 | 2.7 | excluding the ghost, below |
 | 7 | 8–56 | 3.5 | |
-| 9 | 10–22 | 6.6 | short range; weakest evidence |
+| 9 | 10–22 | 6.6 | short range. **[2026-12] Misleading:** the distance grows with the base, to 141 units at b = 2000 |
 
-**[M] A continuum limit.** Five-digit falling time ÷ b converges. The mean change on doubling the base to 200, 400, 800, 1600 is 0.0226, 0.0092, 0.0064, 0.0024. The same test in four digits gives a correlation of only 0.32–0.33 (bases 400, 800, 1600): no sign of a limit. The deepest five-digit fall is about 0.34 b.
+**[M] A continuum limit.** Five-digit falling time ÷ b converges. The mean change on doubling the base to 200, 400, 800, 1600 is 0.0226, 0.0092, 0.0064, 0.0024. The same test in four digits gives a correlation of only 0.32–0.33 (bases 400, 800, 1600): no sign of a limit. The deepest five-digit fall is about 0.34 b. **[2026-12]** The limit is b/3; the excess is of order √b.
 
 **[P] Three digits fall at constant speed.** x → max(b−x, x−1), so beyond the middle each step moves exactly one unit.
 
@@ -85,11 +87,11 @@ Four digits, base 10: 13.29 → 5.39 → 4.06 → 3.25 → 2.65 → 1.93 → 1.0
 ## 6. Conjectures
 **[C]** marks a pattern seen in every case computed and not proven.
 
-1. **[C] One well.** For every odd d = 2m+1 there is a constant c(d) such that, in every base, each non-zero cycle lies within c(d) digit units of (m, …, 1)/(m+1)·b or a mirror image, apart from the 5-digit ghost. (Ranges in the table of section 3. Other digit counts may have exceptions we did not reach.)
-2. **[C] Continuum limit.** For d = 5, falling time ÷ b converges to a continuous function on the space of gap fractions as b → ∞. (Bases 100–1600.)
-3. **[C] Starved ghost.** In every even base b ≥ 8 the 5-digit ghost cycle exists, and exactly three gap patterns reach it. (Existence: all even bases 8–260. Count of three: six bases.)
-4. **[C] Three steps.** In odd bases b ≥ 5 every four-digit fall ends within three charge-steps. (Bases 5–399. The 2026 paper listed below is reported to prove a statement of this kind.)
-5. **[C] Powers of two.** For b = 2ᵏ, k ≥ 3, four-digit cycles include ⌊(k−1)/2⌋ of length k+2 and ⌊(k−1)/2⌋ of length k. (k = 3 to 10.)
+1. **[2026-12: FALSE for d = 9, 15, 17, 21] One well.** For every odd d = 2m+1 there is a constant c(d) such that, in every base, each non-zero cycle lies within c(d) digit units of (m, …, 1)/(m+1)·b or a mirror image, apart from the 5-digit ghost. (Ranges in the table of section 3. Other digit counts may have exceptions we did not reach.)
+2. **[2026-12: false on the line y = 0, holds off it] Continuum limit.** For d = 5, falling time ÷ b converges to a continuous function on the space of gap fractions as b → ∞. (Bases 100–1600.)
+3. **[2026-12: PROVED, with exactly 40b² − 80b − 10 strings] Starved ghost.** In every even base b ≥ 8 the 5-digit ghost cycle exists, and exactly three gap patterns reach it. (Existence: all even bases 8–260. Count of three: six bases.)
+4. **[2026-12: PROVED, already known] Three steps.** In odd bases b ≥ 5 every four-digit fall ends within three charge-steps. (Bases 5–399. The 2026 paper listed below is reported to prove a statement of this kind.)
+5. **[2026-12: PROVED] Powers of two.** For b = 2ᵏ, k ≥ 3, four-digit cycles include ⌊(k−1)/2⌋ of length k+2 and ⌊(k−1)/2⌋ of length k. (k = 3 to 10.)
 
 ## 7. Limitations
 - **Finite ranges.** Every [M] and [C] statement rests only on the bases listed with it. The 9-digit evidence is the thinnest: 13 bases, all small.
@@ -101,6 +103,8 @@ Four digits, base 10: 13.29 → 5.39 → 4.06 → 3.25 → 2.65 → 1.93 → 1.0
 - **Software.** Tested in Chromium with software rendering only, not on a physical GPU, Safari or Firefox.
 
 ## 8. Open questions
+**[2026-12]** Questions 1–3 are answered in `INVESTIGATION_2.md`.
+
 1. **Powers of two.** For b = 2ᵏ, 3 ≤ k ≤ 10, four-digit cycles include lengths exactly k+2 and k, each ⌊(k−1)/2⌋ times. For even k there are a few extra. With q = 1 none are regular, so all live on borrow effects. Why these lengths?
 2. **Anomalous even bases.** Up to 400: 4, 6, 8, 12, 16, 20, 24, 32, 48, 56, 64, 80, 96, 128, 192, 240, 256, 320, 384. Is there a rule?
 3. The closed form of the five-digit falling-time landscape, and a proof of convergence.
@@ -113,5 +117,7 @@ arXiv was not reachable from the environment where this was made, so these were 
 - Hasse and Prichett: four-digit constants, as reported in [arXiv:1710.06308](https://arxiv.org/abs/1710.06308).
 - [*Information funnels and multiscale gap-space dynamics*](https://arxiv.org/abs/2512.05124) and [*Coarse-grained drift fields and attractor-basin entropy*](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12839880/): entropy and gap-space views.
 - Visualisations: [Looney](https://www.oranlooney.com/post/kaprekar/) (step-count grids), [Karve](https://vaibhavkarve.github.io/6174.html) (circular paths), and several interactive graphs.
+
+**[2026-12]** The main papers have since been read; the second investigation, section 1, replaces this list.
 
 Our searches found no mention of the tent-map limit for all bases, the odd-digit staircase wells, or the USp(4) reading. That is weak evidence, not proof of novelty.

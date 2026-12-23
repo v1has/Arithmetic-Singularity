@@ -1,0 +1,11 @@
+b mod 6 = 0 bases 6 .. 318 cycle lengths [1] (((0, 0),),)
+b mod 6 = 1 bases 7 .. 7 cycle lengths [5] 
+b mod 6 = 1 bases 13 .. 13 cycle lengths [4] 
+b mod 6 = 1 bases 19 .. 319 cycle lengths [4, 3] (((-4, 2), (2, -10), (2, 8), (8, -4)), ((-4, 8), (2, -16), (8, 2)))
+b mod 6 = 2 bases 8 .. 314 cycle lengths [4] (((-2, -2), (-2, 4), (4, -8), (4, 4)),)
+b mod 6 = 3 bases 9 .. 9 cycle lengths [5, 1] 
+b mod 6 = 3 bases 15 .. 315 cycle lengths [1] (((0, 0),),)
+b mod 6 = 4 bases 10 .. 10 cycle lengths [4, 4] 
+b mod 6 = 4 bases 16 .. 316 cycle lengths [4, 3] (((-4, 2), (2, -10), (2, 8), (8, -4)), ((-4, 8), (2, -16), (8, 2)))
+b mod 6 = 5 bases 11 .. 317 cycle lengths [4] (((-2, -2), (-2, 4), (4, -8), (4, 4)),)
+b mod 6 = 5 bases 5 .. 5 cycle lengths [4] 

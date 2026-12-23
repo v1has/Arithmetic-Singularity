@@ -1,0 +1,1 @@
+d 19 best witness (max distance, base, #fixed points on that ray): None ratio/b None

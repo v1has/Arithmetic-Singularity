@@ -1,0 +1,1 @@
+1600 all: max|err| 711.0 at [1068    0] /sqrt b 17.775  core p+r<=c: min,max -3.67 4.67 mean 1.31

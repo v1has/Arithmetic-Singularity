@@ -1,0 +1,2 @@
+d 5 b 40 attractors touching the zero-gap boundary: 1
+    length 2 zeros at start 1 hits 307 [(21, 0), (20, 19)]

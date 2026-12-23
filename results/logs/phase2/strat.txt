@@ -1,0 +1,11 @@
+d 3 (h^1,0^0) fixed for all even b in 4..58: True
+d 6 (h^2,0^1) fixed for all even b in 4..58: True
+d 9 (h^3,0^1) fixed for all even b in 4..58: True
+d 12 (h^4,0^2) fixed for all even b in 4..58: True
+d 15 (h^5,0^2) fixed for all even b in 4..58: True
+d 18 (h^6,0^3) fixed for all even b in 4..58: True
+d 21 (h^7,0^3) fixed for all even b in 4..58: True
+d 24 (h^8,0^4) fixed for all even b in 4..58: True
+d 27 (h^9,0^4) fixed for all even b in 4..58: True
+d 30 (h^10,0^5) fixed for all even b in 4..58: True
+d 33 (h^11,0^5) fixed for all even b in 4..58: True

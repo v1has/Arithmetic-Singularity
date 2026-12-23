@@ -1,0 +1,7 @@
+small base 4 basin [(1, 0), (1, 1), (2, 0), (2, 1), (2, 2), (3, 0), (3, 1), (3, 2), (3, 3)] N 1020 formula 310
+small base 6 basin [(3, 0), (3, 2), (4, 0), (4, 3), (5, 3)] N 2330 formula 950
+exact basin and count: every even b, 8..200
+digit-level 8 1910 1910
+digit-level 10 3190 3190
+digit-level 12 4790 4790
+digit-level 14 6710 6710

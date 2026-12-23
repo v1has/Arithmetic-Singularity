@@ -1,0 +1,1 @@
+d 21 best witness (max distance, base, #fixed points on that ray): (174.0, 3003, 60, (0, 0, 0, 0, 0, 0, 1, 0, 0, 1)) ratio/b 0.0579

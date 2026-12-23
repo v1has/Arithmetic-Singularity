@@ -1,0 +1,1 @@
+d=19 b=1000 n=2500: farthest 6.0 units (0.0060 b); share ending >12 units away 0.0000

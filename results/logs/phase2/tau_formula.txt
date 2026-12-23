@@ -1,0 +1,5 @@
+50 all: max|err| 21.67 at [34  0] /sqrt b 3.064  core p+r<=c: min,max -3.0 7.0 mean 0.84
+101 all: max|err| 44.33 at [68  0] /sqrt b 4.411  core p+r<=c: min,max -3.0 7.0 mean 0.29
+200 all: max|err| 88.33 at [134   0] /sqrt b 6.246  core p+r<=c: min,max -3.0 7.0 mean -0.14
+400 all: max|err| 177.67 at [268   0] /sqrt b 8.883  core p+r<=c: min,max -3.67 4.67 mean 1.23
+801 all: max|err| 351.0 at [534   0] /sqrt b 12.402  core p+r<=c: min,max -1.67 8.0 mean 2.1
