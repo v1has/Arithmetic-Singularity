@@ -1,0 +1,10 @@
+/* Instrument added after the first survey missed them: does a sequence break up into complete rows of (1+x+...+x^s)^d ?
+   Only rows with d >= 3 count as evidence: 1,1,1,... and 1,2,1,1,2,1,... fit trivially (they gave 178 empty hits in the first version). */
+const row = (s, d) => { let r = [1]; for (let i = 0; i < d; i++) { const o = new Array(r.length + s).fill(0); r.forEach((v, a) => { for (let k = 0; k <= s; k++) o[a + k] += v; }); r = o; } return r; };
+const ROWS = []; for (let s = 1; s <= 6; s++) for (let d = 1; d <= 12; d++) ROWS.push([s, d, row(s, d)]);
+/* tile the sequence greedily by rows sharing their end ones; returns coverage by rows of length >= 3 and the tiles */
+function rows(v) { let best = { cover: 0, tiles: [] }; for (let st = 0; st < Math.min(v.length, 12); st++) { if (v[st] !== 1) continue; let i = st, cov = 0; const T = []; for (;;) { let hit = null; for (const [s, d, r] of ROWS) { if (r.length < 2) continue; let ok = i + 1 < v.length; const L = Math.min(r.length, v.length - i); if (L < Math.min(r.length, 4)) continue; for (let k = 0; k < L && ok; k++) if (v[i + k] !== r[k]) ok = false; if (ok && (!hit || r.length > hit[2].length)) hit = [s, d, r]; } if (!hit) break; T.push(hit.slice(0, 2)); if (hit[2].length > 2) cov += Math.min(hit[2].length - 1, v.length - i - 1); i += hit[2].length - 1; if (i >= v.length - 1) break; } if (cov / v.length > best.cover) best = { cover: cov / v.length, tiles: T }; } return best; }
+if (require.main === module) { const fs = require('fs'), O = process.argv[2]; const R = fs.readdirSync(O).filter(f => /shard/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(O + '/' + f))); let n = 0;
+  for (const r of R) for (const f of ['recurrent', 'cycles', 'image']) { const b = rows(r.seq[f]); if (b.cover > .5 && b.tiles.some(t => t[1] >= 3)) { n++; console.log(r.id, f, 'cover', b.cover.toFixed(2), 'rows (s,d):', b.tiles.map(t => t.join('^')).join(' ')); } }
+  console.log(n, 'hits among', R.length, 'systems'); }
+module.exports = { rows, row };

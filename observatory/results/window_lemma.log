@@ -1,0 +1,1 @@
+262144 laws on 19 levels, 3072989 moving windows; violations {"longer_than_sigma":0,"images_overlap":0,"window_sum":0,"r_bound":0} | worst window sum / S(m) = 2.000 (bound 2) | worst r K^2 / S(m) = 1.895 (bound 2)

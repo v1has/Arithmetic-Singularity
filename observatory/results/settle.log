@@ -1,0 +1,7 @@
+cone d=j         n: worst settling time / most falls   10: 30/16   20: 63/28   40: 97/58   80: 244/112   160: 397/225
+half (ruler)     n: worst settling time / most falls   10: 5/19   20: 5/39   40: 6/94   80: 8/214   160: 10/492
+inverted 13-j    n: worst settling time / most falls   10: 103/18   20: 75/42   40: 54/125   80: 11/449   160: 11/1404
+waist |j-7|+2    n: worst settling time / most falls   10: 42/17   20: 52/32   40: 72/60   80: 184/114   160: 367/230
+constant 6       n: worst settling time / most falls   10: 5/10   20: 5/20   40: 5/40   80: 5/80   160: 5/160
+primes 2,3,5,7   n: worst settling time / most falls   10: 24/20   20: 23/36   40: 22/73   80: 26/157   160: 36/309
+even 2,4,6       n: worst settling time / most falls   10: 9/15   20: 16/35   40: 13/68   80: 19/137   160: 18/275

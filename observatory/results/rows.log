@@ -1,0 +1,5 @@
+heap/one:two recurrent cover 0.83 rows (s,d): 2^3 2^4 2^5
+heap/halfup:heap recurrent cover 0.72 rows (s,d): 1^3 1^1 1^2 1^1 1^4 1^1 1^2 1^1 1^3 1^1 1^2 1^1 1^5 1^1
+heap/one:heap recurrent cover 0.90 rows (s,d): 1^4 1^5 1^6 1^7 1^8
+heap/halfup:two recurrent cover 0.90 rows (s,d): 2^1 2^3 2^1 2^2 2^1 2^4 2^1
+4 hits among 491 systems

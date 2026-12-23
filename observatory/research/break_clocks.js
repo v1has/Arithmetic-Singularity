@@ -1,0 +1,9 @@
+/* What happens when the release rule stops being nested? D(c) = multiset of delays given to a batch of c counters.
+   Clock laws: D(c) is contained in D(c+1). With probability eps each D(c) is redrawn independently, which breaks the nesting. */
+let seed = 7; const R = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const med = a => a.sort((x, y) => x - y)[a.length >> 1];
+function run(D, n, W, cap) { let a = new Array(W).fill(0); for (let i = 0; i < n; i++) a[Math.floor(R() * W)]++; const step = x => { const c = x[0], b = x.slice(1); b.push(0); for (const e of D[c]) b[e - 1]++; return b; };
+  let pw = 1, lam = 1, tor = a.join(), h = step(a); while (tor !== h.join()) { if (pw === lam) { tor = h.join(); pw *= 2; lam = 0; } h = step(h); lam++; if (lam > cap) return null; }
+  let x = a, y = a; for (let i = 0; i < lam; i++) y = step(y); let mu = 0; while (x.join() !== y.join()) { x = step(x); y = step(y); mu++; } return [lam, mu]; }
+const W = +process.argv[2] || 12, SAM = 40, CAP = 60000, eps = (process.argv[3] || '0,.05,.1,.2,.4,.7,1').split(',').map(Number), ns = [12, 24, 48, 96, 192]; seed = 7 + 1000 * W; console.log('median cycle / settling time; ' + W + '-hour memory, ' + SAM + ' random laws per cell');
+for (const e of eps) { const row = []; for (const n of ns) { const L = [], T = []; for (let k = 0; k < SAM; k++) { const base = Array.from({ length: n }, () => 1 + Math.floor(R() * W)); const D = [[]]; for (let c = 1; c <= n; c++) D.push(R() < e ? Array.from({ length: c }, () => 1 + Math.floor(R() * W)) : base.slice(0, c)); const r = run(D, n, W, CAP); L.push(r ? r[0] : 1e9); T.push(r ? r[1] : 1e9); } row.push(`${med(L)}/${med(T)}`.padStart(12)); } console.log(`eps ${e.toFixed(2)}  n=${ns.join(',')}: ${row.join('')}`); }

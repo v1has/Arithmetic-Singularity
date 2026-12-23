@@ -1,0 +1,7 @@
+NEGATIVE  random maps: 0 false laws in 3000 attempts 
+NEGATIVE  the primes: no law
+POSITIVE  Kaprekar 3 digits, longest fall: n≡0 mod 2: 1/2n + 1 ; n≡1 mod 2: 1/2n + 1/2   [from n=4, 33 predictions correct]
+POSITIVE  Kaprekar 5 digits, even bases, second-smallest basin (truth 40n^2-80n-10): 40n^2 - 80n - 10   [from n=8, 5 predictions correct]
+POSITIVE  Bulgarian solitaire: single fixed point exactly at n = 6 10 15 21 28 (truth: triangular numbers); at 10: 12 steps
+POSITIVE  doubling mod n, recurrent: q   [from n=4, 395 predictions correct] | longest cycle: ord2(n)   [from n=4, 395 predictions correct] | longest fall: v2(n)   [from n=4, 395 predictions correct]
+POSITIVE  Kaprekar 4 digits, even bases, borrow-free recurrent states (truth C((q-1)/2,2) = q^2/8 - q/2 + 3/8): 1/8q^2 - 1/2q + 3/8   [from n=6, 60 predictions correct]

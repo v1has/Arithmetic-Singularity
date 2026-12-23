@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clockwork universes</title>
+<meta name="claude:search" content="An interactive mathematical observatory of arithmetic universes. Counters circle a vessel of rings and fall at a gate until the whole system locks into independent clocks. A visitor picks or draws a law, adds counters, breaks the law, tests claims by hunting for counterexamples, searches for laws with a wanted behaviour, and browses a survey of 491 number systems. Dark red instrument look; related to Bulgarian solitaire, juggling patterns and dynamical systems.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Clockwork universes</h1>
+  <nav class="scroll" aria-label="Sections"><a href="#universe">Universe</a><a href="#claims">Test a claim</a><a href="#search">Find a law</a><a href="#survey">Survey</a><a href="#notes">What is proved</a></nav>
+</header>
+
+<main>
+<section id="universe" aria-label="Universe">
+  <div class="stage">
+    <canvas id="vessel" role="img" aria-label="Rings stacked in levels, all touching at one gate. Counters travel round the rings and fall at the gate."></canvas>
+    <p id="state" aria-live="polite"></p>
+    <p class="tip">Drag to turn</p>
+  </div>
+  <div class="panel">
+    <p class="rule"><b>The only law.</b> Counters that reach the gate together are numbered 1, 2, 3… from the lowest up. Counter <i>j</i> goes to level <i>j</i> and returns after that level’s wait.</p>
+    <div class="row" id="presets" role="group" aria-label="Choose a law"></div>
+    <p id="about"></p>
+    <div>
+      <div class="lab"><span>Wait at each level</span><span id="hoverlaw">drag to write your own</span></div>
+      <canvas id="law" tabindex="0" role="slider" aria-label="Wait at each level. Left and right choose a level, up and down change its wait." aria-valuemin="1" aria-valuemax="32" aria-valuenow="1"></canvas>
+    </div>
+    <label class="lab" for="count"><span>Counters</span><output id="countv"></output></label>
+    <input id="count" type="range" min="1" max="160" value="60">
+    <label class="lab" for="broken"><span>Batch sizes that break the law</span><output id="brokenv"></output></label>
+    <input id="broken" type="range" min="0" max="100" step="5" value="0">
+    <label class="lab" for="speed"><span>Speed</span><output id="speedv"></output></label>
+    <input id="speed" type="range" min="1" max="40" value="5">
+    <div class="row"><button id="play" class="main">Pause</button><button id="one">One tick</button><button id="settle">Skip to the end</button><button id="scatter">Scatter again</button></div>
+  </div>
+</section>
+
+<section class="wide" aria-label="History">
+  <div class="lab big"><span>History: each column is a tick, each row a level</span><span id="legend"><i class="dot calm"></i>arrived on its own level <i class="dot fell"></i>fell to get there</span></div>
+  <canvas id="score" role="img" aria-label="Which levels were filled at each past tick"></canvas>
+  <dl id="facts"></dl>
+</section>
+
+<section class="wide two" id="claims">
+  <div><h2>Test a claim</h2><p>Pick a statement about the universe above. The instrument tries 300 random starts and stops at the first one that breaks it. Surviving 300 starts is evidence, not proof.</p></div>
+  <div><div id="claimlist"></div><p id="claimout" class="out" aria-live="polite">No claim tested yet.</p><button id="show" hidden>Watch the counterexample</button></div>
+</section>
+
+<section class="wide two" id="search">
+  <div><h2>Find a law</h2><p>Work backwards: say how the universe should behave, and the instrument searches random laws until one does it. It uses the number of counters set above.</p></div>
+  <div><div class="ask"><label for="goal">I want a law that</label><select id="goal"></select><label for="goalv" class="hide">Amount</label><input id="goalv" type="number" min="1"><span id="unit"></span><button id="find" class="main">Search</button></div><p id="findout" class="out" aria-live="polite">Nothing searched yet.</p></div>
+</section>
+
+<section class="wide" id="survey">
+  <h2>The survey that led here</h2>
+  <p>491 laws from five families, each measured at many sizes. Across: how fast the set of recurring states grows with the size of the universe. Up: how fast the longest fall grows. In theory random maps sit at ½ and ½; single random runs scatter widely around that, so only large departures mean anything. The four marked laws turned out to be clock universes.</p>
+  <div class="row" id="families" role="group" aria-label="Filter by family"></div>
+  <div class="atlas"><div class="plot"><svg id="map" role="img" aria-label="Scatter of surveyed laws"></svg><div id="hint" hidden></div></div>
+    <div class="card"><label for="pick">Open a law</label><input id="pick" list="ids" autocomplete="off"><datalist id="ids"></datalist><p id="lawtext"></p><canvas id="portrait" role="img" aria-label="Portrait of the chosen law"></canvas><p id="portraitnote"></p><label class="lab" for="size"><span>Size <i>n</i></span><output id="sizev"></output></label><input id="size" type="range"><ul id="found"></ul></div></div>
+</section>
+
+<section class="wide" id="notes">
+  <h2>What is proved, and what is not</h2>
+  <div class="cols">
+    <div><h3>Proved here</h3>
+      <p><b>Every clock law settles.</b> Two counters never reach the gate from the same level on the same tick, so renumbering can only keep a counter’s level or lower it. Levels cannot fall forever. Once nobody falls, level <i>j</i> repeats exactly every <i>d<sub>j</sub></i> ticks.</p>
+      <p><b>Levels freeze each other.</b> The levels that still move form an unbroken run, and their waits must all share a common factor of 2 or more. All levels below are full; all above are empty.</p>
+      <p><b>A published conjecture.</b> Eriksson, Jonsson and Sjöstrand conjectured in 2020 that the cycles of their generalised solitaire have the same limit shape as its fixed points. The clock picture proves it when the horizontal scale grows without bound. If the scale may stay bounded, it is false: with 2<i>k</i> counters, picking the lowest <i>k</i> layers swings between one heap of 2<i>k</i> and two heaps of <i>k</i> forever. The proof has not been refereed.</p></div>
+    <div><h3>Known before</h3>
+      <p>Bulgarian solitaire and its cycles (Brandt 1982; Akin and Davis 1985). General pick rules (Olson 2016). Fixed points of the layered game (Eriksson, Jonsson, Sjöstrand 2020). The three-at-a-time case with its multinomial counts (Hopkins 2024). The falling argument extends a classical one for solitaire.</p>
+      <h3>Measured only</h3>
+      <p>Universes seem to tolerate a little lawlessness. With up to about 10% of batch sizes broken, typical rhythms stay near 10 ticks. At 40% they grow quickly with the number of counters. We have no proof and no sharp threshold.</p></div>
+    <div><h3>Mathematics or art</h3>
+      <p><b>From the mathematics:</b> each ring’s circumference is its wait, so all counters move at one speed. Height is level. All rings touch at the gate because that is where counters are renumbered. Each fall drawn is a real drop in level.</p>
+      <p><b>Chosen by us:</b> colours, glow, even spacing between levels, and the moment within a tick when a fall is shown.</p>
+      <p><b>Portraits:</b> angle shares the disc among cycles by basin size, distance from the centre is steps left to fall. The order of states around the disc is a drawing choice.</p></div>
+  </div>
+</section>
+</main>
+<script src="clock.js"></script>
+<script src="graph.js"></script>
+<script src="systems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

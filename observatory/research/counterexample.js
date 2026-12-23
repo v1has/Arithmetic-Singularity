@@ -1,0 +1,2 @@
+/* Bounded scaling: L = {1..k}, n = 2k. The stable heaps are (1.5k, 0.5k); the cycle (2k) -> (k,k) -> (2k) never approaches them. */
+for (const k of [2, 10, 1000]) { let h = [2 * k], o = []; for (let t = 0; t < 4; t++) { o.push(h.join('+')); const c = h.reduce((a, p) => a + Math.min(p, k), 0); h = h.map(p => p - Math.min(p, k)).filter(Boolean).concat(c).sort((a, b) => b - a); } let z = [1.5 * k, .5 * k]; const c = k + .5 * k; console.log(`k=${k}: ${o.join(' -> ')} | stable ${z.join('+')} -> ${c}+${z[0] - k}`); }

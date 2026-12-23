@@ -1,0 +1,40 @@
+:root{color-scheme:dark;--bg:#1c0b0f;--deep:#140709;--line:#5a343a;--ink:#f3e7da;--dim:#c3a79f;--fall:#ff6242;--calm:#cfe6f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:4px 32px;align-items:baseline;justify-content:space-between;padding:14px max(16px,2.5vw);background:var(--deep)}
+h1{font-size:24px;line-height:1.1;margin:0;font-weight:600}h2{font-size:34px;line-height:1.08;margin:0 0 12px;font-weight:600;text-wrap:balance}h3{font-size:18px;margin:0 0 6px}
+nav{display:flex;gap:20px}.scroll{overflow-x:auto}nav a{flex:none;color:var(--dim);text-decoration:none;white-space:nowrap;padding:10px 0}nav a:hover{color:var(--ink)}
+#universe{display:grid;grid-template-columns:minmax(0,1fr) 380px;background:var(--deep)}
+.stage{position:relative;height:min(78vh,760px);min-height:460px}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#state{position:absolute;left:max(16px,2.5vw);top:14px;margin:0;font-size:22px;line-height:1.25;max-width:17em;pointer-events:none;text-shadow:0 0 12px var(--deep)}
+.tip{position:absolute;left:max(16px,2.5vw);bottom:10px;margin:0;color:var(--dim);font-size:14px;pointer-events:none}
+.panel{padding:18px 22px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.panel p{margin:0}.rule{color:var(--dim)}.rule b{color:var(--ink)}#about{font-size:15px;color:var(--dim);min-height:3em}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input[type=number],input[list]{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;min-height:40px;padding:6px 12px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+button.main{background:var(--fall);border-color:var(--fall);color:#1c0503;font-weight:600}
+select option{background:var(--bg)}
+:focus-visible{outline:2px solid var(--calm);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:-6px 0 0;accent-color:var(--fall)}
+.lab{display:flex;justify-content:space-between;gap:12px;font-size:15px}.lab>:last-child{color:var(--dim)}
+#law{display:block;width:100%;height:120px;touch-action:none;cursor:ns-resize;margin-top:4px}
+.wide{padding:clamp(24px,3.5vw,52px) max(16px,2.5vw)}.wide>p{max-width:68ch;margin:0 0 16px}
+.wide:nth-of-type(odd){background:var(--deep)}
+.big{flex-wrap:wrap;font-size:16px;margin-bottom:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 6px 0 14px}.calm{background:var(--calm)}.fell{background:var(--fall)}
+#score{display:block;width:100%;height:240px}
+#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 28px;margin:22px 0 0}#facts dt{color:var(--dim);font-size:15px}#facts dd{margin:0;font-size:26px;line-height:1.15}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px 48px}.two p{margin:0 0 12px}
+#claimlist{display:grid;gap:8px}#claimlist button{text-align:left}
+.out{font-size:19px;line-height:1.35;margin:16px 0 12px!important}
+.ask{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.ask input{width:90px}.ask select{max-width:100%}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.atlas{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;margin-top:18px}.plot{position:relative}
+#map{width:100%;height:560px;display:block;font-size:14px}#map text{fill:var(--dim)}#map .n{fill:var(--ink)}
+#hint{position:absolute;pointer-events:none;background:var(--ink);color:var(--deep);padding:6px 10px;border-radius:5px;font-size:14px;max-width:260px}
+.card input[list]{width:100%;margin-top:4px}.card p{margin:10px 0}#portrait{width:100%;aspect-ratio:1;display:block;max-width:460px;margin:auto}#portraitnote{color:var(--dim);font-size:15px}
+#found{padding-left:18px;margin:10px 0;font-size:15px}#found li{overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.cols p{margin:0 0 14px}
+@media(max-width:1000px){#universe,.two,.atlas{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);max-width:70ch}.stage{height:62vh;min-height:400px}#map{height:440px}}
+@media(max-width:560px){h2{font-size:28px}#state{font-size:18px}#facts dd{font-size:21px}}

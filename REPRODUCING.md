@@ -54,3 +54,12 @@ cd Arithmetic-Singularity
 git remote set-url origin https://github.com/v1has/Arithmetic-Singularity.git
 git push -u origin claude/dazzling-knuth-pr36he
 ```
+
+## Third investigation: the observatory
+```sh
+cd observatory
+./run_all.sh            # survey, blind tests, theorem checks, unit tests: about 30 s on 4 cores
+node test/browser.js    # drives the page in Chromium; needs Playwright
+python3 -m http.server  # then open http://localhost:8000 (the page fetches survey.json, so file:// will not do)
+```
+Findings and proofs are in `observatory/CLOCKWORK.md`; logs are in `observatory/results/`.

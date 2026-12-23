@@ -1,0 +1,7 @@
+/* Clock laws only: settling time and number of falls, worst over random starts */
+const R = (s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(11);
+const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
+const LAW = { 'cone d=j': j => j, 'half (ruler)': j => { let k = 1; while (j % 2 === 0) { j /= 2; k++; } return k; }, 'inverted 13-j': j => Math.max(1, 13 - j), 'waist |j-7|+2': j => Math.abs(j - 7) + 2, 'constant 6': j => 6, 'primes 2,3,5,7': j => [2, 3, 5, 7][j % 4], 'even 2,4,6': j => [2, 4, 6][j % 3] };
+for (const [name, d] of Object.entries(LAW)) { const o = []; for (const n of [10, 20, 40, 80, 160]) { let worst = 0, fmax = 0; for (let k = 0; k < 40; k++) { const W = 400, q = Array.from({ length: W }, () => []); /* counters start at random levels, one per (level, hour) */
+    const used = new Set(); let i = 0; while (i < n) { const j = 1 + Math.floor(R() * 2 * n), h = Math.floor(R() * d(j)); if (used.has(j + ',' + h)) continue; used.add(j + ',' + h); q[h].push(j); i++; }
+    let last = 0, falls = 0; for (let t = 0; t < 4000; t++) { const a = q[t % W].sort((x, y) => x - y); q[t % W] = []; a.forEach((j, r) => { if (j !== r + 1) { falls++; last = t; } q[(t + d(r + 1)) % W].push(r + 1); }); } worst = Math.max(worst, last); fmax = Math.max(fmax, falls); } o.push(`${n}: ${worst}/${fmax}`); } console.log(name.padEnd(16), 'n: worst settling time / most falls  ', o.join('   ')); }
