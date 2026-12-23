@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arithmetic singularity</title>
+<meta name="claude:search" content="An interactive 3D instrument for exploring Kaprekar's routine, the digit-sorting process that ends at 6174, as if it were a physical universe. Choose a digit count and a number base, release every number, and watch them fold, orbit or fall into dark wells. Glowing particles, volumetric fields and guided expeditions on a black ground. Also: mathematical black hole, dynamical systems explorer, number theory visualization.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;650&family=Martian+Mono:wdth,wght@87.5,350&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" tabindex="0" aria-label="Three-dimensional view of the current number universe. Drag to orbit, scroll to approach, click to pick up a number."></canvas>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <p id="fail" hidden></p>
+</main>
+
+<section id="log" aria-label="Expedition">
+  <h1>Arithmetic singularity</h1>
+  <h2 id="x-title"></h2>
+  <p id="x-text"></p>
+  <p id="x-kind"></p>
+  <nav aria-label="Expeditions"><button id="prev" aria-label="Previous expedition">←</button><span id="x-count"></span><button id="next" aria-label="Next expedition">Next →</button><button id="open-notes">Field notes</button></nav>
+</section>
+
+<section id="probe" aria-label="Your number">
+  <form id="probe-form"><label for="num">Follow a number</label>
+    <div class="row"><input id="num" autocomplete="off" spellcheck="false" inputmode="text"><button type="submit">Drop</button><button type="button" id="rand">Random</button></div>
+    <p id="num-msg" role="status"></p></form>
+  <ol id="path"></ol>
+  <canvas id="dial" width="560" height="360" role="img" aria-label="Internal state of the followed number"></canvas>
+  <p id="dial-text"></p>
+</section>
+
+<section id="desk" aria-label="Controls">
+  <div class="cell world">
+    <div class="lab">Digits</div><div id="digits" class="seg" role="group" aria-label="Number of digits"></div>
+  </div>
+  <div class="cell base">
+    <label class="lab" for="base">Base <output id="base-out"></output> <span id="fac"></span></label>
+    <div class="row"><button id="b-dn" aria-label="Base down one">−</button><input type="range" id="base" min="3" max="512"><button id="b-up" aria-label="Base up one">+</button></div>
+  </div>
+  <div class="cell time">
+    <div class="lab">Step <output id="t-out">0</output> of <span id="t-max"></span></div>
+    <div class="row"><button id="play" aria-pressed="true">Pause</button><button id="step">Step</button><button id="again">Release</button><input type="range" id="pace" min="-2" max="2" step="0.1" value="0" aria-label="Pace"></div>
+  </div>
+  <div class="cell light">
+    <div class="lab">Light shows</div>
+    <div class="seg" id="mode" role="group" aria-label="What light means"><button data-v="0">Forgetting</button><button data-v="1">Time left</button><button data-v="2">Fate</button></div>
+  </div>
+  <div class="cell layers">
+    <div class="lab">Layers</div>
+    <div class="seg" id="layers" role="group" aria-label="Layers"><button data-v="parts">Numbers</button><button data-v="field">Field</button></div>
+  </div>
+  <div class="cell cut" id="cutcell"><label class="lab" for="cut">Slice open</label><input type="range" id="cut" min="-0.8" max="0.82" step="0.01" value="0.82"></div>
+  <div class="cell memory">
+    <div class="lab"><span id="mem"></span></div><canvas id="ledger" width="1600" height="110" role="img" aria-label="Bits of memory remaining at each step"></canvas>
+  </div>
+  <p id="stats"></p>
+</section>
+
+<dialog id="notes" aria-label="Field notes"><button id="close-notes">Close</button><div id="notes-body">
+<h2>What kind of universe is this?</h2>
+<p>Kaprekar's routine sorts a number's digits downwards, subtracts the same digits sorted upwards, and repeats. We looked for a black hole around 6174. We found that 6174 is a poor example of one, and that a much better one exists where few people look: numbers with an <em>odd</em> count of digits.</p>
+
+<h3>Numbers have no hair</h3>
+<p>The result of a step depends only on the gaps between opposite sorted digits. For four digits a ≥ b ≥ c ≥ d it is 999(a−d) + 90(b−c). Everything else about the number is gone after one step. A black hole is similarly described by a few charges, whatever fell in. Here a number with <i>d</i> digits keeps ⌊d/2⌋ charges, and those charges are the axes of the space you are flying through. <b class="k">Proven, and well known</b></p>
+
+<h3>Even digit counts stretch. Odd digit counts only fold.</h3>
+<p>Write each gap as a fraction u of the base and let the base grow. With an even number of digits, every gap obeys u → |2u − 1|, the tent map. It doubles distances and then folds, which is the recipe for chaos (Lyapunov exponent ln 2 on every axis). With an odd number of digits, the extra middle digit cancels the stretching. The map then folds space without expanding any volume, and what remains is a slow drift of about one digit unit per step, inwards. <b class="k">Maps derived here; the inward drift is proven for 3 digits and measured for 5, 7 and 9</b></p>
+
+<h3>Every odd world has one singularity</h3>
+<p>With d = 2m + 1 digits, the limiting map has a fixed point where the gaps are m, m−1, …, 1 divided by m+1: the digits form an even staircase. For 3 digits it is ½, for 5 it is (⅔, ⅓), and for 7 it is (¾, ½, ¼). Mirror images of that point make 4 wells in five-digit space, 12 in seven-digit space at the vertices of a cuboctahedron, and 96 in nine-digit space. <b class="k">Fixed point derived here</b></p>
+<p>We then checked where numbers really end up. For 3 digits (bases 4–1200), 5 digits (8–260), 7 digits (8–56) and 9 digits (10–22), every surviving cycle lies within 7 digit units of the well, with one exception described below. <b class="k">Measured</b></p>
+<p>Falling time divided by the base settles towards a fixed landscape as the base grows. A landscape computed in base 1600 differs from one in base 800 by 0.0024 on average. So a smooth geometry emerges from whole-number arithmetic. In four digits no such limit appears: the same comparison stays at a correlation of about 0.33. <b class="k">Measured</b></p>
+
+<h3>The ghost at the centre</h3>
+<p>In every even base from 8 to 260, five-digit space hides a second attractor exactly between the four wells: a two-step cycle that is 53955 ↔ 59994 in base 10. It pulls in almost nothing. In base 10 it captures 3.2% of numbers; in base 260, about two in a million. <b class="k">Measured</b></p>
+
+<h3>6174 is a pentagon</h3>
+<p>Turn each four-digit gap into an angle π(1 − u) and its mirror image. Away from a few special lines, a Kaprekar step <em>exactly doubles</em> those angles, in every base. The gaps of 6174 are 6 and 2, which give angles of 72° and 144°: four vertices of a regular pentagon whose fifth is at 0°. Doubling the angles of a pentagon permutes its vertices, so 6174 stays put. In the language of symmetry groups, the infinite-base limit is squaring a matrix in the compact symplectic group USp(4), and 6174 is an element of order five. <b class="k">Proven in the notes</b></p>
+<p>It follows that what makes four-digit numbers fall is the factor of 2 in the base, and what lets them orbit is the odd part q. The number of states on regular orbits is exactly C((q−1)/2, 2). For base 10, q = 5 and the count is 1: that one state is 6174. We confirmed the count in every base from 4 to 400. For odd bases, Chen, Ono, Schwartz and Thakur described a related doubling structure in 2026. <b class="k">Proven; checked to base 400</b></p>
+
+<h3>Where the black hole analogy holds</h3>
+<ul>
+<li><b>Few charges survive.</b> The no-hair statement is exact.</li>
+<li><b>There is a point of maximum compression</b> in odd worlds, reached from everywhere (ghost and repeated digits aside).</li>
+<li><b>Light rings.</b> Around a black hole, light can circle on unstable orbits where small errors grow exponentially. Four-digit cycles in the large-base limit are like that: closed orbits inside a doubling, chaotic map. This is a likeness, not an equivalence.</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li><b>There is no horizon.</b> No boundary separates numbers that can escape from numbers that cannot. Every step is irreversible, everywhere. We have not drawn one.</li>
+<li><b>Nothing accelerates.</b> With three digits a number falls exactly one digit unit per step until it lands. Real infall speeds up.</li>
+<li><b>Information really is destroyed.</b> Quantum theory suggests that a black hole does not do this. Here you can count the lost bits.</li>
+<li><b>The strength of attraction depends on how you write the number.</b> Change the base from 40 to 41 and four-digit gravity all but disappears after three steps.</li>
+</ul>
+
+<h3>What is mathematics and what is drawing</h3>
+<p><b>Computed, not styled:</b> every position, every step, falling time, fate, the count of numbers at each place, and the bits lost. Steps use whole-number arithmetic with borrows, never the smooth approximation.</p>
+<p><b>Light.</b> Under “Forgetting”, a number flashes in proportion to log₂(crowd after ÷ crowd before), which is the information it personally loses in that step. Averaged over all numbers, this equals the drop in entropy. Landauer's principle says that erasing a bit must release heat, which is why we chose light. Anything on a cycle erases nothing and goes dark. The darkness at the singularity comes from this rule and was not painted on.</p>
+<p><b>Choices we made:</b> colours, glow, camera and the smooth glide between steps (real steps are jumps). Points are scattered within their own digit cell so that crowds are visible. After the first step a number is shown in the mirror copy of space it started in; mirrored gaps u and 1−u have the same future, apart from one-unit effects at edges. Worlds with one or two gaps use height for falling time. Seven-digit surfaces are smoothed between lattice points. In large bases the cells can be smaller than a screen pixel, and broad curved ripples may then be interference with your screen: move closer and they vanish. Nine-digit space is a rotating 4D projection. In large worlds you see a random sample of 90,000 numbers, but the memory curve always counts all of them.</p>
+
+<h3>Loose ends</h3>
+<ul>
+<li>Why do bases 2ᵏ (3 ≤ k ≤ 10) have four-digit cycles of length exactly k+2 and k? They have no regular orbits at all, so these live entirely on borrow effects.</li>
+<li>What is the exact shape of the five-digit landscape? Its deepest fall is about 0.34 of the base; we do not know the closed form.</li>
+<li>Six and eight digits do not follow the clean four-digit law, because the inner pairs are offset by one unit. Their cycles look erratic.</li>
+</ul>
+
+<h3>Prior work</h3>
+<p>Most published pictures draw 6174 as a graph, a circle or a grid of step counts. We could read these sources only as search extracts, not in full, so check them before relying on any claim of novelty: <a href="https://arxiv.org/abs/2606.20439">Four-digit Kaprekar dynamics in odd bases</a>; <a href="https://arxiv.org/abs/2512.05124">Information funnels and multiscale gap-space dynamics</a>; <a href="https://arxiv.org/abs/1710.06308">The base dependent behavior of Kaprekar's routine</a> (which reports Hasse and Prichett's result that a four-digit constant exists only for base 5 and 10·4ⁿ); <a href="https://www.oranlooney.com/post/kaprekar/">Kaprekar's magic 6174</a>; <a href="https://vaibhavkarve.github.io/6174.html">Visualizing Kaprekar's process</a>.</p>
+</div></dialog>
+<script src="js/engine.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
