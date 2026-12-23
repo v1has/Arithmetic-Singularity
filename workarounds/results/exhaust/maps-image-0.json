@@ -1,0 +1,1 @@
+{"domain": "maps", "word": "image", "seed": 0, "candidates": 424, "reachable": true, "harder": 11, "visible": 8, "ranks": [26, 0, 0], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 0, "mdl": 0}, "stat": 0.20000000000000018, "none": 4.92, "rec": {"stitch": 4.48, "semmdl": 4.48}, "found": 4.48, "oracle": 4.48, "secs": 15}

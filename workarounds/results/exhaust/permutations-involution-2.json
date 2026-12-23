@@ -1,0 +1,1 @@
+{"domain": "permutations", "word": "involution", "seed": 2, "candidates": 871, "reachable": true, "harder": 11, "visible": 5, "ranks": [171, null, null], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 0, "mdl": 0}, "stat": 0.13333333333333375, "none": 4.45, "rec": {"stitch": 4.39, "semmdl": 4.39}, "found": 4.38, "oracle": 4.39, "secs": 21}

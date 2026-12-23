@@ -1,0 +1,1 @@
+{"domain": "permutations", "word": "exceedance", "seed": 2, "candidates": 763, "reachable": true, "harder": 13, "visible": 4, "ranks": [1, 1, 1], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 0, "mdl": 0}, "stat": 1.3166666666666664, "none": 5.84, "rec": {"stitch": 4.31, "semmdl": 4.31}, "found": 4.3, "oracle": 4.31, "secs": 22}

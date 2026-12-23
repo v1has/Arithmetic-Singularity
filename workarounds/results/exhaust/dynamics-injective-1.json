@@ -1,0 +1,1 @@
+{"domain": "dynamics", "word": "injective", "seed": 1, "candidates": 856, "reachable": true, "harder": 7, "visible": 2, "ranks": [64, 0, 0], "rank_rec": {"stitch": null, "semmdl": 3, "semfreq": 1, "mdl": 24}, "stat": 0.11666666666666714, "none": 4.31, "rec": {"stitch": null, "semmdl": 4.31}, "found": 4.15, "oracle": 4.15, "secs": 15}

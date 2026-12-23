@@ -1,0 +1,1 @@
+{"domain": "maps", "word": "idempotent", "seed": 1, "candidates": 420, "reachable": true, "harder": 11, "visible": 7, "ranks": [0, 0, 0], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 0, "mdl": 0}, "stat": 0.6166666666666663, "none": 5.64, "rec": {"stitch": 4.45, "semmdl": 4.45}, "found": 4.45, "oracle": 4.45, "secs": 13}

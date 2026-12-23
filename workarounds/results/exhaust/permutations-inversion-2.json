@@ -1,0 +1,1 @@
+{"domain": "permutations", "word": "inversion", "seed": 2, "candidates": 546, "reachable": false, "harder": 16, "visible": 0, "ranks": [null, null, null], "rank_rec": {"stitch": null, "semmdl": null, "semfreq": null, "mdl": null}, "stat": 0.20000000000000018, "none": 7.68, "rec": {"stitch": null, "semmdl": 7.68}, "found": 7.62, "oracle": 4.38, "secs": 27}

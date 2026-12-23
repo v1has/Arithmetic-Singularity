@@ -1,0 +1,1 @@
+{"domain": "maps", "word": "twostep", "seed": 1, "candidates": 203, "reachable": true, "harder": 31, "visible": 0, "ranks": [0, 0, 0], "rank_rec": {"stitch": null, "semmdl": null, "semfreq": null, "mdl": null}, "stat": 3.366666666666667, "none": 6.19, "rec": {"stitch": 6.36, "semmdl": 5.32}, "found": 4.36, "oracle": 4.36, "secs": 16}

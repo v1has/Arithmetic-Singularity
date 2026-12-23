@@ -1,0 +1,1 @@
+{"domain": "dynamics", "word": "enters", "seed": 1, "candidates": 674, "reachable": true, "harder": 16, "visible": 9, "ranks": [0, 0, 0], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 0, "mdl": 0}, "stat": 1.3833333333333337, "none": 5.48, "rec": {"stitch": 4.07, "semmdl": 4.07}, "found": 4.07, "oracle": 4.07, "secs": 12}

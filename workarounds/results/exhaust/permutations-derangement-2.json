@@ -1,0 +1,1 @@
+{"domain": "permutations", "word": "derangement", "seed": 2, "candidates": 871, "reachable": true, "harder": 8, "visible": 4, "ranks": [258, null, null], "rank_rec": {"stitch": 0, "semmdl": 1, "semfreq": 0, "mdl": 0}, "stat": 0.1999999999999993, "none": 4.45, "rec": {"stitch": 4.32, "semmdl": 4.45}, "found": 4.25, "oracle": 4.28, "secs": 21}

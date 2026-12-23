@@ -1,0 +1,1 @@
+{"domain": "maps", "word": "hasfixed", "seed": 1, "candidates": 445, "reachable": true, "harder": 19, "visible": 8, "ranks": [5, 1, 0], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 0, "mdl": 0}, "stat": 0.31666666666666643, "none": 4.75, "rec": {"stitch": 4.43, "semmdl": 4.43}, "found": 4.43, "oracle": 4.43, "secs": 18}

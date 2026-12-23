@@ -1,0 +1,1 @@
+{"domain": "permutations", "word": "none", "seed": 5, "candidates": 881, "reachable": false, "harder": 0, "visible": 0, "ranks": [null, null, null], "rank_rec": {"stitch": null, "semmdl": null, "semfreq": null, "mdl": null}, "stat": 0.10000000000000009, "none": 4.29, "rec": {"stitch": null, "semmdl": 4.28}, "found": 4.29, "oracle": 4.29, "secs": 22}

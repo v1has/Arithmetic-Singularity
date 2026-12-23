@@ -1,0 +1,1 @@
+{"domain": "maps", "word": "injective", "seed": 1, "candidates": 446, "reachable": true, "harder": 12, "visible": 4, "ranks": [0, 7, 0], "rank_rec": {"stitch": 0, "semmdl": 4, "semfreq": 0, "mdl": 0}, "stat": 0.20000000000000018, "none": 4.51, "rec": {"stitch": 4.28, "semmdl": 4.43}, "found": 4.28, "oracle": 4.28, "secs": 14}

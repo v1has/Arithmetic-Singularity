@@ -1,0 +1,1 @@
+{"domain": "dynamics", "word": "image", "seed": 0, "candidates": 827, "reachable": true, "harder": 9, "visible": 3, "ranks": [5, 0, 0], "rank_rec": {"stitch": null, "semmdl": 3, "semfreq": 0, "mdl": 3}, "stat": 0.31666666666666643, "none": 4.23, "rec": {"stitch": null, "semmdl": 4.2}, "found": 4.08, "oracle": 4.08, "secs": 26}

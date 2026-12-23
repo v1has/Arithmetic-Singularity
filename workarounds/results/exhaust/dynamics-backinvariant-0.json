@@ -1,0 +1,1 @@
+{"domain": "dynamics", "word": "backinvariant", "seed": 0, "candidates": 808, "reachable": true, "harder": 8, "visible": 7, "ranks": [0, 0, 0], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 1, "mdl": 0}, "stat": 0.40000000000000036, "none": 5.22, "rec": {"stitch": 4.15, "semmdl": 4.15}, "found": 4.15, "oracle": 4.15, "secs": 27}

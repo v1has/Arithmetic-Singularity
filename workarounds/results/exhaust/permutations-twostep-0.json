@@ -1,0 +1,1 @@
+{"domain": "permutations", "word": "twostep", "seed": 0, "candidates": 582, "reachable": true, "harder": 17, "visible": 0, "ranks": [0, 0, 0], "rank_rec": {"stitch": null, "semmdl": null, "semfreq": null, "mdl": null}, "stat": 2.1833333333333336, "none": 7.76, "rec": {"stitch": 7.74, "semmdl": 6.14}, "found": 4.32, "oracle": 4.32, "secs": 21}

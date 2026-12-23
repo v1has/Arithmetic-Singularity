@@ -1,0 +1,1 @@
+{"domain": "modular", "word": "none", "seed": 3, "candidates": 595, "reachable": false, "harder": 0, "visible": 0, "ranks": [null, null, null], "rank_rec": {"stitch": null, "semmdl": null, "semfreq": null, "mdl": null}, "stat": 0.10000000000000009, "none": 4.09, "rec": {"stitch": null, "semmdl": 4.07}, "found": 4.07, "oracle": 4.09, "secs": 30}

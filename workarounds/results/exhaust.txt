@@ -1,0 +1,48 @@
+88 materially deficient corpora, 30 words; 24 complete; 82 have the hidden word among the candidates; candidates per corpus 590.0 seconds 19.0
+recovered in first place:
+  every    +0.42 (+0.26 to +0.57)
+  stitch   +0.40 (+0.25 to +0.54)
+  mdl      +0.36 (+0.24 to +0.49)
+  semfreq  +0.49 (+0.35 to +0.63)
+  semmdl   +0.42 (+0.28 to +0.56)
+  every - semmdl +0.00 (-0.17 to +0.20)   every - stitch +0.02 (-0.17 to +0.22)
+  no trace in any workaround (n=21): every 0.43  stitch 0.00  mdl 0.00  semfreq 0.00  semmdl 0.00
+  some trace (n=67): every 0.42  stitch 0.52  mdl 0.48  semfreq 0.64  semmdl 0.55
+share of the oracle saving on unseen statements: every +0.72 (+0.59 to +0.82)   semmdl +0.56 (+0.44 to +0.69)   stitch +0.47 (+0.34 to +0.60)
+detection AUC, saving on training statements, hidden against complete: 0.88  complete stat 0.12 hidden 0.61  unseen saving on complete 0.03
+by word (first places of n): every / stitch / semmdl
+  dynamics     backinvariant  n=3 every 3 stitch 3 semmdl 3   traces 7.7  reachable True
+  dynamics     enters         n=3 every 3 stitch 1 semmdl 3   traces 6.7  reachable True
+  dynamics     holdsfixed     n=3 every 3 stitch 3 semmdl 3   traces 8.0  reachable True
+  dynamics     image          n=3 every 3 stitch 0 semmdl 0   traces 2.3  reachable True
+  dynamics     injective      n=3 every 1 stitch 1 semmdl 1   traces 2.3  reachable True
+  dynamics     invariant      n=3 every 3 stitch 3 semmdl 3   traces 8.3  reachable True
+  dynamics     nonempty       n=2 every 0 stitch 0 semmdl 0   traces 1.0  reachable True
+  dynamics     twostep        n=3 every 3 stitch 0 semmdl 0   traces 0.0  reachable True
+  maps         constant       n=3 every 0 stitch 0 semmdl 0   traces 1.7  reachable True
+  maps         hasfixed       n=3 every 1 stitch 2 semmdl 2   traces 7.3  reachable True
+  maps         idempotent     n=3 every 3 stitch 3 semmdl 3   traces 7.3  reachable True
+  maps         image          n=3 every 2 stitch 1 semmdl 1   traces 4.0  reachable True
+  maps         injective      n=3 every 1 stitch 2 semmdl 2   traces 5.0  reachable True
+  maps         involution     n=3 every 1 stitch 2 semmdl 1   traces 3.7  reachable True
+  maps         samevalue      n=2 every 0 stitch 0 semmdl 0   traces 0.0  reachable True
+  maps         twostep        n=3 every 3 stitch 0 semmdl 0   traces 0.0  reachable True
+  modular      annihilates    n=3 every 3 stitch 1 semmdl 2   traces 5.3  reachable True
+  modular      associate      n=3 every 0 stitch 0 semmdl 0   traces 0.3  reachable True
+  modular      divides        n=3 every 0 stitch 0 semmdl 2   traces 5.0  reachable True
+  modular      one            n=3 every 0 stitch 1 semmdl 1   traces 3.0  reachable True
+  modular      square         n=3 every 0 stitch 3 semmdl 3   traces 5.7  reachable True
+  modular      unit           n=3 every 0 stitch 1 semmdl 2   traces 6.0  reachable True
+  modular      zero           n=3 every 0 stitch 0 semmdl 0   traces 1.0  reachable True
+  permutations cover          n=3 every 0 stitch 0 semmdl 0   traces 0.0  reachable False
+  permutations derangement    n=3 every 0 stitch 3 semmdl 0   traces 3.7  reachable True
+  permutations exceedance     n=3 every 1 stitch 2 semmdl 3   traces 4.3  reachable True
+  permutations inversion      n=3 every 0 stitch 0 semmdl 0   traces 0.0  reachable False
+  permutations involution     n=3 every 0 stitch 3 semmdl 1   traces 3.3  reachable True
+  permutations least          n=3 every 0 stitch 0 semmdl 1   traces 2.7  reachable True
+  permutations twostep        n=3 every 3 stitch 0 semmdl 0   traces 0.0  reachable True
+paired difference in share of the oracle saving: every - semmdl +0.15 (+0.05 to +0.25)   every - stitch +0.24 (+0.12 to +0.37)
+without the word twostep (n=79): first places every 0.35 semmdl 0.47 stitch 0.44
+first places where no workaround has a trace: {'twostep': 9} of {'injective': 1, 'twostep': 9, 'samevalue': 2, 'associate': 2, 'zero': 1, 'cover': 3, 'inversion': 3}
+  share of the oracle saving without twostep: every +0.68 (+0.56 to +0.80)  semmdl +0.57 (+0.43 to +0.71)
+  when "every" returns another word, its share of the oracle saving: 0.48 over 45 ; dropped by the first, cheapest round: 18

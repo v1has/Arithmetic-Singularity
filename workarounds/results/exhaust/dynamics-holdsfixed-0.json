@@ -1,0 +1,1 @@
+{"domain": "dynamics", "word": "holdsfixed", "seed": 0, "candidates": 808, "reachable": true, "harder": 8, "visible": 6, "ranks": [0, 0, 0], "rank_rec": {"stitch": 0, "semmdl": 0, "semfreq": 1, "mdl": 0}, "stat": 0.7166666666666668, "none": 4.63, "rec": {"stitch": 4.03, "semmdl": 4.03}, "found": 4.03, "oracle": 4.03, "secs": 29}

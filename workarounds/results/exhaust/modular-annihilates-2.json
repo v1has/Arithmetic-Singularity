@@ -1,0 +1,1 @@
+{"domain": "modular", "word": "annihilates", "seed": 2, "candidates": 347, "reachable": true, "harder": 29, "visible": 6, "ranks": [0, 0, 0], "rank_rec": {"stitch": 1, "semmdl": 1, "semfreq": 1, "mdl": 5}, "stat": 1.7666666666666666, "none": 5.61, "rec": {"stitch": 4.04, "semmdl": 4.92}, "found": 4.06, "oracle": 4.06, "secs": 18}

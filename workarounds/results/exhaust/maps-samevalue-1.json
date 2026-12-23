@@ -1,0 +1,1 @@
+{"domain": "maps", "word": "samevalue", "seed": 1, "candidates": 389, "reachable": true, "harder": 3, "visible": 0, "ranks": [211, null, null], "rank_rec": {"stitch": null, "semmdl": null, "semfreq": null, "mdl": null}, "stat": 0.15000000000000036, "none": 5.09, "rec": {"stitch": null, "semmdl": 5.06}, "found": 5.06, "oracle": 4.34, "secs": 9}

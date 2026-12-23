@@ -69,3 +69,10 @@ Findings and proofs are in `observatory/CLOCKWORK.md`, the comparison with prior
 PY=<python with concepts/tools/requirements-main.txt> sh concepts/run_all.sh
 ```
 About 6 minutes. Needs numpy and Node only; the concept pools are stored. Rebuilding them needs a FERMAT clone, and the Popper test needs Popper: see `concepts/run_all.sh` and `concepts/TOOLS.md`. `concepts/proof.lean` checks with Lean 4.37.1 alone.
+
+## Fifth investigation: workarounds
+```
+cd workarounds
+PY=<python with concepts/tools/requirements-main.txt> sh run_all.sh <new results directory>
+```
+About 55 minutes on 4 cores; needs a C++ compiler. Without a directory it keeps the stored blocks and only redoes the reports. `$PY test.py` alone takes a few seconds. `Recovered.lean` checks with Lean 4.37.1 alone. Predictions are in `workarounds/PROTOCOL_5.md`, committed before the evaluation; findings are in `workarounds/FINDINGS.md`.

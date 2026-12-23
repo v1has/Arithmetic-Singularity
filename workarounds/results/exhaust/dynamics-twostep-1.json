@@ -1,0 +1,1 @@
+{"domain": "dynamics", "word": "twostep", "seed": 1, "candidates": 456, "reachable": true, "harder": 17, "visible": 0, "ranks": [0, 2, 0], "rank_rec": {"stitch": null, "semmdl": null, "semfreq": null, "mdl": null}, "stat": 1.8500000000000005, "none": 6.31, "rec": {"stitch": 5.13, "semmdl": 5.13}, "found": 4.06, "oracle": 4.06, "secs": 16}

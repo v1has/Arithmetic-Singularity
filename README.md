@@ -14,6 +14,7 @@ Open `index.html` in any WebGL2 browser. There is no build step and no dependenc
 | `INVESTIGATION_2.md` | Second investigation: ghost basin proof, corrections, comparison with the literature |
 | [`observatory/`](observatory/CLOCKWORK.md) | Third investigation: a survey of 491 arithmetic laws, the clock theorem it led to, and a second interactive instrument. Also a [comparison with prior work](observatory/PRIOR_NOTE.md) and a [study of automated "interestingness"](observatory/INTERESTINGNESS.md). The Kaprekar checkpoint is commit `bf1c069`. |
 | [`concepts/`](concepts/FINDINGS.md) | Fourth investigation: which existing discovery tools to reuse, and a test of whether concepts that worked in other fields help find real laws |
+| [`workarounds/`](workarounds/FINDINGS.md) | Fifth investigation: do recurring, over-complicated formulas reveal a missing concept? A pre-registered test; the answer is no, not reliably |
 | `js/engine.js` | Exact integer dynamics, basins, entropy |
 | `js/scene.js` | WebGL2 renderer |
 | `js/app.js` | Interface and expeditions |

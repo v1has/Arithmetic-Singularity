@@ -1,0 +1,1 @@
+{"domain": "maps", "word": "involution", "seed": 1, "candidates": 448, "reachable": true, "harder": 6, "visible": 1, "ranks": [10, 46, null], "rank_rec": {"stitch": null, "semmdl": 43, "semfreq": 27, "mdl": 74}, "stat": 0.13333333333333286, "none": 4.38, "rec": {"stitch": null, "semmdl": 4.38}, "found": 4.38, "oracle": 4.24, "secs": 14}
