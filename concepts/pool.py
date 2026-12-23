@@ -42,7 +42,8 @@ def ev(rule, xs, p):
         if x.pred and y.pred:
             m = p['shared_vars']
             if x.ar + y.ar - len(m) > 3: return None
-            A, B = joint(x.t, y.t, m); return 1, A & B
+            A, B = joint(x.t, y.t, m); t = A & B; po = [i for i in range(x.ar) if i not in m]; nq = y.ar - len(m); sh = sorted(m)
+            return 1, t.transpose([po.index(i) if i in po else len(po) + nq + sh.index(i) for i in range(x.ar)] + [len(po) + i for i in range(nq)])   # FERMAT's order: first predicate's arguments, then the rest
         if not x.pred and x.ar:
             j = p['output_to_input_map'].get(0)
             if j is None or x.ar + y.ar - 1 > 3: return None
