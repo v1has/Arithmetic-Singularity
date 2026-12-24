@@ -1,0 +1,30 @@
+40 blocks, 300 corpora where the hidden word mattered, 3522 statements made harder
+1a  FAILS  first place, one longer solution minus one shortest: up to +2 -0.09 (-0.14 to -0.05), up to +4 -0.14 (-0.19 to -0.10)
+1b  FAILS  benefit, same: -0.07 (-0.13 to +0.00), -0.09 (-0.14 to -0.03)
+2   FAILS  trace, five longer minus five shortest +0.01 (-0.00 to +0.02)
+3a  HOLDS  trace, five shortest minus one +0.17 (+0.14 to +0.20)
+3b  HOLDS  first place, same +0.06 (+0.02 to +0.09)
+3c  HOLDS  benefit, same +0.08 (+0.03 to +0.14)
+4   FAILS  five solutions minus five times the statements: first place -0.07 (-0.13 to -0.02), benefit -0.06 (-0.11 to +0.00)
+5a  HOLDS  written-out definitions: trace 0.91, after full shortening +0.77 (+0.74 to +0.80), lost +0.14 (+0.12 to +0.16)
+5b  HOLDS  same solved statements, never longer, better choice of formula: first place +0.32 (+0.25 to +0.38), benefit +0.18 (+0.12 to +0.26); sizes 4.73 and 4.78; trace 0.45 against 0.24
+6   FAILS  trace, five times the search: one solution -0.02 (-0.04 to +0.00), five +0.03 (+0.01 to +0.04)
+7   FAILS  benefit, five greedy minus five shortest -0.42 (-0.53 to -0.31)
+8   FAILS  benefit, trying every short meaning minus the best of the several-solution methods -0.01 (-0.11 to +0.06)
+9   HOLDS  textbook: several +0.19 (+0.15 to +0.23), better choice +0.18 (+0.15 to +0.20), random: several +0.14 (+0.10 to +0.18), better choice +0.23 (+0.18 to +0.27)
+control: padding changes trace by +0.00 (+0.00 to +0.00), first place of Stitch by -0.15 (-0.20 to -0.10)
+
+nulls: "no meaningful gain" only if the whole interval is below the bar
+  1a near        -0.09 (-0.14 to -0.05)  no meaningful gain
+  1a far         -0.14 (-0.19 to -0.10)  no meaningful gain
+  1b near        -0.07 (-0.13 to +0.00)  no meaningful gain
+  1b far         -0.09 (-0.14 to -0.03)  no meaningful gain
+  2              +0.01 (-0.00 to +0.02)  no meaningful gain
+  3c             +0.08 (+0.03 to +0.14)  gain shown
+  4 first place  -0.07 (-0.13 to -0.02)  no meaningful gain
+  4 benefit      -0.06 (-0.11 to +0.00)  no meaningful gain
+
+where the trace goes, of 3522 statements made harder: kept by one shortest formula 24%; regained by keeping 25 equally short ones +20%; five at five times the search 44%; best choice among short formulas for solved statements 45%; definition written out and shortened 77%; as written 91%; not solved at all by the solver 24%
+
+suppression by optimisation itself (1a or 1b, and 2): NOT SUPPORTED
+keeping several solutions is useful downstream (3c and 4): NOT SUPPORTED

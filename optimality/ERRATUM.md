@@ -14,3 +14,9 @@ Written 24 December 2026, **before the corrected run**.
 - The corrected run is the result. The faulty one is kept in `results/faulty/`.
 - I have seen the faulty scores, so this is not a blind rerun. What I expect: 5a loses more traces and may fail; 5b still holds; the claims on longer, several and greedy solutions do not change.
 - `test.py` now checks that a stored meaning is shortened fully. That check fails on the old code.
+
+## Outcome (added after the corrected run)
+- **Shortening:** written-out definitions now keep a trace in 77% of statements, not 90%. 5a still holds its bar, but the loss is 14 points, not 2.
+- **Choice among short formulas:** 5b still holds, more clearly (first place +0.32, was +0.27).
+- **Claim 9 changes from fails to holds.** It had missed its bar narrowly (+0.14 against 0.15) and now passes (+0.18).
+- **All other claims keep their verdict,** and no figure for them moved by more than 0.03. Both headline verdicts stay "not supported".
