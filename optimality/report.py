@@ -1,6 +1,6 @@
 """python report.py <dir>   tables over corpora where the hidden word mattered (at least 3 of 60 statements got harder)"""
 import sys, json, glob, collections, numpy as np
-ORDER = ['short1', 'ties5', 'ties25', 'near1', 'near5', 'near25', 'far1', 'far5', 'pad1', 'greedy1', 'greedy5', 'more', 'big1', 'big5', 'author', 'author5', 'author99']; ME = ('semfreq', 'semmdl', 'stitch')
+ORDER = ['short1', 'ties5', 'ties25', 'near1', 'near5', 'near25', 'far1', 'far5', 'pad1', 'greedy1', 'greedy5', 'more', 'big1', 'big5', 'pick', 'author', 'author5', 'author99']; ME = ('semfreq', 'semmdl', 'stitch')
 def load(p, **kw): return [x for f in sorted(glob.glob(p + '/*.jsonl')) for x in map(json.loads, open(f)) if all(x[k] == v for k, v in kw.items())]
 def mat(R): return [x for x in R if x['harder'] >= 3]
 def boot(R, f, k=1000, seed=0):
@@ -14,7 +14,7 @@ def gain(R, k):
     if k.endswith('25:stitch'): return float('nan')
     return sum(x['none'] - x['value'][k] for x in R) / sum(x['none'] - x['value']['oracle'] for x in R)
 def ci(R, f): lo, hi = boot(R, f); return f'{f(R):+.2f} ({lo:+.2f} to {hi:+.2f})'
-CON = [('several, equally short', 'ties5', 'short1'), ('many, equally short', 'ties25', 'ties5'), ('one, longer by up to 2', 'near1', 'short1'), ('one, longer by up to 4', 'far1', 'short1'), ('one, padded to the same length', 'pad1', 'short1'), ('five, longer by up to 2 against five shortest', 'near5', 'ties5'), ('five, longer by up to 4 against five shortest', 'far5', 'ties5'), ('one greedy', 'greedy1', 'short1'), ('five greedy against five shortest', 'greedy5', 'ties5'), ('five times the statements', 'more', 'short1'), ('five solutions against five times the statements', 'ties5', 'more'), ('one, five times the search', 'big1', 'short1'), ('five shortest, five times the search', 'big5', 'ties5'), ('author, shortened fully against as written', 'author99', 'author'), ('author shortened against solver', 'author99', 'short1')]
+CON = [('several, equally short', 'ties5', 'short1'), ('many, equally short', 'ties25', 'ties5'), ('one, longer by up to 2', 'near1', 'short1'), ('one, longer by up to 4', 'far1', 'short1'), ('one, padded to the same length', 'pad1', 'short1'), ('five, longer by up to 2 against five shortest', 'near5', 'ties5'), ('five, longer by up to 4 against five shortest', 'far5', 'ties5'), ('one greedy', 'greedy1', 'short1'), ('five greedy against five shortest', 'greedy5', 'ties5'), ('five times the statements', 'more', 'short1'), ('five solutions against five times the statements', 'ties5', 'more'), ('one, five times the search', 'big1', 'short1'), ('five shortest, five times the search', 'big5', 'ties5'), ('author, shortened fully against as written', 'author99', 'author'), ('author shortened against solver', 'author99', 'short1'), ('concept-aware choice among short formulas', 'pick', 'short1'), ('concept-aware choice against five shortest', 'pick', 'ties5')]
 def table(R, title):
     M = mat(R); print(f'\n=== {title}: {len(M)} corpora where the hidden word mattered, of {len(R)}; {sum(x["harder"] for x in M)} harder statements, {sum(x["unsolved"] for x in M)} not solved')
     print('            size  over  forms/st  parts | trace  where not needed | first place: freq  semmdl stitch | share of oracle benefit: freq semmdl stitch | secs')

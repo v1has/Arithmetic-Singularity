@@ -63,6 +63,8 @@ def block(name, vocab, seed, out, only=None, conds=None):
         # an author who thinks with the hidden word and writes its definition out, then shortens with a window of so many symbols. Uses the hidden word: a reference, not a method
         au = [spell(q[1], w, body) for q in a]; X['author'] = [[tidy(f)] for f in au]
         for win in (5, 99): X[f'author{win}'] = [[tidy(peephole(s, f, win, r))] for f in au]
+        # same statements as short1, never longer, but where the author's shortened formula is as short, take that one: only the choice differs
+        X['pick'] = [[] if not x else y if size(y[0]) <= size(x[0]) else x for x, y in zip(X['short1'], X['author99'])]
         cache = {}; row = dict(domain=name, vocab=vocab, seed=seed, word=w, arity=d.words[w].ndim - 1, reach=reach, harder=sum(hard), unsolved=sum(o is None for o in opt), opt_beaten=sum(o is not None and size(f[0]) < o for o, f in zip(opt, X['author99'])), cond={}); P = {}
         for c, x in X.items():
             m = Multi(d, voc, x, wk, cache); n = len(train); pr = lambda i: hk in m.per[i]; H = [i for i in range(n) if hard[i]]; E_ = [i for i in range(n) if not hard[i] and x[i]]; l = [size(f) for i in range(n) for f in x[i]]
