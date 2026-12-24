@@ -24,3 +24,11 @@ Written December 2026, before any code or experiment in this directory. **Read**
 2. **Longer formulas have more parts.** More traces of the hidden word mean nothing unless compared with traces where the word is not needed, and unless recovery improves.
 3. **Score several solutions the established way** (best-of-task), or the comparison is unfair to existing tools.
 4. **Separate *erased* from *never there*.** An author who thinks with a concept and spells it out leaves traces that optimisation may remove. A solver that never had the concept may leave none at any length.
+
+## Added while the evaluation was running (24 December 2026, results not seen)
+| Work | What it says | Bearing on us | Basis |
+|---|---|---|---|
+| **Librarian**, [Kovačič and others 2025](https://arxiv.org/abs/2506.11058) | Samples K joint refactorings of several programs and keeps the one with the smallest total description length; larger K gives better compression | Choosing solutions **jointly**, so that they share structure, is an existing method, with language models | Read in part |
+| **CBM-Cortex**, [Zhang and Hou, 22 December 2026](https://arxiv.org/abs/2612.36184) | When *mother* and *father* repeatedly fill the same place in otherwise identical rules, a new predicate for their union is introduced, and checked on training graphs | Recurrence used to invent a missing concept, judged on unseen queries. Does not vary how solutions are found | Read in part |
+
+A search for a study that varies the number of solutions per task (DreamCoder keeps five) and measures abstraction recovery found none. That is a limited search, not proof of absence.
