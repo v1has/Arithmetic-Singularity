@@ -1,0 +1,3 @@
+// node shot.js out.png file.html query [w h wait]  — contact-sheet helper for the sketches
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const jobs=JSON.parse(process.argv[2]);
+await Promise.all(jobs.map(async j=>{const p=await b.newPage({viewport:{width:j.w||480,height:j.h||300}});p.on('pageerror',e=>console.log(j.o,e.message));p.on('console',m=>/error/i.test(m.type())&&console.log(j.o,m.text()));await p.goto('file://'+__dirname+'/'+j.f+'?'+(j.q||''),{timeout:90000});await p.waitForTimeout(j.t||300);console.log(j.o,(await p.title()).slice(0,300));await p.screenshot({path:j.o,timeout:90000});}));await b.close()})()

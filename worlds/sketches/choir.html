@@ -1,0 +1,8 @@
+<!DOCTYPE html><title>Sketch 3: choir</title><style>body{margin:0;background:#efe6d6}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script>
+// Counters come back after d_j ticks, renumbered on arrival. Rows are ticks, columns are places in the queue; colour is how far a counter is from its final place.
+const Q=new URLSearchParams(location.search),d=(Q.get('d')||'3,4,2,5,3,7,4,6,5,8,3,9,5,7,6,11,4,8').split(',').map(Number),N=+(Q.get('N')||40);c.width=innerWidth*2;c.height=innerHeight*2;const x=c.getContext('2d');
+let a=[];for(let i=0;i<N;i++)a.push({at:Math.floor(i*i*.17%23),j:-1,h:[]});const T=150,w=c.width/T,H=c.height/(d.length+1);x.lineCap='round';
+const final={};let ev=[];for(let t=0;t<T*4;t++){const r=a.filter(k=>k.at==t).sort((p,q)=>p.j-q.j);r.forEach((k,i)=>{const e={t,j:i,from:k.j,pt:k.pt};ev.push(e);k.j=i;k.pt=t;k.at=t+(d[i]||i+1)})}
+for(const e of ev){if(e.t>=T)continue;const X=e.t*w+w/2,Y=c.height-(e.j+1)*H,fell=e.from>=0&&e.from!=e.j;if(e.from>=0){x.strokeStyle=fell?'#c8372d':'rgba(29,78,137,.35)';x.lineWidth=fell?3:1.5;const X0=e.pt*w+w/2,Y0=c.height-(e.from+1)*H;x.beginPath();x.moveTo(X0,Y0);x.bezierCurveTo((X0+X)/2,Y0-H*.7,(X0+X)/2,Y-H*.7,X,Y);x.stroke()}
+ x.fillStyle=`hsl(${20+d[e.j]*31} 60% 42%)`;x.beginPath();x.arc(X,Y,Math.min(w,H)*.34,0,7);x.fill()}
+</script>

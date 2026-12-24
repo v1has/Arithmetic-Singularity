@@ -1,0 +1,34 @@
+<!DOCTYPE html><title>Sketch 1: hollow</title><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script>
+const Q=new URLSearchParams(location.search),q=(k,d)=>+(Q.get(k)??d);
+const gl=c.getContext('webgl2',{preserveDrawingBuffer:true});c.width=innerWidth;c.height=innerHeight;
+const fs=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 R;uniform vec3 P,H;uniform vec2 A;uniform float rad,eps,mid,N,box;uniform int style;
+#define S(a,b){float t=max(a,b);b=min(a,b);a=t;}
+vec3 law(vec3 g){float e=eps,a=g.x,b=g.y,c=g.z-e,d=1.-e-g.z,f=1.-e-g.y,h=1.-g.x;
+ if(mid>.5){float m=mid; // seven digits, the middle one is m
+  S(a,b)S(c,d)S(f,h)S(a,c)S(b,f)S(d,h)S(a,b)S(c,d)S(f,h)S(b,c)S(d,f)S(c,d)S(b,c)S(d,f) // sort six
+  float v[7]=float[7](a,b,c,d,f,h,m);for(int i=6;i>0;i--)if(v[i]>v[i-1]){float t=v[i];v[i]=v[i-1];v[i-1]=t;}
+  return vec3(v[0]-v[6],v[1]-v[5],v[2]-v[4]);}
+ S(a,b)S(c,d)S(f,h)S(a,c)S(b,f)S(d,h)S(a,b)S(c,d)S(f,h)S(b,c)S(d,f)S(c,d)S(b,c)S(d,f)
+ return vec3(a-h,b-f,c-d);}
+vec3 so(vec3 q){S(q.x,q.y)S(q.y,q.z)S(q.x,q.y)return q;}
+float gen;
+float D(vec3 v){v=abs(v);return box>.5?max(v.x,max(v.y,v.z)):length(v);}
+float map(vec3 p){vec3 g=so(abs(mod(p+1.,2.)-1.));float s=1.,m=-1.;gen=0.;
+ for(float i=0.;i<N;i++){float d=(rad-D(g-H))*s;if(d>m){m=d;gen=i;}g=law(g);s*=.5;}return m;}
+vec3 pal(float t){return .5+.5*cos(6.283*(vec3(.0,.33,.67)+t));}
+void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;float cy=cos(A.x),sy=sin(A.x),cp=cos(A.y),sp=sin(A.y);
+ vec3 f=vec3(sy*cp,sp,cy*cp),r=vec3(cy,0,-sy),up=cross(f,r),d=normalize(f*1.1+r*u.x+up*u.y);
+ float t=0.,k=0.,m=0.;for(;k<220.;k++){m=map(P+d*t);if(m<.0004*(1.+t)||t>12.)break;t+=m;}
+ vec3 p=P+d*t;float G=gen;vec2 e=vec2(.0006*(1.+t),0);
+ vec3 n=normalize(vec3(map(p-d*.002+e.xyy)-map(p-d*.002-e.xyy),map(p-d*.002+e.yxy)-map(p-d*.002-e.yxy),map(p-d*.002+e.yyx)-map(p-d*.002-e.yyx)));
+ float ao=0.;for(float i=1.;i<5.;i++)ao+=clamp(map(p+n*.05*i)/(.05*i),0.,1.);ao/=4.;
+ vec3 L=normalize(vec3(.5,.8,.3));float l=.5+.5*dot(n,L);
+ vec3 al=mix(vec3(.93,.90,.84),pal(.08+G*.11),.42);
+ vec3 sky=vec3(.80,.88,.93);
+ vec3 col=al*(.25+.75*l)*(.25+.9*ao);col=mix(sky,col,exp(-t*.28));
+ o=vec4(pow(col,vec3(.9)),1);}`;
+const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))document.title='ERR '+gl.getShaderInfoLog(h);gl.attachShader(p,h)}gl.linkProgram(p);gl.useProgram(p);
+const u=n=>gl.getUniformLocation(p,n);gl.uniform2f(u('R'),c.width,c.height);gl.uniform3f(u('H'),q('hx',.6),q('hy',1/3),q('hz',.2));gl.uniform3f(u('P'),q('x',.6),q('y',.3333),q('z',.2));gl.uniform2f(u('A'),q('yaw',.6),q('pitch',.2));gl.uniform1f(u('rad'),q('r',.2));gl.uniform1f(u('eps'),q('e',0));gl.uniform1f(u('mid'),q('m',.5));gl.uniform1f(u('N'),q('n',8));gl.uniform1f(u('box'),q('box',0));
+gl.viewport(0,0,c.width,c.height);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();document.title+=' ok';
+</script>
