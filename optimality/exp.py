@@ -2,7 +2,7 @@
 For each hidden word: the same 60 statements, solved in many ways; each set of solutions then proposes one new word; the word is judged on 80 unseen statements."""
 import sys, json, time, zlib, collections
 from domains2 import *
-CONDS = dict(short1=(0, 0), ties5=(0, 5), ties25=(0, 25), near1=(2, 1), near5=(2, 5), near25=(2, 25), far1=(4, 1), far5=(4, 5), far25=(4, 25)); FAIL = 16; BUD = 60000; EB = 20000
+CONDS = dict(short1=(0, 0), ties5=(0, 5), ties25=(0, 25), near1=(2, 1), near5=(2, 5), near25=(2, 25), far1=(4, 1), far5=(4, 5)); FAIL = 16; BUD = 60000; EB = 20000
 class Multi:
     """solutions per statement: list of lists of formulas; opt: shortest size known to this solver, or None"""
     def __init__(s, d, voc, sols, wk, cache):
@@ -54,13 +54,15 @@ def block(name, vocab, seed, out, only=None, conds=None):
             if c == 'short1': continue
             t = time.time(); X[c] = [smp.sample(p['t'], o, sl, r, k) or [x[0]] if o else [] for p, o, x in zip(train, opt, X['short1'])]; T[c] = time.time() - t
             if k == 25: X[c] = [q if not x or any(size(f) == size(x[0]) for f in q) else q + x for q, x in zip(X[c], X['short1'])]
-        for c in ('far1', 'far5'): X['pad' + c[3:]] = [[pad(x[0], size(f), r) for f in fs] if x else [] for x, fs in zip(X['short1'], X[c])]
+        for c in ('far1',): X['pad' + c[3:]] = [[pad(x[0], size(f), r) for f in fs] if x else [] for x, fs in zip(X['short1'], X[c])]
         fr = lambda p: tuple(v for v in range(3) if not (d.inst(d.project(p, [u for u in range(3) if u != v]), [u for u in range(3) if u != v]) == p).all()); t = time.time(); tb = [bits(p['t']) for p in train]; vs = [fr(x) for x in tb]
         X['greedy1'] = [[f] if (f := gr.solve(x, v)) else [] for x, v in zip(tb, vs)]; T['greedy1'] = time.time() - t; t = time.time(); X['greedy5'] = [list(dict.fromkeys(f for _ in range(5) if (f := gr.solve(x, v, r)))) for x, v in zip(tb, vs)]; T['greedy5'] = time.time() - t
         t = time.time(); q = [s.solve(p['t'], r) for p in more]; T['more'] = time.time() - t; X['more'] = X['short1'] + [[tidy(x[1])] if x else [] for x in q]
+        # the same solver with five times the search budget
+        t = time.time(); sb = Solver(d, voc, 5 * BUD, seed); q = [sb.solve(p['t'], r) for p in train]; X['big1'] = [[tidy(x[1])] if x else [] for x in q]; T['big1'] = time.time() - t; t = time.time(); zb = Sampler(sb); X['big5'] = [zb.sample(p['t'], size(x[0]), 0, r, 5) or x if x else [] for p, x in zip(train, X['big1'])]; T['big5'] = T['big1'] + time.time() - t; del zb, sb
         # an author who thinks with the hidden word and writes its definition out, then shortens with a window of so many symbols. Uses the hidden word: a reference, not a method
         au = [spell(q[1], w, body) for q in a]; X['author'] = [[tidy(f)] for f in au]
-        for win in (4, 6, 9, 99): X[f'author{win}'] = [[tidy(peephole(s, f, win, r))] for f in au]
+        for win in (5, 99): X[f'author{win}'] = [[tidy(peephole(s, f, win, r))] for f in au]
         cache = {}; row = dict(domain=name, vocab=vocab, seed=seed, word=w, arity=d.words[w].ndim - 1, reach=reach, harder=sum(hard), unsolved=sum(o is None for o in opt), opt_beaten=sum(o is not None and size(f[0]) < o for o, f in zip(opt, X['author99'])), cond={}); P = {}
         for c, x in X.items():
             m = Multi(d, voc, x, wk, cache); n = len(train); pr = lambda i: hk in m.per[i]; H = [i for i in range(n) if hard[i]]; E_ = [i for i in range(n) if not hard[i] and x[i]]; l = [size(f) for i in range(n) for f in x[i]]
