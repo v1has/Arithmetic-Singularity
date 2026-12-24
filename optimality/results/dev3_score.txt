@@ -1,0 +1,20 @@
+12 blocks, 89 corpora where the hidden word mattered, 981 statements made harder
+1a  FAILS  first place, one longer solution minus one shortest: up to +2 -0.07 (-0.17 to +0.02), up to +4 -0.18 (-0.31 to -0.04)
+1b  FAILS  benefit, same: -0.02 (-0.12 to +0.07), -0.23 (-0.45 to -0.07)
+2   FAILS  trace, five longer minus five shortest +0.01 (-0.00 to +0.02)
+3a  HOLDS  trace, five shortest minus one +0.13 (+0.09 to +0.17)
+3b  FAILS  first place, same +0.07 (-0.02 to +0.16)
+3c  FAILS  benefit, same +0.03 (-0.05 to +0.12)
+4   FAILS  five solutions minus five times the statements: first place -0.11 (-0.21 to -0.01), benefit -0.07 (-0.15 to +0.02)
+5a  HOLDS  written-out definitions: trace 0.89, after full shortening +0.81 (+0.75 to +0.87), lost +0.08 (+0.05 to +0.11)
+5b  HOLDS  same solved statements, never longer, better choice of formula: first place +0.35 (+0.26 to +0.44), benefit +0.21 (+0.10 to +0.30); sizes 4.58 and 4.61; trace 0.51 against 0.28
+6   FAILS  trace, five times the search: one solution -0.02 (-0.07 to +0.01), five +0.01 (-0.01 to +0.02)
+7   FAILS  benefit, five greedy minus five shortest -0.43 (-0.57 to -0.34)
+8   FAILS  benefit, trying every short meaning minus the best of the several-solution methods +0.06 (-0.07 to +0.14)
+9   HOLDS  textbook: several +0.19 (+0.15 to +0.23), better choice +0.26 (+0.21 to +0.30), random: several +0.06 (+0.04 to +0.08), better choice +0.21 (+0.18 to +0.24)
+control: padding changes trace by +0.00 (+0.00 to +0.00), first place of Stitch by -0.22 (-0.29 to -0.15)
+
+where the trace goes, of 981 statements made harder: kept by one shortest formula 28%; regained by keeping 25 equally short ones +16%; five at five times the search 42%; best choice among short formulas for solved statements 51%; definition written out and shortened 81%; as written 89%; not solved at all by the solver 21%
+
+suppression by optimisation itself (1a or 1b, and 2): NOT SUPPORTED
+keeping several solutions is useful downstream (3c and 4): NOT SUPPORTED

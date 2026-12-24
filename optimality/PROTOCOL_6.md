@@ -1,5 +1,4 @@
 # Protocol 6: does optimising solutions suppress evidence of missing concepts?
-**DRAFT, not yet the registered version: the second development run is still going.**
 Committed together with `score.py`, after tuning on six development domains and **before any run on the four evaluation domains**. Not edited afterwards.
 
 ## Question
@@ -17,6 +16,7 @@ Same language, solver and meaning-based judging as [`../workarounds`](../workaro
 | `big1`, `big5` | Shortest formulas from five times the search budget |
 | `pad1` | **Control:** `short1` made as long as `far1` with parts such as "a and a", which add no meaning |
 | `more` | **Control:** five times as many statements, one shortest formula each |
+| `pick` | **Reference, uses the hidden word:** the same solved statements as `short1`, never longer, but with the author's shortened formula wherever it is as short. Only the choice of formula differs |
 | `author`, `author5`, `author99` | **Reference, uses the hidden word:** a solution that uses the word, with its definition written out; then shortened by replacing any part of up to 5, or 99, symbols by a shortest equivalent |
 
 **Ways of proposing a word** from the solutions: frequency; compression by meaning (`semmdl`); Stitch. With several solutions per statement the last two use *best-of-task* scoring, as DreamCoder and Stitch do: only the best solution counts, less its extra length. **Baselines without solutions:** try every short meaning (cost 2 to 4) as a word; a random one; the hidden word itself.
@@ -42,22 +42,26 @@ Same language, solver and meaning-based judging as [`../workarounds`](../workaro
 | 3c | They bring more benefit (interval above 0) | **fails** |
 | 4 | Several solutions beat simply having five times the statements, in first place or benefit | **fails** |
 | 5a | **Shortness and concepts are compatible:** full shortening of written-out definitions loses at most 0.20 of traces and leaves at least 0.65 | holds |
-| 5b | At like size, those formulas recover the word far more often than the solver's (lower bound at least 0.20) | holds |
-| 6 | **Search is a limit:** five times the budget adds at least 0.05 traces | EXPECT6 |
+| 5b | **The choice among short solutions matters:** `pick` over `short1`, first place (lower bound at least 0.10) and benefit (interval above 0) | holds |
+| 6 | **Search is a limit:** five times the budget adds at least 0.05 traces | **fails** |
 | 7 | Greedy solutions bring more benefit than shortest ones | **fails** |
 | 8 | Several-solution methods, at their best, bring more benefit than trying every short meaning | **fails** |
-| 9 | 3a and 5b in traces (at least +0.05 and +0.20) hold for textbook and random words alike | holds |
+| 9 | 3a (at least +0.05) and `pick` over `short1` in traces (at least +0.15) hold for textbook and random words alike | holds |
 
 ## What would count as an answer
 - "Optimising itself suppresses useful structure" is **supported** only if (1a or 1b) and 2 hold.
 - "Keeping alternatives is worth it downstream" is **supported** only if 3c and 4 hold.
 - If 5a and 5b hold while 1 and 2 fail, the loss lies in **which** short solution is found and kept, not in shortness.
+- **A failed claim is not proof of no effect.** For 1a, 1b, 2, 3c and 4 we say "no meaningful gain" only if the whole interval is below +0.10 (0.05 for claim 2). Otherwise we say "not detected".
+- `pick` and `author` know the hidden word. They show what short solutions *can* contain. They are not a method, and 5b does not say that a solver without the word could make the same choice.
 
-## Development results that shaped this (`results/dev1.txt`, `results/dev2.txt`)
+## Development results that shaped this (`results/dev1.txt`, `dev2.txt`, `dev3.txt`)
 - An audit of the last phase showed its "shortest" formulas were often not shortest and its lost traces mostly due to search and ties (`results/audit.txt`). That is why ties, budget and shortening are separate conditions here.
 - I expected longer solutions to help. In development they did worse.
 - **The benefit measure was changed during development.** Averaging a ratio per corpus gave +0.22 for claim 3c. Pooling, which is less noisy, gave +0.03. Pooling was adopted; it is the less favourable choice.
-- `big1` and `big5` were added after the first development run.
+- `big1` and `big5` were added after the first development run. I expected more search to add traces; it did not.
+- `pick` was added after the second, because the author's formulas also covered statements the solver could not solve, which made the first form of 5b unfair. The bars in 5b and 9 were set after seeing the third.
+- The pattern of holding and failing claims was the same in the second and third development sets.
 
 ## Not done, and why
 - **Language-model solutions:** a model already knows the hidden words (injective, triangle-free) by name, so traces in its answers would not show that anything was discovered.
