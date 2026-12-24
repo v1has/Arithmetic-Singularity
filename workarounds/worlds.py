@@ -27,6 +27,9 @@ class Dom:
         """meaning of a word table up to argument order (and complement)"""
         k = t.ndim - 1; m = s.project(s.valid, range(k)); q = [t.transpose([0] + [1 + i for i in p]) for p in itertools.permutations(range(k))]; q = q + [~u & m for u in q] if neg else q; return bytes([k]) + min(np.packbits(u).tobytes() for u in q)
 def size(f): return (QC if len(f[0]) == 2 and f[0] in OPS else 1) + sum(size(a) for a in f[1:] if isinstance(a, tuple))
+def lookup(s, t):
+    """index of a stored meaning, or -1. Holds the array while C++ reads it: with pack(...).ctypes.data NumPy may free the table first (it did for tables over 1024 bytes)"""
+    return s.find(L.hash(s.h, t.ctypes.data))
 class Solver:
     """all meanings a vocabulary can express, cheapest first, up to a budget of distinct meanings"""
     def __init__(s, dom, voc, budget, seed=0, maxcost=12):

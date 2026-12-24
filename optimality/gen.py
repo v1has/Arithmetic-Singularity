@@ -71,7 +71,7 @@ def peephole(s, f, window, r):
         for k in r.permutation(len(P)):
             p, g = P[k]
             if size(g) > window or leaf(g): continue
-            i = s.find(L.hash(s.h, pack(s.d.ev(g, s.voc)).ctypes.data))
+            i = lookup(s, pack(s.d.ev(g, s.voc)))
             if i >= 0 and s.cost[i] < size(g): f = put(f, p, s.expr(i, r)); done = False; break
         if done: return f
 def subst(f, m):

@@ -4,7 +4,7 @@ import sys, json, zlib
 from gen import *
 name, seed = sys.argv[1], int(sys.argv[2]); d = {f.__name__: f for f in D.DEV + D.EVAL}[name](); r = np.random.default_rng([seed, 9, zlib.crc32(name.encode())]); full = Solver(d, d.vocab(), 60000, seed); C = dict(harder=0, trace=0, gone=0, unsolved=0, author_shorter=0, author_equal=0, author_longer=0, gone_author_shorter=0, trace_author_shorter=0, unsolved_author=0, best_trace=0, best_gone=0, tie=0, only_gone=0, bad=0)
 for w in d.words:
-    voc = d.vocab((w,)); s = Solver(d, voc, 60000, seed); hk = d.key(d.words[w]); wk = known_keys(d, voc); i = s.find(L.hash(s.h, pack(d.inst(d.words[w], range(d.words[w].ndim - 1))).ctypes.data)); body = s.expr(i, r) if i >= 0 else d.defs[w][1]
+    voc = d.vocab((w,)); s = Solver(d, voc, 60000, seed); hk = d.key(d.words[w]); wk = known_keys(d, voc); i = lookup(s, pack(d.inst(d.words[w], range(d.words[w].ndim - 1)))); body = s.expr(i, r) if i >= 0 else d.defs[w][1]
     vis = lambda f: any((m := meaning(d, g, d.vocab())) and m[0] == hk for g in subs(f))
     for p in statements(d, full, r, 60):
         a = full.solve(p['t'], r); b = s.solve(p['t'], r)

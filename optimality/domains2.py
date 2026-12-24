@@ -27,9 +27,9 @@ def groupoids(N=110):
             for b in range(m): A[i, a, b, q[a, b]] = True
     return Dom('groupoids', [m for m, _ in W], dict(mul=A, eq=np.array([np.eye(n, dtype=bool) & (np.arange(n) < m) for m, _ in W])), dict(central=(1, ('ay', ('ez', ('and', ('mul', x, y, z), ('mul', y, x, z))))), rdivides=(2, ('ez', ('mul', z, x, y))), commute=(2, ('ez', ('and', ('mul', x, y, z), ('mul', y, x, z)))), leftunit=(1, ('ay', ('mul', x, y, y))), absorbs=(1, ('ay', ('and', ('mul', x, y, x), ('mul', y, x, x)))), ldivides=(2, ('ez', ('mul', x, z, y))),
         commutative=(0, ('ax', ('ay', ('ez', ('and', ('mul', x, y, z), ('mul', y, x, z)))))), band=(0, ('ax', ('mul', x, x, x)))))
-def strings(n=6):
+def strings(n=6, lens=(3, 4, 5, 6)):
     """words over two letters, one of three lengths; lt: position order, a: letter at the position is 'a'"""
-    W = [w for m in (3, 4, 5, 6) for w in itertools.product((0, 1), repeat=m)]; A = np.zeros((len(W), n), bool)
+    W = [w for m in lens for w in itertools.product((0, 1), repeat=m)]; A = np.zeros((len(W), n), bool)
     for i, w in enumerate(W): A[i, :len(w)] = w
     s = np.array([len(w) for w in W]); k = np.arange(n); m = k[None] < s[:, None]; return Dom('strings', list(s), dict(lt=(k[:, None] < k)[None] & m[:, :, None] & m[:, None], a=A, eq=np.eye(n, dtype=bool)[None] & m[:, :, None]), dict(first=(1, ('ay', ('not', ('lt', y, x)))), last=(1, ('ay', ('not', ('lt', x, y)))), next=(2, ('and', ('lt', x, y), ('az', ('not', ('and', ('lt', x, z), ('lt', z, y)))))), same=(2, ('and', ('imp', ('a', x), ('a', y)), ('imp', ('a', y), ('a', x)))),
         seenbefore=(1, ('ey', ('and', ('lt', y, x), ('a', y)))), startsa=(0, ('ex', ('and', ('a', x), ('ay', ('not', ('lt', y, x)))))), sorted=(0, ('ax', ('ay', ('imp', ('and', ('lt', x, y), ('a', x)), ('a', y))))), inversion=(2, ('and', ('lt', x, y), ('and', ('a', x), ('not', ('a', y)))))))

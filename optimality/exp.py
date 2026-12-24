@@ -47,7 +47,7 @@ def block(name, vocab, seed, out, only=None, conds=None):
     for w in (only or d.words):
         r = np.random.default_rng([seed, zlib.crc32(f'{name}{vocab}{w}'.encode())]); B = statements(d, full, r, 380); test, train, more = B[:80], B[80:140], B[140:]
         voc = d.vocab((w,)); s = Solver(d, voc, BUD, seed); hk = d.key(d.words[w]); wk = known_keys(d, voc); smp, gr = Sampler(s), Greedy(s); T = {}; X = {}; t0 = time.time()
-        i = s.find(L.hash(s.h, pack(d.inst(d.words[w], range(d.words[w].ndim - 1))).ctypes.data)); body = s.expr(i, r) if i >= 0 else d.defs[w][1]; reach = int(s.cost[i]) if i >= 0 else None
+        i = lookup(s, pack(d.inst(d.words[w], range(d.words[w].ndim - 1)))); body = s.expr(i, r) if i >= 0 else d.defs[w][1]; reach = int(s.cost[i]) if i >= 0 else None
         bits = lambda p: np.unpackbits(p.view(np.uint8), bitorder='little')[:d.valid.size].reshape(d.valid.shape).astype(bool)
         a = [full.solve(p['t'], r) for p in train]; t = time.time(); b = [s.solve(p['t'], r) for p in train]; T['short1'] = time.time() - t; X['short1'] = [[tidy(q[1])] if q else [] for q in b]; opt = [size(x[0]) if x else None for x in X['short1']]; hard = [o is None or o > q[0] for o, q in zip(opt, a)]
         for c, (sl, k) in CONDS.items():

@@ -3,10 +3,10 @@ from exp import *; import report
 r = np.random.default_rng(1); n = collections.Counter()
 for name in ALL:
     for v in ('textbook', 'random'):
-        d = domain(name, v, 1); full = Solver(d, d.vocab(), 20000, 1); w = list(d.words)[int(r.integers(len(d.words)))]; s = Solver(d, d.vocab((w,)), 20000, 1); voc = s.voc; z = Sampler(s); g = Greedy(s); i = s.find(L.hash(s.h, pack(d.inst(d.words[w], range(d.words[w].ndim - 1))).ctypes.data)); body = s.expr(i, r) if i >= 0 else d.defs[w][1]
+        d = domain(name, v, 1); full = Solver(d, d.vocab(), 20000, 1); w = list(d.words)[int(r.integers(len(d.words)))]; s = Solver(d, d.vocab((w,)), 20000, 1); voc = s.voc; z = Sampler(s); g = Greedy(s); i = lookup(s, pack(d.inst(d.words[w], range(d.words[w].ndim - 1)))); body = s.expr(i, r) if i >= 0 else d.defs[w][1]
         for p in statements(d, full, r, 8):
             tt = np.unpackbits(p['t'].view(np.uint8), bitorder='little')[:d.valid.size].reshape(d.valid.shape).astype(bool); same = lambda f: (d.ev(f, voc) == tt).all(); a = full.solve(p['t'], r); b = s.solve(p['t'], r); e = spell(a[1], w, body); assert same(e) and w not in words_in(e); n['author'] += 1
-            for win in (4, 9, 99): f = peephole(s, e, win, r); assert same(f) and size(f) <= size(e); n['shortened'] += 1
+            for win in (4, 9, 99): f = peephole(s, e, win, r); assert same(f) and size(f) <= size(e); n['shortened'] += 1; b_ = pack(tt); k_ = s.find(L.hash(s.h, b_.ctypes.data)); assert win < 99 or k_ < 0 or size(f) == s.cost[k_], (name, 'a stored meaning must be shortened fully')
             vs = tuple(k for k in range(3) if not (d.inst(d.project(tt, [u for u in range(3) if u != k]), [u for u in range(3) if u != k]) == tt).all())
             for q in (None, r): f = g.solve(tt, vs, q); assert f is None or same(f); n['greedy'] += f is not None
             if not b: continue

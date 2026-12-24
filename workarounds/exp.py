@@ -44,7 +44,7 @@ for kind, w in conds:
     def canonical(f):
         """rewrite every subformula to the first formula found for its meaning"""
         if not any(isinstance(a, tuple) for a in f[1:]): return f
-        i = s.find(L.hash(s.h, pack(d.ev(f, voc)).ctypes.data)); return s.expr(i) if i >= 0 else (f[0],) + tuple(canonical(a) for a in f[1:])
+        i = lookup(s, pack(d.ev(f, voc))); return s.expr(i) if i >= 0 else (f[0],) + tuple(canonical(a) for a in f[1:])
     T = {}; Q = {}
     for m, g in dict(random=c.random, freq=c.freq, mdl=c.mdl, stitch=c.stitch, canon_stitch=lambda r: c.stitch(r, canonical), semfreq=c.semfreq, semmdl=c.semmdl, diversity=c.diversity, excess=lambda r: c.excess(null, r), excess_mdl=lambda r: c.excess_mdl(null, r)).items(): t = time.time(); Q[m] = g(rnd); T[m] = time.time() - t
     # cheapest new meaning, wherever it occurs or not
@@ -53,7 +53,7 @@ for kind, w in conds:
         t = s.table(i); vs = [v for v in range(3) if dep[i] >> v & 1]; q = d.project(t, vs); k = d.key(q)
         if k not in c.wordkeys: Q['simplest'] = [(0, k, q)]; break
     row = dict(domain=NAME, seed=SEED, ties=TIES, gen=GEN, budget=BUD, qc=QC, kind=kind, word=w, classes=s.N, tried=s.tried)
-    if kind != 'complete' and w: i = s.find(L.hash(s.h, pack(d.inst(d.words[w], range(d.words[w].ndim - 1))).ctypes.data)); row['workaround'] = int(s.cost[i]) if i >= 0 else None
+    if kind != 'complete' and w: i = lookup(s, pack(d.inst(d.words[w], range(d.words[w].ndim - 1)))); row['workaround'] = int(s.cost[i]) if i >= 0 else None
     if kind == 'hidden': row['harder'] = sum(b is not None and (q is None or q[0] > b[0]) for b, q in zip(r0, r)); row['harder_solved'] = sum(b is not None and q is not None and q[0] > b[0] for b, q in zip(r0, r)); row['visible'] = sum(hk in se for _, se in c.per)
     row['stat'] = dict(fail=sum(q is None for q in r) / TRAIN, meancost=float(np.mean([q[0] if q else FAIL for q in r])), **{m: (float(Q[m][0][0]) if Q[m] else 0.) for m in Q if m not in ('random', 'simplest')})
     row['rank'] = {m: next((i for i, q in enumerate(v) if q[1] == hk), None) for m, v in Q.items()} if w else {}

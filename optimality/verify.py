@@ -9,6 +9,9 @@ AX = dict(graphs=lambda B: [all_([X], z3.Not(B['E'](X, X))), all_([X, Y], B['E']
     groupoids=lambda B: [all_([X, Y], ex([W], B['mul'](X, Y, W))), (lambda q: all_([X, Y, W, q], z3.Implies(z3.And(B['mul'](X, Y, W), B['mul'](X, Y, q)), W == q)))(z3.FreshConst(U))],
     strings=lambda B: order(B['lt']) + [all_([X, Y], z3.Or(B['lt'](X, Y), X == Y, B['lt'](Y, X)))])
 V.axioms = lambda name, B: AX[name](B)
+def fresh(d, name):
+    """larger or many more structures of the same kind, with the same words"""
+    e = dict(graphs=lambda: graphs(7, 300), posets=lambda: posets(6, 300), groupoids=lambda: groupoids(1500), strings=lambda: strings(8, (2, 7, 8)))[name](); return Dom(name, list(e.sizes), e.base, d.defs)
 def main(name, vocab):
     d = domain(name, vocab, 0); full = Solver(d, d.vocab(), BUD, 0); seen = {}
     for w in d.words:
@@ -21,9 +24,9 @@ def main(name, vocab):
                 for q in subs(g):
                     m = meaning(d, q, voc)
                     if m and m[0] == hk: seen.setdefault((w, q), 0); seen[w, q] += 1
-    T = collections.Counter(); bad = []
+    T = collections.Counter(); bad = []; e = fresh(d, name); ev = e.vocab()
     for (w, q), n in sorted(seen.items(), key=lambda x: -x[1])[:80]:
-        z_ = V.prove(name, d.defs, {b: v.ndim - 1 for b, v in d.base.items() if b != 'eq'}, q, d.defs[w][1], d.defs[w][0]); T[z_] += 1
-        if z_ != 'proved': bad.append((w, q, z_))
-    print(name, vocab, len(seen), 'distinct traces;', dict(T), flush=True); [print('    ', *b) for b in bad[:8]]
-if __name__ == '__main__': main(*sys.argv[1:])
+        z_ = V.prove(name, d.defs, {b: v.ndim - 1 for b, v in d.base.items() if b != 'eq'}, q, d.defs[w][1], d.defs[w][0]); t = e.ev(q, ev); ok = e.key(e.project(t, V.matter(e, t, sorted(V.free(q))))) == e.key(e.words[w]); u = 'proved in general' if z_ == 'proved' else 'holds on larger finite structures, Z3: ' + z_ if ok else 'FAILS on larger structures'; T[u] += 1
+        if z_ != 'proved': bad.append((w, q, u))
+    F_ = collections.Counter(b[0] for b in bad if 'FAILS' in b[2]); print(name, vocab, len(seen), 'distinct traces;', dict(T), 'coincidences by word:', dict(F_), flush=True); [print('    ', *b) for b in bad[:8]]
+if __name__ == '__main__': main(*sys.argv[1:3])
