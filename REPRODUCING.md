@@ -76,3 +76,10 @@ cd workarounds
 PY=<python with concepts/tools/requirements-main.txt> sh run_all.sh <new results directory>
 ```
 About 55 minutes on 4 cores; needs a C++ compiler. Without a directory it keeps the stored blocks and only redoes the reports. `$PY test.py` alone takes a few seconds. `Recovered.lean` checks with Lean 4.37.1 alone. Predictions are in `workarounds/PROTOCOL_5.md`, committed before the evaluation; findings are in `workarounds/FINDINGS.md`.
+
+## Sixth investigation: optimality
+```
+cd optimality
+PY=<python with concepts/tools/requirements-main.txt> sh run_all.sh <new results directory>
+```
+About 50 minutes on 4 cores; needs a C++ compiler. It ends by comparing the new blocks with the stored ones. Without a directory it only redoes the reports. Predictions are in `optimality/PROTOCOL_6.md`, committed before the evaluation. `verify.py` additionally needs `z3-solver`.

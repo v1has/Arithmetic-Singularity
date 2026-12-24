@@ -1,0 +1,64 @@
+graphs random 92 distinct traces; {'proved in general': 62, 'holds on larger finite structures, Z3: undecided': 8, 'holds on larger finite structures, Z3: counter-model': 10} coincidences by word: {}
+     w1 ('ey', ('w6', 1)) holds on larger finite structures, Z3: undecided
+     w1 ('ex', ('w6', 0)) holds on larger finite structures, Z3: undecided
+     w1 ('ez', ('w6', 2)) holds on larger finite structures, Z3: undecided
+     w6 ('ez', ('ay', ('or', ('E', 0, 1), ('w2', 1, 2)))) holds on larger finite structures, Z3: counter-model
+     w6 ('ey', ('az', ('or', ('E', 0, 2), ('w2', 1, 2)))) holds on larger finite structures, Z3: counter-model
+     w6 ('ez', ('ay', ('or', ('E', 1, 2), ('w2', 0, 1)))) holds on larger finite structures, Z3: counter-model
+     w1 ('ax', ('not', ('w6', 0))) holds on larger finite structures, Z3: undecided
+     w1 ('not', ('ey', ('w6', 1))) holds on larger finite structures, Z3: undecided
+graphs textbook 41 distinct traces; {'proved in general': 31, 'holds on larger finite structures, Z3: counter-model': 10} coincidences by word: {}
+     diameter2 ('ay', ('ax', ('or', ('E', 0, 1), ('common', 0, 1)))) holds on larger finite structures, Z3: counter-model
+     diameter2 ('ay', ('ax', ('or', ('common', 0, 1), ('E', 0, 1)))) holds on larger finite structures, Z3: counter-model
+     diameter2 ('ay', ('az', ('or', ('E', 1, 2), ('common', 1, 2)))) holds on larger finite structures, Z3: counter-model
+     universal ('ax', ('and', ('common', 0, 0), ('dominated', 0, 1))) holds on larger finite structures, Z3: counter-model
+     universal ('ay', ('and', ('common', 1, 1), ('dominated', 1, 0))) holds on larger finite structures, Z3: counter-model
+     universal ('ax', ('and', ('dominated', 0, 2), ('common', 0, 0))) holds on larger finite structures, Z3: counter-model
+     diameter2 ('az', ('ay', ('or', ('E', 1, 2), ('common', 1, 2)))) holds on larger finite structures, Z3: counter-model
+     diameter2 ('ax', ('ay', ('or', ('common', 0, 1), ('E', 0, 1)))) holds on larger finite structures, Z3: counter-model
+groupoids random 65 distinct traces; {'proved in general': 54, 'holds on larger finite structures, Z3: undecided': 2, 'FAILS on larger structures': 9} coincidences by word: {'w5': 9}
+     w1 ('az', ('ay', ('imp', ('w4', 1, 1), ('w4', 2, 1)))) holds on larger finite structures, Z3: undecided
+     w5 ('ay', ('ax', ('or', ('mul', 0, 0, 0), ('w6', 1)))) FAILS on larger structures
+     w1 ('ax', ('az', ('imp', ('w4', 0, 0), ('w4', 2, 0)))) holds on larger finite structures, Z3: undecided
+     w5 ('ay', ('or', ('w6', 1), ('az', ('mul', 2, 2, 2)))) FAILS on larger structures
+     w5 ('az', ('ex', ('and', ('mul', 0, 0, 2), ('mul', 2, 0, 0)))) FAILS on larger structures
+     w5 ('or', ('ax', ('mul', 0, 0, 0)), ('ax', ('w6', 0))) FAILS on larger structures
+     w5 ('or', ('ax', ('w6', 0)), ('az', ('mul', 2, 2, 2))) FAILS on larger structures
+     w5 ('ay', ('or', ('ax', ('mul', 0, 0, 0)), ('w6', 1))) FAILS on larger structures
+groupoids textbook 52 distinct traces; {'proved in general': 42, 'FAILS on larger structures': 10} coincidences by word: {'absorbs': 10}
+     absorbs ('ay', ('and', ('mul', 1, 0, 0), ('commutative',))) FAILS on larger structures
+     absorbs ('ay', ('and', ('central', 1), ('mul', 1, 0, 0))) FAILS on larger structures
+     absorbs ('and', ('central', 2), ('ay', ('mul', 1, 0, 0))) FAILS on larger structures
+     absorbs ('az', ('and', ('mul', 0, 2, 0), ('commute', 1, 2))) FAILS on larger structures
+     absorbs ('and', ('ay', ('mul', 0, 1, 0)), ('central', 2)) FAILS on larger structures
+     absorbs ('az', ('and', ('mul', 2, 1, 1), ('central', 2))) FAILS on larger structures
+     absorbs ('and', ('ay', ('mul', 1, 0, 0)), ('commutative',)) FAILS on larger structures
+     absorbs ('and', ('central', 2), ('az', ('mul', 2, 0, 0))) FAILS on larger structures
+posets random 24 distinct traces; {'proved in general': 24} coincidences by word: {}
+posets textbook 47 distinct traces; {'holds on larger finite structures, Z3: undecided': 19, 'proved in general': 28} coincidences by word: {}
+     minimal ('ez', ('covers', 2, 0)) holds on larger finite structures, Z3: undecided
+     maximal ('ey', ('covers', 0, 1)) holds on larger finite structures, Z3: undecided
+     minimal ('ey', ('covers', 1, 0)) holds on larger finite structures, Z3: undecided
+     maximal ('ez', ('covers', 0, 2)) holds on larger finite structures, Z3: undecided
+     directed ('ex', ('az', ('le', 2, 0))) holds on larger finite structures, Z3: undecided
+     directed ('ez', ('ay', ('le', 1, 2))) holds on larger finite structures, Z3: undecided
+     directed ('ex', ('ay', ('le', 1, 0))) holds on larger finite structures, Z3: undecided
+     directed ('ey', ('az', ('le', 2, 1))) holds on larger finite structures, Z3: undecided
+strings random 37 distinct traces; {'proved in general': 20, 'holds on larger finite structures, Z3: undecided': 12, 'holds on larger finite structures, Z3: counter-model': 5} coincidences by word: {}
+     w0 ('ez', ('ax', ('imp', ('w7', 0, 2), ('lt', 2, 0)))) holds on larger finite structures, Z3: undecided
+     w0 ('ax', ('ez', ('imp', ('w7', 0, 2), ('lt', 2, 0)))) holds on larger finite structures, Z3: counter-model
+     w0 ('az', ('ey', ('or', ('w6', 2, 2), ('lt', 1, 2)))) holds on larger finite structures, Z3: undecided
+     w0 ('ex', ('ay', ('or', ('lt', 0, 1), ('a', 1)))) holds on larger finite structures, Z3: undecided
+     w0 ('ex', ('ay', ('or', ('lt', 0, 1), ('w7', 1, 1)))) holds on larger finite structures, Z3: undecided
+     w0 ('az', ('ey', ('imp', ('w5', 2, 1), ('lt', 1, 2)))) holds on larger finite structures, Z3: counter-model
+     w0 ('ax', ('or', ('w6', 0, 0), ('ez', ('lt', 2, 0)))) holds on larger finite structures, Z3: undecided
+     w0 ('ay', ('ex', ('or', ('lt', 0, 1), ('w6', 1, 1)))) holds on larger finite structures, Z3: undecided
+strings textbook 58 distinct traces; {'proved in general': 40, 'holds on larger finite structures, Z3: undecided': 16, 'holds on larger finite structures, Z3: counter-model': 2} coincidences by word: {}
+     first ('ey', ('next', 1, 0)) holds on larger finite structures, Z3: undecided
+     first ('ez', ('next', 2, 0)) holds on larger finite structures, Z3: undecided
+     last ('ey', ('next', 0, 1)) holds on larger finite structures, Z3: undecided
+     last ('ez', ('next', 0, 2)) holds on larger finite structures, Z3: undecided
+     startsa ('ax', ('imp', ('first', 0), ('a', 0))) holds on larger finite structures, Z3: undecided
+     startsa ('az', ('or', ('a', 2), ('seenbefore', 2))) holds on larger finite structures, Z3: undecided
+     first ('not', ('ey', ('next', 1, 0))) holds on larger finite structures, Z3: undecided
+     last ('ay', ('not', ('next', 0, 1))) holds on larger finite structures, Z3: undecided

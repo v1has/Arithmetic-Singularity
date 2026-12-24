@@ -1,0 +1,41 @@
+1443 statements made harder, 16 blocks
+solved by the solver                                   77% (74% to 81%)
+solved with five times the budget                      89% (86% to 91%)
+solver formula longer than the shortest known, if solved   22% (18% to 26%)
+trace in the one formula the solver returns            25% (20% to 29%)
+
+extra symbols needed to keep the concept visible, statements: all (1443)
+   at most 0:   66% (61% to 72%)
+   at most 1:   77% (72% to 83%)
+   at most 2:   85% (81% to 89%)
+   at most 3:   92% (88% to 95%)
+   at most 4:   95% (91% to 98%)
+
+extra symbols needed to keep the concept visible, statements: solved by the solver (1113)
+   at most 0:   62% (54% to 68%)
+   at most 1:   73% (65% to 81%)
+   at most 2:   82% (77% to 87%)
+   at most 3:   91% (86% to 95%)
+   at most 4:   94% (89% to 98%)
+
+extra symbols needed to keep the concept visible, statements: shortest known size also reached without knowing the word (1206)
+   at most 0:   62% (55% to 68%)
+   at most 1:   75% (68% to 82%)
+   at most 2:   83% (78% to 87%)
+   at most 3:   91% (87% to 94%)
+   at most 4:   94% (90% to 97%)
+
+where a shortest known formula keeps the concept at no cost and blind search reached that size: 753
+   some blindly found formula of that size shows it      96% (94% to 98%)
+   share of blindly found formulas of that size with it   49% (45% to 54%)
+   shortest formulas known per statement, median        31.0
+
+price 0 by domain and vocabulary, all statements / reached blind
+   graphs     textbook   208  51% / 39%
+   graphs     random     207  69% / 64%
+   groupoids  textbook   127  74% / 72%
+   groupoids  random     133  73% / 66%
+   posets     textbook   207  77% / 76%
+   posets     random     211  77% / 75%
+   strings    textbook   195  63% / 59%
+   strings    random     155  48% / 45%
