@@ -17,6 +17,7 @@ Open `index.html` in any WebGL2 browser. There is no build step and no dependenc
 | [`workarounds/`](workarounds/FINDINGS.md) | Fifth investigation: do recurring, over-complicated formulas reveal a missing concept? A pre-registered test; the answer is no, not reliably (one explanation in it was later corrected; see its top note) |
 | [`optimality/`](optimality/FINDINGS.md) | Sixth investigation: does optimising solutions hide missing concepts? In about a third of cases, but relaxing the optimum does not bring them back |
 | [`ASSESSMENT.md`](ASSESSMENT.md) | Consolidated assessment of the concept-discovery studies (third to sixth): what survived, what failed, and whether it merits a paper |
+| [`worlds/`](worlds/README.md) | **Shared fate**, a creative experiment: draw on a cloth and walk through a space, both made only of "sort the digits, then subtract" |
 | `js/engine.js` | Exact integer dynamics, basins, entropy |
 | `js/scene.js` | WebGL2 renderer |
 | `js/app.js` | Interface and expeditions |

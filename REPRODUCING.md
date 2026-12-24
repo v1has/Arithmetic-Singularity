@@ -83,3 +83,6 @@ cd optimality
 PY=<python with concepts/tools/requirements-main.txt> sh run_all.sh <new results directory>
 ```
 About 50 minutes on 4 cores; needs a C++ compiler. It ends by comparing the new blocks with the stored ones. Without a directory it only redoes the reports. Predictions are in `optimality/PROTOCOL_6.md`, committed before the evaluation. `verify.py` additionally needs `z3-solver`.
+
+## Shared fate (creative experiment)
+Open `worlds/index.html`. Checks: `node worlds/test/law.test.js gl` and `node worlds/test/hands.js` (Playwright with Chromium). The research before it is frozen at commit `d3975d6`.

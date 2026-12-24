@@ -20,9 +20,9 @@ const Law = {
   mul: (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0))),
   norm(A) { let v = A.map((_, i) => 1 + .37 * i), l = 0; for (let k = 0; k < 14; k++) { const u = A.map(r => r.reduce((s, x, j) => s + x * v[j], 0)), t = A[0].map((_, j) => A.reduce((s, r, i) => s + r[j] * u[i], 0)); l = Math.hypot(...t); if (!l) return 0; v = t.map(x => x / l) } return Math.sqrt(l) },
   // how much k steps can stretch a distance, k = 0..K (largest over samples): the safe step for walking through the carved space
-  stretch(dim, e, mu, K) {
+  stretch(dim, e, mu, K, tries = 260) {
     const out = Array(K + 1).fill(1), J = this.mat(dim); let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-    for (let i = 0; i < 260; i++) { let g = this.fold(Array.from({ length: dim }, rnd)), A = this.mat(dim); A.forEach((r, j) => r[j] = 1); for (let k = 1; k <= K; k++) { g = this.step(g, e, mu, J); A = this.mul(J, A); out[k] = Math.max(out[k], this.norm(A)) } }
+    for (let i = 0; i < tries; i++) { let g = this.fold(Array.from({ length: dim }, rnd)), A = this.mat(dim); A.forEach((r, j) => r[j] = 1); for (let k = 1; k <= K; k++) { g = this.step(g, e, mu, J); A = this.mul(J, A); out[k] = Math.max(out[k], this.norm(A)) } }
     return out.map((x, i) => i ? x * 1.03 : 1)
   },
   // the place that the law leaves alone, nearest to where it was: 6174 and 631764 in base ten

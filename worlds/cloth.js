@@ -11,7 +11,7 @@ uniform float Fr;out vec4 o;
 void main(){vec2 w=C+((gl_FragCoord.xy+Jt)*2.-R)/R.y*Z,p=tri2(w),q=p;float px=2.*Z/R.y,D=clamp(px*.3,2e-5,1e-4);vec2 qx=tri2(w+vec2(D,0)),qy=tri2(w+vec2(0,D));float k=floor(n),f=n-k,h=1.;vec2 c=fract(w*.5);float side=((c.x<.5)==(c.y<.5)?1.:-1.),sh=0.;
  for(float i=0.;i<k;i++){float s=sign((q.x-.5)*(q.y-.5));side*=s;sh+=side*h;h*=.55;q=law2(q);qx=law2(qx);qy=law2(qy);}
  if(f>.001){float u=f*f*(3.-2.*f);q=mix(q,law2(q),u);qx=mix(qx,law2(qx),u);qy=mix(qy,law2(qy),u);}
- float lod=max(0.,log2(max(length(qx-q),length(qy-q))/D*px*1024.+1e-6)-(Fr>0.?1.6:.4));vec4 a=textureLod(T,q,lod);
+ float lod=max(0.,log2(max(length(qx-q),length(qy-q))/D*px*1024.+1e-6)-(Fr>0.?3.2:.6));vec4 a=textureLod(T,q,lod);
  vec3 col=G*(1.-a.a)+a.rgb;col*=1.+sh*.022;o=vec4(col,1);}`);
     this.F = st.program(`in vec4 v;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;if(dot(p,p)>1.)discard;o=v;}`, `${body}
 uniform vec2 C1,GZ;uniform float Z1,tau,px;out vec4 v;
@@ -30,15 +30,16 @@ void main(){int W=int(GZ.x),H=int(GZ.y);vec2 id=vec2(gl_VertexID%W,gl_VertexID/W
   keep() { this.undo.push(this.x.getImageData(0, 0, 1024, 1024)); if (this.undo.length > 6) this.undo.shift() }
   back() { const d = this.undo.pop(); if (d) { this.x.putImageData(d, 0, 0); this.upload() } }
   wipe() { this.keep(); this.x.clearRect(0, 0, 1024, 1024); this.upload() }
-  // one brush dab: a round spot where the brush is, seen from n steps later (an ellipse), with its mirror images at the edges of the cell
+  // one brush dab: a round spot where the brush is, seen from n steps later (an ellipse), with its mirror images at the edges of the cell. Where the law squeezes areas to lines the ellipse has no width, so it is given a thread's width, about five thousandths on each side
   dab(g, J, r, ink) {
-    const x = this.x; x.fillStyle = ink; for (const sw of [0, 1]) for (const mx of [0, 1, 2]) for (const my of [0, 1, 2]) {
-      const m = (k, v) => k == 0 ? [1, 0, v] : k == 1 ? [-1, 0, -v] : [-1, 2, 2 - v], a = m(mx, g[0]), b = m(my, g[1]); let A = [a[0] * J[0][0], a[0] * J[0][1], a[2]], B = [b[0] * J[1][0], b[0] * J[1][1], b[2]]; if (sw) [A, B] = [B, A]; const big = r * (Math.abs(A[0]) + Math.abs(A[1]) + Math.abs(B[0]) + Math.abs(B[1])); if (A[2] < -big || A[2] > 1 + big || B[2] < -big || B[2] > 1 + big) continue;
-      x.setTransform(1024 * A[0], 1024 * B[0], 1024 * A[1], 1024 * B[1], 1024 * A[2], 1024 * B[2]); x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill() } x.setTransform(1, 0, 0, 1, 0, 0)
+    const x = this.x; x.fillStyle = x.strokeStyle = ink; x.lineWidth = 11; x.lineJoin = 'round'; for (const sw of [0, 1]) for (const mx of [0, 1, 2]) for (const my of [0, 1, 2]) {
+      const m = (k, v) => k == 0 ? [1, 0, v] : k == 1 ? [-1, 0, -v] : [-1, 2, 2 - v], a = m(mx, g[0]), b = m(my, g[1]); let A = [a[0] * J[0][0], a[0] * J[0][1], a[2]], B = [b[0] * J[1][0], b[0] * J[1][1], b[2]]; if (sw) [A, B] = [B, A]; const big = .007 + r * (Math.abs(A[0]) + Math.abs(A[1]) + Math.abs(B[0]) + Math.abs(B[1])); if (A[2] < -big || A[2] > 1 + big || B[2] < -big || B[2] > 1 + big) continue;
+      x.beginPath(); for (let k = 0; k < 20; k++) { const c = r * Math.cos(k * Math.PI / 10), d = r * Math.sin(k * Math.PI / 10); x.lineTo(1024 * (A[0] * c + A[1] * d + A[2]), 1024 * (B[0] * c + B[1] * d + B[2])) } x.closePath(); x.fill(); x.stroke() }
   }
   // where a place will be in n steps, and how a small disc around it is bent on the way
   future(p, n = Math.round(this.n)) { let J = Law.mat(2), g = Law.fold(p, J); const K = Law.mat(2); for (let i = 0; i < n; i++) { g = Law.step(g, this.law.e, this.law.mu, K); J = Law.mul(K, J) } return { g, J } }
-  stroke(p, q, w, ink) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.min(80, Math.ceil(d / (w * .3)) || 1); for (let i = p == q ? 0 : 1; i <= n; i++) { const u = [p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n], { g, J } = this.future(u), l = Law.norm(J), r = Math.min(w, .16 / Math.max(l, .01)); this.dab(g, J, r, ink) } }
+  // the nib never covers more than 0.035 of the future, or a short stroke would mark every fate there is
+  stroke(p, q, w, ink) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.min(240, Math.ceil(d / (Math.min(w, .05 / Math.max(Law.norm(this.future(q).J), .01)) * .5)) || 1); for (let i = p == q ? 0 : 1; i <= n; i++) { const u = [p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n], { g, J } = this.future(u), l = Law.norm(J), r = Math.min(w, .035 / Math.max(l, .01)); this.dab(g, J, r, ink) } }
   first() { const I = [[1, 0], [0, 1]], L = (ink, w, ...p) => { for (let i = 0; i + 1 < p.length; i++) { const a = p[i], b = p[i + 1], n = 40; for (let k = 0; k <= n; k++) this.dab([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n], I, w, ink) } }; this.demo?.(L); this.upload() }
   at(X, Y) { const r = this.st.cv.getBoundingClientRect(); return [this.C[0] + ((X - r.left) * 2 - r.width) / r.height * this.Z, this.C[1] - ((Y - r.top) * 2 - r.height) / r.height * this.Z] }
   screen(p) { const r = this.st.cv; return [((p[0] - this.C[0]) / this.Z * r.clientHeight + r.clientWidth) / 2, (r.clientHeight - (p[1] - this.C[1]) / this.Z * r.clientHeight) / 2] }
