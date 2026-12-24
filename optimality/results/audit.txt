@@ -1,0 +1,24 @@
+all six domains - 1521 statements made harder; formula errors 0
+  AS REPORTED LAST TIME: trace                                   30%  (25% to 36%)
+    no trace                                                     49%  (44% to 56%)
+    not solved                                                   20%  (14% to 27%)
+  not solved, though writing the definition out solves it        20%  (15% to 26%)
+  solved, but the definition written out and tidied is shorter   17%  (14% to 20%)
+  no trace found, but an equally short formula has one           25%  (20% to 29%)
+  CORRECTED: some shortest known formula has a trace             76%  (73% to 79%)
+    no shortest known formula seen has one                       24%  (21% to 27%)
+the four used for evaluation last time - 1036 statements made harder; formula errors 0
+  AS REPORTED LAST TIME: trace                                   29%  (21% to 36%)
+    no trace                                                     54%  (47% to 61%)
+    not solved                                                   18%  (10% to 26%)
+  not solved, though writing the definition out solves it        18%  (10% to 25%)
+  solved, but the definition written out and tidied is shorter   16%  (13% to 19%)
+  no trace found, but an equally short formula has one           28%  (22% to 33%)
+  CORRECTED: some shortest known formula has a trace             73%  (69% to 77%)
+    no shortest known formula seen has one                       27%  (23% to 30%)
+  arithmetic    reported trace 29%  corrected 81%
+  dynamics      reported trace 46%  corrected 78%
+  maps          reported trace 32%  corrected 75%
+  modular       reported trace 24%  corrected 73%
+  permutations  reported trace 11%  corrected 66%
+  relations     reported trace 36%  corrected 83%

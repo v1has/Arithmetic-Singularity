@@ -1,6 +1,8 @@
 # Do recurring workarounds reveal missing words?
 Fifth investigation, December 2026. Prior art: [`PRIOR_ART.md`](PRIOR_ART.md), written before any code. Predictions: [`PROTOCOL_5.md`](PROTOCOL_5.md), committed (`7d897ae`) before the evaluation. Raw results: `results/`.
 
+> **Correction, 24 December 2026.** The explanation below that "good solvers erase the evidence" (30% trace, 53% no trace, 16% unsolved) is **substantially wrong**. An audit ([`../optimality/audit.py`](../optimality/audit.py), 1,521 statements) found that the solver's formula was often not the shortest, that every unsolved statement has a formula once the definition is written out, and that in 25% of cases an equally short formula *does* contain the missing word. Counting any shortest known formula, **76% keep a trace** (73% to 79%), and only 24% do not. Most of the loss came from this solver's limited search and its arbitrary choice among equals, not from shortness itself. The scorecard, detection and reconstruction results describe what these methods did with this solver, and stand. The original text is kept unchanged below.
+
 ## Answer
 **No, not reliably.** The pre-registered hypothesis fails.
 
