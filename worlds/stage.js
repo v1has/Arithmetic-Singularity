@@ -2,7 +2,7 @@
 class Stage {
   constructor(cv) {
     this.cv = cv; const gl = this.gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true }); if (!gl) throw Error('no WebGL2');
-    this.hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')); this.soft = .55; this.moved = 0; this.pass = 0; this.row = 0; this.rows = 0; this.full = false; this.max = this.hdr ? 24 : 1; this.last = 0;
+    this.hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')); this.moved = 0; this.pass = 0; this.row = 0; this.full = false; this.max = this.hdr ? 24 : 1;
     this.show = this.program(`uniform sampler2D T;uniform vec2 R;out vec4 o;void main(){vec4 c=texture(T,gl_FragCoord.xy/R);c.rgb/=max(c.a,1.);float n=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));o=vec4(c.rgb+(n-.5)/255.,1);}`)
   }
   program(fs, vs = 'void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}') {
@@ -28,17 +28,19 @@ class Stage {
   clear(tg) { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, tg.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT) }
   present(tg) { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cv.width, this.cv.height); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tg.t); this.set(this.show, { T: 0, R: [this.cv.width, this.cv.height] }); gl.drawArrays(gl.TRIANGLES, 0, 3) }
   // a tiny picture read back, used to judge a view before showing it
-  probe(P, u, w, h) { const gl = this.gl, h_ = this.hdr; if (!this.tiny || this.tiny.w != w) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); this.tiny = { t, f, w, h } } this.hdr = false; this.clear(this.tiny); this.draw(P, u, this.tiny, 0, h, 0); this.hdr = h_; const o = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, o); return o }
-  // cost: 1 for a light picture, more for a heavy one (first strips are smaller)
-  frame(now, P, uniforms, bind, cost = 1) {
-    const W = this.cv.width, H = this.cv.height, dt = now - this.last; this.last = now;
-    if (this.dirty) {
-      if (this.wasMoving && dt < 500) { if (dt > 30) this.soft = Math.max(.16, this.soft * (dt > 60 ? .82 : .93)); else if (dt < 19) this.soft = Math.min(1, this.soft * 1.03) }
-      this.dirty = false; this.wasMoving = true; this.moved = now; this.pass = 0; this.row = 0; this.full = false; const s = this.soft; this.A = this.target(this.A, Math.max(2, W * s | 0), Math.max(2, H * s | 0)); this.clear(this.A); bind(); this.draw(P, uniforms(), this.A, 0, this.A.h, 0); this.present(this.A); return true
-    }
-    this.wasMoving = false; if (now - this.moved < 140 || this.pass >= this.max) return false;
-    if (!this.pass && !this.row) { this.B = this.target(this.B, W, H); this.clear(this.B); this.rows ||= Math.ceil(H / (cost > 1 ? 14 : 3)) }
-    else if (dt > 34) this.rows = Math.max(8, this.rows * .75 | 0); else if (dt < 19) this.rows = Math.min(H, Math.ceil(this.rows * 1.2));
-    bind(); const h = Math.min(this.rows, H - this.row); this.draw(P, uniforms(), this.B, this.row, h, this.pass + 1); this.row += h; if (this.row >= H) { this.row = 0; this.pass++; this.full = true } if (this.full) this.present(this.B); return true
+  probe(P, u, w, h) { const gl = this.gl, h_ = this.hdr; if (!this.tiny || this.tiny.w != w || this.tiny.h != h) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); this.tiny = { t, f, w, h } } this.hdr = false; this.clear(this.tiny); this.draw(P, u, this.tiny, 0, h, 0); this.hdr = h_; const o = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, o); return o }
+  // Has the graphics card finished what we last gave it? Until it has, nothing new is sent, so frames never queue up behind the visitor's finger.
+  waiting(now) { const gl = this.gl; if (!this.fence) return false; const done = gl.getSyncParameter(this.fence, gl.SYNC_STATUS) == gl.SIGNALED; if (!done && now - this.sent < 4000) return true; this.took = now - this.sent; gl.deleteSync(this.fence); this.fence = null; return false }
+  send(now, kind, px) { const gl = this.gl; this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); this.sent = now; this.kind = kind; this.px = px }
+  // heavy: the hollow. It keeps its own sharpness, starts coarse, and never draws at more than 1.25 dots per point on a touch screen
+  frame(now, P, uniforms, bind, heavy) {
+    if (this.waiting(now)) return true; const W = this.cv.width, H = this.cv.height, dpr = W / Math.max(1, this.cv.clientWidth), touch = this.touchy ??= matchMedia('(pointer:coarse)').matches, q = heavy ? 'heavy' : 'light', S = this.sharp ||= { heavy: touch ? .5 / dpr : .8 / dpr, light: .55 };
+    if (this.took) { // aim at 28 ms a picture; far off, jump straight to the size that should fit
+      const f = 28 / Math.max(this.took, 8); if (this.kind == 'move' + q) S[q] = Math.max(100 / Math.min(W, H), Math.min(1, S[q] * (f < .8 ? Math.max(.3, Math.sqrt(f)) : f > 1.3 ? 1.06 : 1))); this.rate = this.px / Math.max(this.took, 4); this.took = 0 }
+    if (this.dirty) { this.dirty = false; this.moved = now; this.pass = 0; this.row = 0; this.full = false; const s = S[q]; this.A = this.target(this.A, Math.max(2, W * s | 0), Math.max(2, H * s | 0)); this.clear(this.A); bind(); this.draw(P, { ...uniforms(), fine: 0 }, this.A, 0, this.A.h, 0); this.present(this.A); this.send(now, 'move' + q, this.A.w * this.A.h); return true }
+    if (now - this.moved < 160 || this.pass >= this.max) return false;
+    const k = heavy ? Math.min(1, (touch ? 1.25 : 1.5) / dpr) : 1, w = Math.round(W * k), h = Math.round(H * k); if (!this.pass && !this.row) { this.B = this.target(this.B, w, h); this.clear(this.B) }
+    // strips sized to take about 22 ms at the speed just measured (a careful picture costs up to three times a moving one)
+    const px = Math.max(w * 4, (this.rate || 4000) * 22 / (this.kind == 'still' ? 1 : 3)), n = Math.min(h - this.row, Math.max(4, Math.ceil(px / w))); bind(); this.draw(P, { ...uniforms(), fine: 1 }, this.B, this.row, n, this.pass + 1); this.row += n; if (this.row >= h) { this.row = 0; this.pass++; this.full = true; this.present(this.B) } this.send(now, 'still', n * w); return true
   }
 }

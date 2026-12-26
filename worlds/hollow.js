@@ -3,21 +3,22 @@ class Hollow {
   constructor(st, law) {
     this.st = st; this.law = law; this.own = null; this.H = [.6, .3, .2]; this.rad = .2; this.N = 8; this.fold = 0; this.key = {}; this.vel = [0, 0, 0]; this.steps = 0;
     this.P3 = st.program(`${Law.glsl}
-uniform vec2 R,Jt;uniform vec3 P,H,G,Ink[6];uniform mat3 F;uniform float St[16],Fr,rad,N,ft,cb;out vec4 o;
-float gen,dh,seam;
+uniform vec2 R,Jt;uniform vec3 P,H,G,Ink[6];uniform mat3 F;uniform float St[16],Fr,rad,N,ft,cb,fine;out vec4 o;
+float gen,dh,go;
+// depth inside the cut-away part (positive = open). go = how far it is safe to move: a ball reached across a borrow seam counts only up to the seam. No later ball can be deeper than its own radius, so we stop as soon as that is beaten.
 float cut(vec3 p,float px){vec3 g=tri3(p);float A=1.;if(ft>0.){g=tri3(mix(p,law3(g),ft));A=mix(1.,St[1],ft);}
- float m=-9.;gen=0.;seam=9.;dh=distance(g,H);
- for(float i=0.;i<N;i++){float L=A*St[int(i)],d=(rad-distance(g,H))/L;if(d>m){m=d;gen=i;}if(rad/L<px&&i>1.)break;
+ float m=-9.,seam=9.;gen=0.;go=0.;dh=distance(g,H);
+ for(float i=0.;i<N;i++){float L=A*St[int(i)],b=rad/L;if(m>b&&go>=min(m,b))break;if(b<px&&i>1.)break;float d=(rad-(i<1.?dh:distance(g,H)))/L;if(d>m){m=d;gen=i;}go=max(go,min(d,seam));
   if(E>1e-4){float s=abs(g.z-E);if(g.z<E)s=min(s,abs(g.y-E));seam=min(seam,s/L);}g=law3(g);}
- return cb>0.?max(m,cb-distance(p,P)):m;}
+ if(cb>0.){float c=cb-distance(p,P);m=max(m,c);go=max(go,c);}return m;}
 float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+Fr*1.618)*43758.5453);}
 void main(){vec2 u=((gl_FragCoord.xy+Jt)*2.-R)/min(R.y,R.x*1.25);vec3 d=normalize(F*vec3(u,1.05));float pix=1.6/min(R.y,R.x*1.25);
  float t=0.,m=0.,gl=0.,k=0.,j=rnd(gl_FragCoord.xy);
- for(;k<260.;k++){vec3 p=P+d*t;m=cut(p,pix*t);gl+=min(m,.05)*exp(-dh*dh*5200.)*smoothstep(.0,.12,t);if(m<pix*t*.35+2e-5||t>7.)break;t+=min(m,seam+pix*t*.4+3e-4)*(k<1.?.35+.65*j:1.);}
- vec3 p=P+d*t;float w=pix*t+3e-5;vec2 e=vec2(w*1.2,0);vec3 q=p-d*w*1.5;
- float a=cut(q+e.xyy,w),a1=dh,b=cut(q-e.xyy,w),b1=dh,c=cut(q+e.yxy,w),c1=dh,f=cut(q-e.yxy,w),f1=dh,h=cut(q+e.yyx,w),h1=dh,i=cut(q-e.yyx,w),i1=dh;
- vec3 n=normalize(vec3(a-b,c-f,h-i)+1e-9),l=-normalize(vec3(a1-b1,c1-f1,h1-i1)+1e-9);float far=(a1+b1)*.5;cut(q-d*w*1.5,w);float g0=gen;
- float ao=0.,s=.35+.65*j;for(float z=1.;z<5.;z++){float r=.035*z*z*.5*s+.004;ao+=clamp(cut(p+n*r,w)/r*1.5,0.,1.);}ao=ao*.25;
+ float most=fine>.5?240.:80.,hit=fine>.5?.35:.6;for(;k<most;k++){vec3 p=P+d*t;m=cut(p,pix*t);gl+=min(m,.05)*exp(-dh*dh*5200.)*smoothstep(.0,.12,t);if(m<pix*t*hit+2e-5||t>7.)break;t+=max(go,min(m,pix*t*.4+3e-4))*(k<1.?.35+.65*j:1.);}
+ vec3 p=P+d*t;float w=pix*t+3e-5;vec2 e=vec2(1,-1)*w*1.2;vec3 q=p-d*w*1.5;
+ float a=cut(q+e.xyy,w),a1=dh,b=cut(q+e.yyx,w),b1=dh,c=cut(q+e.yxy,w),c1=dh,f=cut(q+e.xxx,w),f1=dh;
+ vec3 n=normalize(e.xyy*a+e.yyx*b+e.yxy*c+e.xxx*f+1e-12),l=-normalize(e.xyy*a1+e.yyx*b1+e.yxy*c1+e.xxx*f1+1e-12);cut(q,w);float far=dh,g0=gen;
+ float ao=0.,s=.35+.65*j;float zs=fine>.5?1.:2.;for(float z=zs;z<5.;z+=zs){float r=.035*z*z*.5*s+.004;ao+=clamp(cut(p+n*r,w)/r*1.5,0.,1.);}ao*=.25*zs;
  float lit=pow(max(0.,dot(n,l)*.8+.2),1.3)/(1.+far*far*34.);
  vec3 ink=Ink[int(mod(g0,6.))];float fres=pow(1.-max(0.,dot(n,-d)),4.);
  vec3 nw=n*F;vec3 amb=mix(vec3(.62,.66,.80),vec3(1.08,1.06,1.0),smoothstep(-.9,.9,dot(nw,vec3(.35,.8,-.45))));
@@ -41,7 +42,7 @@ void main(){vec2 u=((gl_FragCoord.xy+Jt)*2.-R)/min(R.y,R.x*1.25);vec3 d=normaliz
   obey(done) { if (this.busy) return; const d = this.due(); if (d == 0) { if (this.own) return done?.('held'); this.dive = true } this.busy = { t: 0, d, done } }
   land() { const J = Law.mat(3), M = Law.mat(3), g = Law.fold(this.P, M), y = Law.step(g, this.law.e, this.law.mu, J), A = Law.mul(J, M); this.P = y; this.F = this.F.map(c => A.map(r => r[0] * c[0] + r[1] * c[1] + r[2] * c[2])); const l = Math.hypot(...this.F[2]) || 1, bent = this.F.map(c => c.map(x => x / l)); this.square(); this.to = this.F; if (Law.norm(this.F.map((c, k) => c.map((x, i) => x - bent[k][i]))) < 1.2) this.F = bent; this.fold = 0; this.steps++ } // the view stays bent exactly as the step bent it, then relaxes
   // set down somewhere worth looking at: a few tiny pictures from random places, and the one with the most varied colours is kept
-  scatter(lo = 1, hi = 5, tries = 14) {
+  scatter(lo = 1, hi = 5, tries = 9) {
     let best = -1, keep; const w = 40, h = 26; for (let i = 0, got = 0; i < 900 && got < tries; i++) { const p = [Math.random(), Math.random(), Math.random()], k = this.due(p), c = this.cut(p); if (k < lo || k > hi || c < .018) continue; got++; this.P = p; this.turn(Math.random() * 6.3, Math.random() * 1.6 - .8);
       const o = this.st.probe(this.P3, this.u(), w, h), n = new Map; let near = 0, flat = 0; for (let j = 0; j < w * h; j++) { const r = o[4 * j], g = o[4 * j + 1], b = o[4 * j + 2], q = (r >> 6) * 16 + (g >> 6) * 4 + (b >> 6); n.set(q, (n.get(q) || 0) + 1); if (j % w && Math.abs(r - o[4 * j - 4]) + Math.abs(g - o[4 * j - 3]) + Math.abs(b - o[4 * j - 2]) > 60) near++ }
       let s = 0; for (const v of n.values()) s -= v / (w * h) * Math.log(v / (w * h)); s -= Math.abs(near / (w * h) - .16) * 5; if (s > best) { best = s; keep = [this.P, this.F.map(r => [...r])] } }
@@ -56,5 +57,5 @@ void main(){vec2 u=((gl_FragCoord.xy+Jt)*2.-R)/min(R.y,R.x*1.25);vec3 d=normaliz
     return this.draw(now)
   }
   u() { return { E: this.law.e, Mu: this.law.mu, P: this.P, H: this.H, G: this.haze, Ink: this.inks, F: this.F.flat(), St: this.St, rad: this.rad, N: this.N, ft: this.fold, cb: this.fold ? .05 * Math.sin(Math.PI * Math.min(1, this.fold * 1.0)) + 1e-4 : 0 } }
-  draw(now) { return this.st.frame(now, this.P3, () => this.u(), () => { }, 6) }
+  draw(now) { return this.st.frame(now, this.P3, () => this.u(), () => { }, true) }
 }

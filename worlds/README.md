@@ -36,11 +36,17 @@ Folding fractals: [Knighty, 2010](https://www.fractalforums.com/sierpinski-gaske
 ```
 node worlds/test/law.test.js gl     # 355,951 numbers against real arithmetic; graphics card against the script
 node worlds/test/hands.js           # draws, taps, falls, obeys, walks and carves in a real browser (needs Playwright)
+node worlds/test/phone.js           # smoothness on a simulated phone; speed.js gives the cost per pixel
+node worlds/test/rays.js            # walls drawn in the hollow against a slow, tiny-step march
 ```
 The cloth on screen agrees with a direct calculation at every sampled place. From 40 random places, obeying reached the hole in exactly the number of steps shown.
 
+## Fix of 26 December
+On a phone the hollow took seconds per frame. Sharpness was never lowered when a frame took over half a second, and frames queued up. Now the picture adapts at once, a frame is sent only when the last one is finished, and each pixel costs about a fifth. On a simulated phone without a graphics card: 0.2 to 18 frames a second. The first version also drew walls that are not there, where rays stalled at borrow seams; that is fixed too.
+
 ## Limits
-- Tested in Chromium with software rendering only: not on a real graphics card, a phone, Safari or Firefox. The picture gets coarser while moving on slow machines and sharpens when still.
+- Very thin gaps are drawn closed: in the ray check no ray passed through a wall, but many stopped at passages the slow march could still squeeze through, most often in base ten. While moving, the picture is coarser still.
+- Tested in Chromium with software rendering only: not on a real graphics card, Safari or Firefox. The phone checks are simulated. The picture gets coarser while moving on slow machines and sharpens when still.
 - The sound has not been judged by ear.
 - In the hollow, safe step lengths come from sampling the rule's stretch, not from a proof, so a thin wall could occasionally be missed.
 - Zoom ends near a millionth of the map, where the graphics card runs out of digits.
